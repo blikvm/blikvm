@@ -6941,6 +6941,10 @@ components:
               properties:
                 username:
                   type: string
+                role: { type: string, enum: [admin, operator, viewer] }
+                mustChangePassword:
+                  type: boolean
+                  description: The account still uses the default password; every other request is refused with 403 code must_change_password until it is changed.
     ControlResponse:
       type: object
       properties:
@@ -6968,6 +6972,7 @@ components:
             role: { type: string, enum: [admin, operator, viewer] }
             authEnabled: { type: boolean }
             permissions: { type: array, items: { type: string } }
+            mustChangePassword: { type: boolean, description: 'The account must change the default password before any other request.' }
             username:
               type: string
             exp:
@@ -7805,6 +7810,13 @@ components:
         - NumpadEqual
         - IntlBackslash
         - ContextMenu
+        - IntlRo
+        - IntlYen
+        - KanaMode
+        - Convert
+        - NonConvert
+        - Lang1
+        - Lang2
 
     MsdStateResponse:
       type: object
