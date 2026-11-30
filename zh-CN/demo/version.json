@@ -1,7 +1,7 @@
 {
   "sourceRepository": "https://github.com/blikvm/web_client_vanilla",
-  "sourceCommit": "922b9f5798c61301715770976322f222593eb733",
-  "builtAt": "2026-11-29T12:38:43Z",
+  "sourceCommit": "bbd91cfc9a68210e1d53234edd56c86f2b3c5d85",
+  "builtAt": "2026-11-30T05:51:54Z",
   "buildCommand": "npm run build:demo",
   "basePath": "/demo/",
   "excludedPaths": [
