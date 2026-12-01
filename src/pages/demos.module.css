@@ -54,3 +54,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+.mobilePreview {
+  background: radial-gradient(ellipse at 50% 22%, #294c62, #0d2030 72%);
+}
+
+.mobilePreview img {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: auto;
+  height: calc(100% - 20px);
+  max-width: 56%;
+  object-fit: contain;
+  border: 4px solid #15191e;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px #080c12a0;
+  transform: translateX(-50%);
+}
