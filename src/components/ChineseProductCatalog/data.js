@@ -21,7 +21,7 @@ const englishBuyUrls = [
 ];
 export function getGroups(zh) {return zh ? groups : englishGroups;}
 export function getProducts(zh) {
-  const c778 = {id: "c778", group: "capture", title: "C778", description: zh ? "LT6911UXE · 4K60 / 1080p120 输入 · 双 CSI-2" : "LT6911UXE · 4K60 / 1080p120 input · Dual CSI-2", img: "/assets/images/c778/c778-front-cutout-v1.png", manual: "device-guides/C778"};
+  const c778 = {id: "c778", group: "capture", title: "C778", description: zh ? "LT6911UXE · 双路 CSI-2 · 1080p240 高刷示例" : "LT6911UXE · Dual CSI-2 · 1080p240 high-refresh example", img: "/assets/images/c778/c778-front-cutout-v1.png", manual: "device-guides/C778"};
   const localized = zh ? products : products.map((p, i) => ({
   ...p, title: p.id === 'atx' ? 'ATXA control board kit' : p.title,
   description: englishDescriptions[i], buy: `https://www.aliexpress.com/item/${englishBuyUrls[i]}.html`,

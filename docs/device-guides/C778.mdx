@@ -1,7 +1,7 @@
 ---
 title: C778 · LT6911UXE HDMI to CSI-2
 sidebar_label: C778 · LT6911UXE
-description: C778 uses Lontium LT6911UXE, supports 4K60 and 1080p120 HDMI input, and provides duplicate or left/right split output over dual MIPI CSI-2 ports.
+description: C778 uses Lontium LT6911UXE for 4K60 HDMI input and dual MIPI CSI-2 output at up to 2.5 Gbit/s per lane. The guide uses 1080p240 as a high-refresh integration example.
 ---
 
 import C778Photos from '@site/src/components/C778Photos';
@@ -13,7 +13,7 @@ import C778Cases from '@site/src/components/C778Cases';
 
 C778 is an HDMI-to-MIPI CSI-2 module based on the **Lontium LT6911UXE**. It receives HDMI video from computers, game consoles and other sources, sends video to a Raspberry Pi or another embedded host through **MIPI0 and MIPI1**, and provides digital audio through a separate **I²S interface**.
 
-C778 supports HDMI input up to **4K (3840×2160) at 60 Hz**, including **1080p (1920×1080) at 120 Hz** for high-refresh-rate sources. Both MIPI connectors follow the **Raspberry Pi 22-pin CSI pinout**. The module offers **duplicate output by default** and an optional **left/right split output** profile for video capture, embedded vision, video processing and KVM integration.
+C778 supports HDMI input up to **4K (3840×2160) at 60 Hz**, with **1080p240 (1920×1080 at 240 Hz)** as a high-refresh integration example that requires a compatible source, firmware, and host. Both MIPI connectors follow the **Raspberry Pi 22-pin CSI pinout**. The module offers **duplicate output by default** and an optional **left/right split output** profile for video capture, embedded vision, video processing and KVM integration.
 
 [Product overview](/product/c778) · [Raspberry Pi 5B guide](/docs/capture/c778-raspberry-pi-5) · [RV1126B guide](/docs/capture/c778-rv1126b)
 
@@ -25,7 +25,7 @@ C778 supports HDMI input up to **4K (3840×2160) at 60 Hz**, including **1080p (
 | --- | --- |
 | Main IC | Lontium LT6911UXE, HDMI 2.0 to dual-port MIPI bridge |
 | HDMI input | Up to 3840×2160 @ 60 Hz; supports 1920×1080 @ 120 Hz |
-| Video output | Two MIPI CSI-2 ports: MIPI0 and MIPI1 |
+| Video output | Two MIPI CSI-2 ports, up to four data lanes per port at 2.5 Gbit/s per lane |
 | Default output profile | Duplicate: both ports carry the same complete image |
 | Optional output profile | Left/right split: each CSI path carries half of one input image |
 | CSI connectors | Two 22-pin FPC connectors with Raspberry Pi CSI signal order |
@@ -33,7 +33,7 @@ C778 supports HDMI input up to **4K (3840×2160) at 60 Hz**, including **1080p (
 | Module power | Dedicated 5V input |
 | PCB dimensions | 56 × 56 mm; four Ø2.75 mm mounting holes |
 
-**Input capability and host capture capability are separate.** 4K60 and 1080p120 describe HDMI input. The resolution and frame rate a host can capture, display or encode also depend on the output profile, pixel format, CSI bandwidth and host software. Firmware determines the image carried by each port.
+To evaluate **1080p240**, check that the HDMI source and EDID support the timing and that the host accepts the firmware’s CSI-2 output format. Measure sustained capture, display, and encoding rates on the selected host.
 
 ## Main IC: LT6911UXE
 
@@ -49,7 +49,7 @@ LT6911UXE is Lontium's **HDMI 2.0 to single/dual-port MIPI DSI/CSI bridge**. On 
 
 Each IC port supports up to **four data lanes and one clock lane**, with a chip-level maximum of **2.5 Gbit/s per data lane**. C778 exposes the two CSI-2 paths through MIPI0 and MIPI1 to duplicate or split the same HDMI image.
 
-These are IC interface capabilities. Actual lane rate and video format depend on the module firmware, board wiring and host receiver. C778 exposes **CSI-2** for host video integration.
+At the chip’s maximum lane rate, a four-lane port has a nominal link rate of **10 Gbit/s**. A **1080p240** frame stream in 8-bit YUV 4:2:2 (16 bits per pixel) requires about **7.96 Gbit/s** of active-pixel payload before CSI-2 overhead. The actual lane rate and output format depend on the module firmware, board wiring, and host receiver.
 
 ### Audio and control
 
@@ -61,15 +61,16 @@ IC reference: [Lontium LT6911UXE product brief](https://www.lontiumsemi.com/Uplo
 
 ## HDMI input modes
 
-Typical supported input modes include:
+Common input modes and a high-refresh integration example:
 
 | Mode | Resolution | Refresh rate | Example use |
 | --- | --- | --- | --- |
 | 4K60 | 3840×2160 | 60 Hz | High-resolution desktops and video sources |
-| 1080p120 | 1920×1080 | 120 Hz | High-refresh-rate and motion-video capture |
+| 1080p240 | 1920×1080 | 240 Hz | High-refresh integration example. Validate the source and capture path. |
+| 1080p120 | 1920×1080 | 120 Hz | Timing used by the Pi 5B split-profile test configuration |
 | 1080p60 | 1920×1080 | 60 Hz | General capture and initial integration |
 
-The HDMI source must actually output the selected timing. For 1080p120, select 1920×1080 at 120 Hz on the source. Setting capture software to 120 fps cannot turn a 60 Hz source into a 120 Hz source.
+When the HDMI source and EDID expose 1080p240, select 1920×1080 at 240 Hz on the source and verify the captured frame rate on the host.
 
 Start with 1080p60 to verify wiring, drivers and colors, then select the target mode. 4K60 input does not mean that every CSI port can carry full 4K60 in every pixel format; determine the output configuration from the selected firmware and host platform.
 
@@ -91,14 +92,16 @@ In the default profile, **MIPI0 and MIPI1 transmit the same complete image**. Fo
 
 The split profile divides **one HDMI image into left and right halves**. Each CSI path carries one half for host-side stitching or separate processing.
 
-For **1920×1080 @ 120 Hz** input:
+For a **1920×1080 @ 240 Hz** integration target, the nominal split is:
 
 | Image | Resolution and rate |
 | --- | --- |
-| Complete HDMI input | 1920×1080 @ 120 Hz |
-| Left CSI half | 960×1080 @ 120 fps |
-| Right CSI half | 960×1080 @ 120 fps |
-| Correctly paired and stitched host image | 1920×1080 @ 120 fps |
+| Complete HDMI input | 1920×1080 @ 240 Hz |
+| Left CSI half | 960×1080 @ 240 fps |
+| Right CSI half | 960×1080 @ 240 fps |
+| Correctly paired and stitched host image | 1920×1080 @ 240 fps |
+
+The [Pi 5B test configuration](/docs/capture/c778-raspberry-pi-5) uses 960×1080 at 120 fps per path. Validate higher rates separately.
 
 ![Split profile: two 960×1080 halves form one 1920×1080 image](/assets/images/c778/output-split-en.svg)
 
