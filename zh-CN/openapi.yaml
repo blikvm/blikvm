@@ -7383,6 +7383,10 @@ components:
               type: boolean
             path:
               type: string
+            updatedAt:
+              type: string
+              format: date-time
+              description: When wg0.conf was last saved (RFC 3339, UTC). Present only when exists is true.
         webrtcPublicHost:
           type: object
           required: [effectiveHost, source]
