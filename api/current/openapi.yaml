@@ -2138,6 +2138,82 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/msd/flash:
+    parameters:
+      - in: query
+        name: path
+        required: true
+        description: Relative path inside the disconnected virtual USB drive.
+        schema:
+          type: string
+    get:
+      x-permission: media.use
+      tags: [msd]
+      summary: List a virtual USB subdirectory
+      operationId: listMsdFlashDirectory
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of files and subdirectories
+        '400':
+          description: Invalid path
+        '404':
+          description: Entry no longer exists
+        '409':
+          description: Virtual drive is connected or busy
+    delete:
+      x-permission: device.configure
+      tags: [msd]
+      summary: Delete a virtual USB file or directory
+      operationId: deleteMsdFlashEntry
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: kind
+          required: true
+          description: Expected entry type. Deleting a directory removes its contents.
+          schema:
+            type: string
+            enum: [file, directory]
+      responses:
+        '200':
+          description: Entry deleted
+        '400':
+          description: Invalid path
+        '404':
+          description: Entry no longer exists
+        '409':
+          description: Entry type changed or the virtual drive is locked
+  /api/v1/msd/flash/download:
+    get:
+      x-permission: device.configure
+      tags: [msd]
+      summary: Download a file from the disconnected virtual USB drive
+      operationId: downloadMsdFlashFile
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: File contents
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid path
+        '404':
+          description: Entry no longer exists
+        '409':
+          description: Entry is a directory or the virtual drive is locked
   /api/v1/msd/images/{name}:
     get:
       x-permission: device.configure
