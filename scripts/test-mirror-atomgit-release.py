@@ -121,6 +121,30 @@ class UploadTests(MirrorTestCase):
 
 
 class VerificationTests(MirrorTestCase):
+    def test_generated_source_archives_are_not_mirrored(self):
+        release = {"url": "https://github.com/blikvm/blikvm/releases/tag/v3.0.6",
+                   "isPrerelease": False, "name": "BliKVM 3.0.6"}
+        existing = {"assets": [
+            {"name": ASSET.name},
+            {"name": mirror.CHECKSUMS},
+            {"name": "Source code (zip)"},
+            {"name": "Source code (tar.gz)"},
+        ]}
+        checksum = (128, "b" * 64)
+        with patch.object(mirror, "api", return_value=existing) as api, \
+             patch.object(mirror, "verify_public") as verify, \
+             patch.object(mirror, "upload_and_verify") as upload:
+            mirror.sync(TAG, TOKEN, release, Path("."),
+                        {ASSET.name: EXPECTED, mirror.CHECKSUMS: checksum})
+        verify.assert_has_calls([
+            call(TAG, ASSET.name, EXPECTED),
+            call(TAG, mirror.CHECKSUMS, checksum),
+        ])
+        self.assertEqual(verify.call_count, 2)
+        upload.assert_not_called()
+        self.assertEqual([invocation.kwargs.get("method", "GET") for invocation in api.call_args_list],
+                         ["GET", "PATCH"])
+
     def test_existing_wrong_checksum_stops_sync_without_upload(self):
         release = {"url": "https://github.com/blikvm/blikvm/releases/tag/v3.0.6",
                    "isPrerelease": False, "name": "BliKVM 3.0.6"}
