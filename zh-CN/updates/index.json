@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T14:56:28.040Z",
+  "generatedAt": "2026-12-06T09:36:03.888Z",
   "targets": {
     "bcm2711": {
       "stable": {

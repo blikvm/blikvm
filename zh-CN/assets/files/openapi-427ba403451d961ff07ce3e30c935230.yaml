@@ -3062,6 +3062,15 @@ paths:
       summary: Upload a signed application package for offline installation
       operationId: uploadApplicationPackage
       security: [{bearerAuth: []}]
+      parameters:
+        - name: sha256
+          in: query
+          description: Digest returned by the upload preview. Required for locally signed applications.
+          schema: {$ref: '#/components/schemas/LocalApplicationDigest'}
+        - name: trustPublisher
+          in: query
+          description: Publisher fingerprint explicitly approved for the previewed local application package.
+          schema: {$ref: '#/components/schemas/LocalApplicationDigest'}
       requestBody:
         required: true
         content:
@@ -3078,6 +3087,81 @@ paths:
         '403': {description: Authenticated administrator session required}
         '409': {description: Another application task is in progress}
         '503': {description: Application service runtime is unavailable}
+  /api/v1/apps/upload/preview:
+    post:
+      x-permission: device.update
+      x-admin-account-required: true
+      tags: [system]
+      summary: Verify and preview an application package before installation
+      operationId: previewApplicationPackage
+      security: [{bearerAuth: []}]
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema: {type: string, format: binary, maxLength: 67108864}
+      responses:
+        '200':
+          description: Verified application package preview
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: {type: boolean}
+                  data: {$ref: '#/components/schemas/DeviceApplicationUploadPreview'}
+        '400': {description: Invalid or incompatible application package}
+        '401': {description: Authentication required}
+        '403': {description: Authenticated administrator session required}
+        '503': {description: Application service runtime is unavailable}
+  /api/v1/apps/publishers:
+    get:
+      x-permission: device.update
+      x-admin-account-required: true
+      tags: [system]
+      summary: List publishers trusted for local uploads on this device
+      operationId: listLocalApplicationPublishers
+      security: [{bearerAuth: []}]
+      responses:
+        '200':
+          description: Trusted local application publishers
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: {type: boolean}
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      required: [fingerprint]
+                      properties:
+                        fingerprint: {$ref: '#/components/schemas/LocalApplicationDigest'}
+        '401': {description: Authentication required}
+        '403': {description: Authenticated administrator session required}
+  /api/v1/apps/publishers/{fingerprint}:
+    delete:
+      x-permission: device.update
+      x-admin-account-required: true
+      tags: [system]
+      summary: Revoke a local publisher and disable its installed applications
+      operationId: revokeLocalApplicationPublisher
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: fingerprint, in: path, required: true, schema: {$ref: '#/components/schemas/LocalApplicationDigest'}}
+      responses:
+        '202':
+          description: Publisher revocation task queued
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeviceApplicationTaskResponse'}
+        '400': {description: Invalid publisher fingerprint}
+        '401': {description: Authentication required}
+        '403': {description: Authenticated administrator session required}
+        '409': {description: Another application task is in progress}
   /api/v1/apps/{id}/status:
     get:
       x-permission: device.update
@@ -6754,6 +6838,7 @@ paths:
   /api/v1/switch/{id}/activate:
     post:
       summary: Activate HDMI switch
+      description: 'Turning a switch off (isActive false) works even when this version cannot drive its model; turning it on then answers unsupported switch type.'
       operationId: postSwitchActivate
       x-permission: device.configure
       security: [{ bearerAuth: [] }]
@@ -6826,6 +6911,97 @@ paths:
         '400': { description: Invalid switch action or configuration }
         '401': { description: Authentication required }
         '403': { description: Required permission missing }
+  /api/v1/switch/models:
+    get:
+      summary: List switch models defined in Settings
+      operationId: getSwitchModels
+      x-permission: device.configure
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200': { description: 'The models, and error when switch_models.json cannot be used' }
+        '401': { description: Authentication required }
+        '403': { description: Required permission missing }
+    post:
+      summary: Define a switch model and add a switch that uses it
+      description: 'A model is data: baud rate, channel count and one command per channel. The new switch gets an id from 101 up.'
+      operationId: postSwitchModel
+      x-permission: device.configure
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, baud, channels, commands]
+              properties:
+                name: { type: string, maxLength: 32, description: 'At most 32 characters' }
+                method: { type: string, enum: [serial], description: 'How the switch is driven; only serial today' }
+                baud: { type: integer, enum: [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200] }
+                channels: { type: integer, minimum: 1, maximum: 64 }
+                commands:
+                  type: array
+                  description: 'One command per channel (the first selects channel 1): printable ASCII with the escapes \r \n \0 \\ and \xHH, 1 to 64 bytes each'
+                  items: { type: string }
+      responses:
+        '200': { description: 'The model with its id, and the id of the new switch' }
+        '400': { description: 'Invalid model, or the most models (16) already defined' }
+        '401': { description: Authentication required }
+        '403': { description: Required permission missing }
+        '409': { description: 'switch_models.json cannot be used; fix or remove it first' }
+  /api/v1/switch/models/{id}:
+    put:
+      summary: Change a switch model
+      description: 'Resizes the switches that use it and keeps the names of the channels that stay.'
+      operationId: putSwitchModel
+      x-permission: device.configure
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, baud, channels, commands]
+              properties:
+                name: { type: string, maxLength: 32, description: 'At most 32 characters' }
+                method: { type: string, enum: [serial], description: 'How the switch is driven; only serial today' }
+                baud: { type: integer, enum: [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200] }
+                channels: { type: integer, minimum: 1, maximum: 64 }
+                commands:
+                  type: array
+                  description: 'One command per channel (the first selects channel 1): printable ASCII with the escapes \r \n \0 \\ and \xHH, 1 to 64 bytes each'
+                  items: { type: string }
+      responses:
+        '200': { description: The changed model }
+        '400': { description: Invalid model }
+        '401': { description: Authentication required }
+        '403': { description: Required permission missing }
+        '404': { description: Switch model not found }
+        '409': { description: 'A switch that uses the model is on, or switch_models.json cannot be used' }
+    delete:
+      summary: Delete a switch model and the switches that use it
+      operationId: deleteSwitchModel
+      x-permission: device.configure
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Deleted }
+        '401': { description: Authentication required }
+        '403': { description: Required permission missing }
+        '404': { description: Switch model not found }
+        '409': { description: 'A switch that uses the model is on, or switch_models.json cannot be used' }
   /api/v1/network/certificate:
     get:
       x-permission: security.manage
@@ -7086,6 +7262,21 @@ components:
     DeviceApplicationId:
       type: string
       pattern: '^[a-z][a-z0-9-]{0,39}$'
+    LocalApplicationDigest:
+      type: string
+      pattern: '^[0-9a-f]{64}$'
+    DeviceApplicationUploadPreview:
+      type: object
+      required: [id, name, version, sha256, source]
+      properties:
+        id: {$ref: '#/components/schemas/DeviceApplicationId'}
+        packageId: {$ref: '#/components/schemas/DeviceApplicationId'}
+        name: {type: string}
+        version: {type: string}
+        sha256: {$ref: '#/components/schemas/LocalApplicationDigest'}
+        source: {type: string, enum: [official, local]}
+        publisherFingerprint: {$ref: '#/components/schemas/LocalApplicationDigest'}
+        publisherTrusted: {type: boolean}
     InstalledDeviceApplication:
       type: object
       required: [api, id, name, targets, minApp, fields, version, enabled]
@@ -7109,6 +7300,10 @@ components:
               required: {type: boolean}
         version: {type: string}
         enabled: {type: boolean}
+        source: {type: string, enum: [local]}
+        packageId: {$ref: '#/components/schemas/DeviceApplicationId'}
+        publisherFingerprint: {$ref: '#/components/schemas/LocalApplicationDigest'}
+        publisherTrusted: {type: boolean}
     DeviceApplicationCatalogEntry:
       type: object
       required: [id, name, description, version, targets, url, size, sha256]
