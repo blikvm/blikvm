@@ -3026,6 +3026,28 @@ paths:
               schema: {$ref: '#/components/schemas/DeviceApplicationTaskResponse'}
         '401': {description: Authentication required}
         '403': {description: Authenticated administrator session required}
+  /api/v1/apps/task/{id}:
+    delete:
+      x-permission: device.update
+      x-admin-account-required: true
+      tags: [system]
+      summary: Cancel the matching application download before installation starts
+      operationId: cancelApplicationDownload
+      security: [{bearerAuth: []}]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: {type: string}
+      responses:
+        '202':
+          description: Cancellation accepted. The task becomes canceled after cleanup.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DeviceApplicationTaskResponse'}
+        '401': {description: Authentication required}
+        '403': {description: Authenticated administrator session required}
+        '409': {description: The task is not a matching cancellable download}
   /api/v1/apps/install:
     post:
       x-permission: device.update
@@ -6918,7 +6940,7 @@ paths:
       x-permission: device.configure
       security: [{ bearerAuth: [] }]
       responses:
-        '200': { description: 'The models, and error when switch_models.json cannot be used' }
+        '200': { description: 'models: the models defined in Settings; builtins: the built-in switches as read-only models (item, name, baud, channels, commands, reportsChannel), each with the channels its switch uses, at most 64; error: set when switch_models.json cannot be used' }
         '401': { description: Authentication required }
         '403': { description: Required permission missing }
     post:
@@ -6938,7 +6960,7 @@ paths:
               properties:
                 name: { type: string, maxLength: 32, description: 'At most 32 characters' }
                 method: { type: string, enum: [serial], description: 'How the switch is driven; only serial today' }
-                baud: { type: integer, enum: [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200] }
+                baud: { type: integer, minimum: 46, maximum: 3000000, description: 'Requested baud rate. The selected serial device must support it.' }
                 channels: { type: integer, minimum: 1, maximum: 64 }
                 commands:
                   type: array
@@ -6973,7 +6995,7 @@ paths:
               properties:
                 name: { type: string, maxLength: 32, description: 'At most 32 characters' }
                 method: { type: string, enum: [serial], description: 'How the switch is driven; only serial today' }
-                baud: { type: integer, enum: [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200] }
+                baud: { type: integer, minimum: 46, maximum: 3000000, description: 'Requested baud rate. The selected serial device must support it.' }
                 channels: { type: integer, minimum: 1, maximum: 64 }
                 commands:
                   type: array
@@ -7326,7 +7348,9 @@ components:
           required: [id, state]
           properties:
             id: {type: string}
-            state: {type: string, enum: ['', working, downloading, installing, complete, error]}
+            appId: {$ref: '#/components/schemas/DeviceApplicationId'}
+            state: {type: string, enum: ['', working, probing, downloading, canceling, canceled, installing, complete, error]}
+            source: {type: string, description: Hostname of the selected download source}
             bytes: {type: integer, format: int64, minimum: 0}
             total: {type: integer, format: int64, minimum: 0}
             error: {type: string}
