@@ -1,34 +1,111 @@
-name: Mirror firmware to AtomGit
+name: Check AtomGit firmware mirror authentication
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: Published GitHub release tag to mirror
+        description: Firmware release tag to check
         required: true
         type: string
-permissions:
-  contents: read
-concurrency:
-  group: atomgit-firmware-mirror-${{ github.event.release.tag_name || inputs.tag }}
-  cancel-in-progress: false
+permissions: {}
 jobs:
-  mirror:
-    if: github.repository == 'blikvm/blikvm'
-    # Set ATOMGIT_RUNNER to the label of a trusted runner with good AtomGit connectivity.
-    runs-on: ${{ vars.ATOMGIT_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 90
+  preflight:
+    if: github.repository == 'blikvm/blikvm' && github.ref == 'refs/heads/codex/atomgit-auth-preflight-jqJdiH' && inputs.tag == 'v3.1.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: master
-          persist-credentials: false
-      - name: Check upload recovery behavior
-        run: python3 -B scripts/test-mirror-atomgit-release.py
-      - name: Sync and verify firmware assets
+      - name: Check the existing secret using read-only AtomGit requests
         env:
-          GH_TOKEN: ${{ github.token }}
           ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
-          SOURCE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
-        run: python3 scripts/mirror-atomgit-release.py "$SOURCE_TAG"
+        run: |
+          python3 - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from http.client import HTTPException
+          import json
+          import os
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode
+          from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+          HOSTS = ("api.atomgit.com", "api.gitcode.com")
+          OWNER = "weixin_43053387"
+          FIRMWARE = f"{OWNER}/blikvm-firmware-mirror"
+          APPS = f"{OWNER}/blikvm-apps-mirror"
+          PROBES = (
+              ("user", "/user", {}, OWNER),
+              ("personal-repos", "/user/repos", {"type": "personal", "per_page": 10}, OWNER),
+              ("firmware-repo", f"/repos/{FIRMWARE}", {}, FIRMWARE),
+              ("firmware-v3.1.0", f"/repos/{FIRMWARE}/releases/tags/v3.1.0", {}, "v3.1.0"),
+              ("firmware-v3.1.1", f"/repos/{FIRMWARE}/releases/tags/v3.1.1", {}, "v3.1.1"),
+              ("apps-repo", f"/repos/{APPS}", {}, APPS),
+          )
+          METHODS = ("anonymous", "bearer", "private-token", "query")
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          def summary(label, expected, data):
+              if label == "personal-repos":
+                  if not isinstance(data, list):
+                      return "unexpected_response"
+                  names = {item.get("full_name") for item in data if isinstance(item, dict)}
+                  correct_owner = any(isinstance(name, str) and name.startswith(f"{expected}/") for name in names)
+                  return f"expected_namespace={correct_owner} firmware_listed={FIRMWARE in names} apps_listed={APPS in names}"
+              if not isinstance(data, dict):
+                  return "unexpected_response"
+              if label == "user":
+                  return f"expected_account={data.get('login') == expected}"
+              if label.endswith("-repo"):
+                  permissions = data.get("permissions")
+                  push = permissions.get("push") if isinstance(permissions, dict) else None
+                  push_status = str(push) if isinstance(push, bool) else "unknown"
+                  return f"expected_repo={data.get('full_name') == expected} public={data.get('private') is False} push_permission={push_status}"
+              return f"expected_tag={data.get('tag_name') == expected}"
+
+          def probe(opener, host, method, label, route, parameters, expected, token):
+              query = dict(parameters)
+              headers = {"Accept": "application/json"}
+              if method == "bearer":
+                  headers["Authorization"] = f"Bearer {token}"
+              if method == "private-token":
+                  headers["PRIVATE-TOKEN"] = token
+              if method == "query":
+                  query["access_token"] = token
+              suffix = f"?{urlencode(query)}" if query else ""
+              try:
+                  request = Request(f"https://{host}/api/v5{route}{suffix}", headers=headers, method="GET")
+                  with opener.open(request, timeout=10) as response:
+                      try:
+                          data = json.loads(response.read(1024 * 1024))
+                          result = summary(label, expected, data)
+                      except (ValueError, TypeError, RecursionError):
+                          result = "unexpected_response"
+                      return f"HTTP {response.status} {result}"
+              except HTTPError as error:
+                  error.close()
+                  return f"HTTP {error.code}"
+              except (HTTPException, URLError, OSError, ValueError):
+                  return "connection_error"
+
+          def check_host(host, token):
+              opener = build_opener(NoRedirect)
+              for label, route, parameters, expected in PROBES:
+                  for method in METHODS:
+                      if method == "anonymous" and label in ("user", "personal-repos"):
+                          continue
+                      result = probe(opener, host, method, label, route, parameters, expected, token)
+                      print(f"{host} {method} {label} {result}", flush=True)
+
+          token = os.environ.get("ATOMGIT_TOKEN")
+          if not token:
+              raise SystemExit("GitHub Actions did not supply ATOMGIT_TOKEN.")
+          if any(ord(character) < 33 or ord(character) > 126 for character in token):
+              raise SystemExit("ATOMGIT_TOKEN contains invalid whitespace or non-ASCII characters.")
+          with ThreadPoolExecutor(max_workers=len(HOSTS)) as pool:
+              tasks = [pool.submit(check_host, host, token) for host in HOSTS]
+              for task in tasks:
+                  try:
+                      task.result()
+                  except Exception:
+                      raise SystemExit("Unexpected diagnostic error. The response and credentials were omitted.") from None
+          PY
