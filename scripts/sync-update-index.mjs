@@ -11,7 +11,7 @@ const rules = [
   [/^blikvm-v1-v2-v3-system-(.+)\.raucb$/, 'bcm2711', 'system'],
   [/^blikvm-v4-app-(.+)\.tar\.gz$/, 'sun50i', 'app'],
   [/^blikvm-v4-system-(.+)\.raucb$/, 'sun50i', 'system'],
-  [/^blikvm-rv1126b-app-(.+)\.tar\.gz$/, 'rv1126b', 'app'],
+  [/^blikvm-rv1126b(?:-tc358743)?-app-(.+)\.tar\.gz$/, 'rv1126b', 'app'],
   [/^blikvm-rv1126b-lt6911uxe-system-(.+)\.raucb$/, 'rv1126b-lt6911uxe', 'system'],
   [/^blikvm-rv1126b-lt7911uxc-system-(.+)\.raucb$/, 'rv1126b-lt7911uxc', 'system'],
   [/^blikvm-rv1126b-tc358743-system-(.+)\.raucb$/, 'rv1126b-tc358743', 'system'],

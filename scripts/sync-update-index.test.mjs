@@ -13,6 +13,25 @@ test('real packaging names separate tracks and platforms; images and legacy pack
  assert.equal(index.targets['rv1126b-tc358743'].preview.system.version,'3.0.0');
  assert.equal(index.targets['rv1126b-lt6911uxe'].preview.system,null);
 });
+test('the TC358743 App filename uses the shared RV1126B App track', () => {
+ const latestApp = 'blikvm-rv1126b-tc358743-app-3.1.1.tar.gz';
+ const releases = [
+   release(1, ['blikvm-rv1126b-app-3.1.0.tar.gz', 'blikvm-rv1126b-lt6911uxe-system-3.0.9.raucb']),
+   release(2, [latestApp, 'blikvm-rv1126b-tc358743-system-3.1.1.raucb']),
+ ];
+ releases[1].assets[0].digest = 'sha256:' + 'a'.repeat(64);
+ const legacy = buildIndex(releases.slice(0, 1)).targets;
+ assert.equal(legacy.rv1126b.stable.app.version, '3.1.0');
+
+ const { targets } = buildIndex(releases);
+ assert.equal(targets.rv1126b.stable.app.version, '3.1.1');
+ assert.equal(targets.rv1126b.stable.app.artifact.name, latestApp);
+ assert.equal(targets.rv1126b.stable.system, null);
+ assert.equal(targets['rv1126b-tc358743'].stable.app, null);
+ assert.equal(targets['rv1126b-tc358743'].stable.system.version, '3.1.1');
+ assert.equal(targets['rv1126b-lt6911uxe'].stable.system.version, '3.0.9');
+ assert.equal(targets['rv1126b-lt7911uxc'].stable.system, null);
+});
 test('highest semantic version wins regardless of release order; independent track history',()=>{
  const x=buildIndex([release(1,['blikvm-v4-app-3.9.0.tar.gz']),release(2,['blikvm-v4-app-3.10.0.tar.gz']),release(3,['blikvm-v4-system-3.8.0.raucb'])]);
  assert.equal(x.targets.sun50i.stable.app.version,'3.10.0'); assert.equal(x.targets.sun50i.stable.system.version,'3.8.0');
