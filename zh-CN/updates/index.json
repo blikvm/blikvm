@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T09:04:43.953Z",
+  "generatedAt": "2026-12-07T10:22:41.837Z",
   "targets": {
     "bcm2711": {
       "stable": {
@@ -32,7 +32,6 @@
             "name": "blikvm-v1-v2-v3-app-3.0.3.tar.gz",
             "size": 31810703,
             "sha256": "a2b5d40e224400d6f8fcde02aab7c76ea2c176e47f5e651405ad75ca8c4671d2",
-            "atomgit": true,
             "minOSVersion": "3.0.3"
           }
         },
@@ -43,7 +42,6 @@
             "name": "blikvm-v1-v2-v3-system-3.0.3.raucb",
             "size": 132065821,
             "sha256": "033fdc9aca81bad1542d25781aa6121a71703f6acfa650932e2fa445e356ed49",
-            "atomgit": true,
             "bundledAppVersion": "3.0.3"
           }
         }
@@ -79,7 +77,6 @@
             "name": "blikvm-v4-app-3.0.3.tar.gz",
             "size": 29592432,
             "sha256": "5c543b914f5edb7d05f0abe6c1a574854825e5e31eecec5a4b2755cabcda079a",
-            "atomgit": true,
             "minOSVersion": "3.0.3"
           }
         },
@@ -90,7 +87,6 @@
             "name": "blikvm-v4-system-3.0.3.raucb",
             "size": 125237173,
             "sha256": "d50b5c9f48214fca9b8bc50955db863b04f073fa1a925b38d729daba86726280",
-            "atomgit": true,
             "bundledAppVersion": "3.0.3"
           }
         }
@@ -99,14 +95,13 @@
     "rv1126b": {
       "stable": {
         "app": {
-          "version": "3.1.0",
-          "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.0",
+          "version": "3.1.1",
+          "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.1",
           "artifact": {
-            "name": "blikvm-rv1126b-app-3.1.0.tar.gz",
-            "size": 31286675,
-            "sha256": "3f1b0b2326ff30597cc290b836312d6a7290c1cb0c339dbfbef58352501c2207",
-            "atomgit": true,
-            "minOSVersion": "3.1.0"
+            "name": "blikvm-rv1126b-tc358743-app-3.1.1.tar.gz",
+            "size": 36691087,
+            "sha256": "e2dea20b6fa570da4e8389f9f98d5c4e9b1674de7de9d632db77e5b602a2b2b9",
+            "minOSVersion": "3.1.1"
           }
         },
         "system": null
@@ -119,7 +114,6 @@
             "name": "blikvm-rv1126b-app-3.0.3.tar.gz",
             "size": 29447993,
             "sha256": "3bf890e5b48f925f1af08595056daaf09405cd1556276da74358e5553ca6bda3",
-            "atomgit": true,
             "minOSVersion": "3.0.3"
           }
         },
@@ -148,7 +142,6 @@
             "name": "blikvm-rv1126b-tc358743-system-3.0.3.raucb",
             "size": 106170293,
             "sha256": "024b41258880d2ed1b2f82f1e82ad5eb8bb7e77ef1c4136b0624d3a134217850",
-            "atomgit": true,
             "bundledAppVersion": "3.0.3"
           }
         }
