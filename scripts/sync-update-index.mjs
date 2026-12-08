@@ -79,16 +79,29 @@ function sameAsset(source, mirror) {
   return source && mirror && assetSHA(source) && source.digest === mirror.digest && source.size === mirror.size;
 }
 
-async function jsonIfAvailable(url, fetchImpl, headers) {
+async function jsonIfAvailable(url, fetchImpl, options) {
   try {
-    const response = await fetchImpl(url, { headers, signal: AbortSignal.timeout(10000) });
+    const response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(10000) });
     return response.ok ? response : null;
   } catch { return null; }
 }
 
+async function atomgitReleaseIfAvailable(tag, fetchImpl, options) {
+  const url = `https://api.atomgit.com/api/v5/repos/weixin_43053387/blikvm-firmware-mirror/releases/tags/${encodeURIComponent(tag)}`;
+  if (options) {
+    const response = await jsonIfAvailable(url, fetchImpl, options);
+    if (response) return response;
+  }
+  return jsonIfAvailable(url, fetchImpl);
+}
+
 // Downloads are optional additions to schema 1. Older devices keep using
 // releaseUrl, and an unavailable mirror never prevents a GitHub update.
-export async function enrichIndex(index, releases, fetchImpl = fetch, token = process.env.GITHUB_TOKEN) {
+export async function enrichIndex(index, releases, fetchImpl = fetch,
+  token = process.env.GITHUB_TOKEN, atomgitToken = process.env.ATOMGIT_TOKEN) {
+  const mirrorOptions = atomgitToken
+    ? { headers: { Authorization: `Bearer ${atomgitToken}` }, redirect: 'error' }
+    : undefined;
   const candidates = new Map();
   for (const family of Object.values(index.targets)) {
     for (const channel of Object.values(family)) {
@@ -108,10 +121,10 @@ export async function enrichIndex(index, releases, fetchImpl = fetch, token = pr
     const manifest = upstream.get('SHA256SUMS');
     const infoAsset = upstream.get('BUILD-INFO.json');
     const [mirrorResponse, infoResponse] = await Promise.all([
-      jsonIfAvailable(`https://api.atomgit.com/api/v5/repos/weixin_43053387/blikvm-firmware-mirror/releases/tags/${encodeURIComponent(tag)}`, fetchImpl),
+      atomgitReleaseIfAvailable(tag, fetchImpl, mirrorOptions),
       infoAsset?.size > 0 && infoAsset.size <= 1024 * 1024 && assetSHA(infoAsset) && Number.isSafeInteger(infoAsset.id)
         ? jsonIfAvailable(`https://api.github.com/repos/${REPOSITORY}/releases/assets/${infoAsset.id}`, fetchImpl, {
-            Accept: 'application/octet-stream', ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            headers: { Accept: 'application/octet-stream', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
           })
         : null,
     ]);
