@@ -27,6 +27,7 @@ jobs:
       - name: Refresh from published Release assets
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
         run: node scripts/sync-update-index.mjs
       - name: Deploy website with refreshed index
         env:

@@ -67,11 +67,71 @@ test('adds only matching AtomGit assets and build metadata without changing sche
  const fetchImpl=async url => url.startsWith('https://api.github.com') ? new Response(info) : Response.json({
    tag_name:'v3.0.4',assets:[{...entries[0],type:'attach'},{...entries[1],type:'attach',size:99},{...entries[2],type:'attach'}],
  });
- const index=await enrichIndex(buildIndex(releases),releases,fetchImpl,'');
+ const index=await enrichIndex(buildIndex(releases),releases,fetchImpl,'','');
  assert.equal(index.schemaVersion,1);
  assert.deepEqual(index.targets.bcm2711.stable.app.artifact,{name,size:100,sha256:files[name].sha256,atomgit:true,minOSVersion:'3.0.4'});
  assert.deepEqual(index.targets.bcm2711.stable.system.artifact,{name:sys,size:100,sha256:files[sys].sha256,bundledAppVersion:'3.0.4'});
- const noMirror=await enrichIndex(buildIndex(releases),releases,async()=>new Response(null,{status:503}),'');
+ const noMirror=await enrichIndex(buildIndex(releases),releases,async()=>new Response(null,{status:503}),'','');
  assert.equal(noMirror.targets.bcm2711.stable.app.artifact.atomgit,undefined);
  assert.equal(noMirror.targets.bcm2711.stable.app.releaseUrl,releases[0].html_url);
+});
+
+test('AtomGit authentication stays on the exact mirror request and keeps BUILD-INFO independent', async () => {
+  const name = 'blikvm-v1-v2-v3-app-3.1.1.tar.gz';
+  const sha256 = 'a'.repeat(64);
+  const info = Buffer.from(JSON.stringify({
+    platforms: [{ files: { [name]: { size: 100, sha256 } }, minimumOS: '3.1.1' }],
+  }));
+  const packageAsset = { ...asset(name), digest: `sha256:${sha256}` };
+  const checksumAsset = { ...asset('SHA256SUMS'), digest: `sha256:${'b'.repeat(64)}` };
+  const infoAsset = { ...asset('BUILD-INFO.json'), id: 77, size: info.length,
+    digest: `sha256:${createHash('sha256').update(info).digest('hex')}` };
+  const releases = [release(1, [], {
+    html_url: 'https://github.com/blikvm/blikvm/releases/tag/v3.1.1',
+    assets: [packageAsset, checksumAsset, infoAsset],
+  })];
+  const mirrorUrl = 'https://api.atomgit.com/api/v5/repos/weixin_43053387/blikvm-firmware-mirror/releases/tags/v3.1.1';
+  const infoUrl = 'https://api.github.com/repos/blikvm/blikvm/releases/assets/77';
+  for (const [atomgitToken, mirrorStatuses, mirrored] of [
+    ['', [200], true],
+    ['mirror-credential', [200], true],
+    ['mirror-credential', [401, 200], true],
+    ['mirror-credential', [429, 200], true],
+    ['mirror-credential', [429, 429], false],
+    ['mirror-credential', [302, 200], true],
+    ['mirror-credential', [302, 503], false],
+  ]) {
+    const calls = [];
+    const fetchImpl = async (url, options) => {
+      calls.push({ url, options });
+      if (url === infoUrl) return new Response(info);
+      assert.equal(url, mirrorUrl);
+      const status = mirrorStatuses[calls.filter(call => call.url === mirrorUrl).length - 1];
+      assert.ok(status, 'unexpected extra mirror request');
+      if (status === 302) return new Response(null, { status, headers: { Location: 'https://example.org/' } });
+      if (status !== 200) return new Response(null, { status });
+      return Response.json({ tag_name: 'v3.1.1', assets: [packageAsset, checksumAsset]
+        .map(entry => ({ ...entry, type: 'attach' })) });
+    };
+
+    const index = await enrichIndex(buildIndex(releases), releases, fetchImpl, 'github-credential', atomgitToken);
+    const mirrorRequests = calls.filter(call => call.url === mirrorUrl);
+    assert.equal(mirrorRequests.length, mirrorStatuses.length);
+    for (const [i, { options }] of mirrorRequests.entries()) {
+      const authenticated = i === 0 && Boolean(atomgitToken);
+      assert.equal(new Headers(options.headers).get('authorization'), authenticated ? `Bearer ${atomgitToken}` : null);
+      assert.equal(options.redirect, authenticated ? 'error' : undefined);
+    }
+    const infoRequests = calls.filter(call => call.url === infoUrl);
+    assert.equal(infoRequests.length, 1);
+    const infoRequest = infoRequests[0].options;
+    const infoHeaders = new Headers(infoRequest.headers);
+    assert.equal(infoHeaders.get('authorization'), 'Bearer github-credential');
+    assert.equal(infoHeaders.get('accept'), 'application/octet-stream');
+    assert.equal(infoRequest.redirect, undefined);
+    const result = index.targets.bcm2711.stable.app;
+    assert.equal(result.releaseUrl, releases[0].html_url);
+    assert.deepEqual(result.artifact, { name, size: 100, sha256, minOSVersion: '3.1.1',
+      ...(mirrored ? { atomgit: true } : {}) });
+  }
 });

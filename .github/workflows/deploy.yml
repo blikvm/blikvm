@@ -69,6 +69,7 @@ jobs:
       - name: Generate public update index from published Releases
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
         run: node scripts/sync-update-index.mjs
 
       - name: Record website revision
