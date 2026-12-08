@@ -3093,6 +3093,10 @@ paths:
           in: query
           description: Publisher fingerprint explicitly approved for the previewed local application package.
           schema: {$ref: '#/components/schemas/LocalApplicationDigest'}
+        - name: fullAccess
+          in: query
+          description: Grant the previewed local application root privileges and device network access. Requires the approved publisher fingerprint and runtime support.
+          schema: {type: boolean, enum: [true]}
       requestBody:
         required: true
         content:
@@ -7299,6 +7303,8 @@ components:
         source: {type: string, enum: [official, local]}
         publisherFingerprint: {$ref: '#/components/schemas/LocalApplicationDigest'}
         publisherTrusted: {type: boolean}
+        fullAccessSupported: {type: boolean}
+        fullAccess: {type: boolean}
     InstalledDeviceApplication:
       type: object
       required: [api, id, name, targets, minApp, fields, version, enabled]
@@ -7326,6 +7332,7 @@ components:
         packageId: {$ref: '#/components/schemas/DeviceApplicationId'}
         publisherFingerprint: {$ref: '#/components/schemas/LocalApplicationDigest'}
         publisherTrusted: {type: boolean}
+        fullAccess: {type: boolean}
     DeviceApplicationCatalogEntry:
       type: object
       required: [id, name, description, version, targets, url, size, sha256]
