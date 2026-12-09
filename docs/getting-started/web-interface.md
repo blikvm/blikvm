@@ -21,6 +21,8 @@ The console combines the controlled computer's picture, input tools and device s
 
 **Paste is keyboard input, not a shared clipboard or file transfer.** Results depend on keyboard layout and focus. OCR processes video pixels; it does not read the computer's files or clipboard. Audio and camera tools also depend on configuration, permissions and browser support.
 
+English and other characters available on the target layout need no target OS setup. For characters outside that layout, such as Chinese and Japanese text, see the [paste setup guide](../peripheral-devices/paste-ocr.md).
+
 ## Settings: find an entry by task
 
 Open the gear icon, choose a group and enter a function. Use the back arrow to return.

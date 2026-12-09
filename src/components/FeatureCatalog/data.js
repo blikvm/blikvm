@@ -12,7 +12,7 @@ export const featureGroups = [
       }],
       ['鼠标模式与防休眠', 'Mouse modes and jiggler', '按操作场景选择鼠标模式，或使用鼠标微动保持活动。', 'Choose a mouse mode or use the mouse jiggler to keep the target active.', 'peripheral-devices/keyboard-mouse/mouse-jiggler'],
       ['组合键与宏', 'Shortcuts and macros', '发送快捷键或运行配置好的按键序列。', 'Send shortcuts or run a configured key sequence.', 'peripheral-devices/keyboard-mouse/shortcuts'],
-      ['文本输入与 OCR', 'Text input and OCR', '通过模拟键盘输入文本，或识别画面中选定区域的文字。', 'Type text through keyboard emulation or recognize text in a selected region of the screen.', 'peripheral-devices/paste-ocr'],
+      ['文本输入与 OCR', 'Text input and OCR', '通过模拟键盘粘贴文本，或识别画面中的文字。英文等当前布局可直接输入的字符无需配置被控系统。中文、日文等超出布局范围的字符，需要按 Windows 或 Linux 的要求设置。', 'Paste text through keyboard emulation or recognize text on screen. English and other characters available on the target layout need no target OS setup. Characters outside that layout, such as Chinese and Japanese text, require Windows or Linux Unicode input setup.', 'peripheral-devices/paste-ocr'],
       ['界面偏好', 'Interface preferences', '调整控制台主题、语言和界面偏好。', 'Adjust console theme, language, and interface preferences.', 'function/interface-preferences'],
     ],
   },
