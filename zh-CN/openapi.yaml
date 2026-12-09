@@ -3234,19 +3234,27 @@ paths:
           required: true
           schema: {type: string, enum: [connect, disconnect, uninstall]}
       requestBody:
-        description: Connect requires settings keyed by the signed application's declared fields.
+        description: >-
+          Connect requires settings keyed by the signed application's declared fields.
+          Uninstall retains configuration for WireGuard, Tailscale, ZeroTier and DDNS-Go
+          unless removeData is explicitly true. An empty uninstall body is accepted.
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties: {type: string, maxLength: 2048}
+              anyOf:
+                - type: object
+                  additionalProperties: {type: string, maxLength: 2048}
+                - type: object
+                  properties:
+                    removeData: {type: boolean, default: false}
+                  additionalProperties: false
       responses:
         '202':
           description: Application task queued
           content:
             application/json:
               schema: {$ref: '#/components/schemas/DeviceApplicationTaskResponse'}
-        '400': {description: Malformed connection settings}
+        '400': {description: Malformed connection settings or uninstall options}
         '401': {description: Authentication required}
         '403': {description: Authenticated administrator session required}
         '404': {description: Application or action does not exist}
@@ -6110,7 +6118,11 @@ paths:
                   url: { type: string }
                   version:
                     type: string
-                    description: Installed ddns-go version. An empty value means it could not be read.
+                    description: Installed App Center package or built-in ddns-go version.
+                  provider:
+                    type: string
+                    enum: [legacy, app]
+                    description: DDNS-GO provider currently selected by the appliance.
         '400':
           description: Invalid request parameters
         '401':
@@ -6339,7 +6351,7 @@ paths:
       x-permission: kvm.view
       operationId: getApiV1Capabilities
       summary: GET /api/v1/capabilities
-      description: Native backend endpoint. Requires the permission declared by x-permission when authentication is enabled.
+      description: The ddnsApp flag and vpnAppProviders map indicate which Remote Access services can use their App Center entries without hiding an active or configured legacy provider.
       security: [{ bearerAuth: [] }]
       responses:
         '200':
