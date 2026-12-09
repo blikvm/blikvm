@@ -216,7 +216,11 @@ The host needs a matching LT6911UXE media driver, CSI receiver driver and device
 - [Raspberry Pi 5B](/docs/capture/c778-raspberry-pi-5): dual-CSI integration, environment checks, capture and image validation.
 - [RV1126B](/docs/capture/c778-rv1126b): CSI, I²C, I²S and BSP integration using Luckfox Aura as a reference.
 
-Driver source, installer packages and chip firmware downloads are being organized. Firmware must match the board revision and output profile; do not mix duplicate/split or RGB/YUV configurations. Download links will be added to the platform guides when ready.
+### Firmware update through the CSI cable
+
+C778 supports in-system firmware updates over the I²C control lines in its CSI cable. On the validated Raspberry Pi 5B CAM/DISP 0 setup, stop capture and keep C778 powered and connected while the tool backs up, writes and verifies the Flash. Reset the C778 itself to load the new image, then resume capture. The Pi can stay running.
+
+Use [the Pi 5B firmware update procedure](/docs/capture/c778-raspberry-pi-5#csi-firmware-update) with a firmware file matched to your board revision and output profile.
 
 ## Frequently asked questions
 

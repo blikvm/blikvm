@@ -57,6 +57,12 @@ bash scripts/load.sh
 
 `C778 development driver is bound on CSI0` confirms that the video driver is bound.
 
+## Update firmware over CSI {#csi-firmware-update}
+
+The C778 updater uses the I²C control lines in the CSI cable on Pi 5B CAM/DISP 0. With capture stopped and C778 powered, the tool checks the LT6911UXE ID, backs up the original Flash, programs a matching image, and verifies all 32 KiB by readback. After a verified write, use C778 RSTN or cycle the module's 5 V power. Check the running version before starting capture again.
+
+See the [C778 updater and instructions](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/firmware-update.md).
+
 ## Capture video
 
 Enable video output on your HDMI source, then inspect the input, configure capture and read 120 frames:

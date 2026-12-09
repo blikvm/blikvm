@@ -28,6 +28,11 @@ export default function C778() {
         <p className={s.note}>{t('1080p240 需要 HDMI 源和 EDID 提供对应时序，固件输出的像素格式也要与主机匹配。持续采集、显示和编码的帧率需按平台实测。', 'For 1080p240, the HDMI source and EDID must support the timing, and the firmware output format must match the host. Verify sustained capture, display, and encoding rates on the selected platform.')}</p>
       </section>
       <C778Cases />
+      <section className={s.section}>
+        <h2>{t('软件支持', 'Software support')}</h2>
+        <p>{t('支持通过原 CSI 排线内的 I²C 控制线热更新固件，已在树莓派 5B CAM/DISP 0 验证。烧录时暂停采集，回读校验通过后复位 C778 即可加载新固件。', 'Firmware can be updated over the I²C control lines in the existing CSI cable, validated on Raspberry Pi 5B CAM/DISP 0. Pause capture during programming and reset C778 after readback verification to load the new image.')}</p>
+        <Link to={`${base}/docs/capture/c778-raspberry-pi-5#csi-firmware-update`}>{t('查看固件更新步骤 →', 'Read the firmware update procedure →')}</Link>
+      </section>
       <section id="platforms" className={s.section}><p className={s.eyebrow}>PLATFORM GUIDES</p><h2>{t('按主机选择接入方式', 'Choose the integration path for your host')}</h2><div className={s.platforms}>
         <article><span className={s.status}>{t('优先验证', 'Validation priority')}</span><h3>Raspberry Pi 5B</h3><p>{t('双 CAM/DISP 接入，配套 LT 驱动、RP1-CFE 和设备树。现有厂测包依赖精确内核版本。', 'Dual CAM/DISP connection with LT and RP1-CFE drivers plus a device-tree overlay. The existing test bundle requires an exact kernel match.')}</p><Link to={`${base}/docs/capture/c778-raspberry-pi-5`}>{t('查看 Pi 5B 指南 →', 'Read the Pi 5B guide →')}</Link></article>
         <article><span className={s.status}>{t('适配中', 'Integration in progress')}</span><h3>RV1126B</h3><p>{t('以 Luckfox Aura 为例，整理单路四 Lane CSI、I²C 与 I²S 接入。板级连接和输出模式需实物确认。', 'Luckfox Aura reference integration using one four-lane CSI path, I²C and I²S. Board wiring and output modes need hardware verification.')}</p><Link to={`${base}/docs/capture/c778-rv1126b`}>{t('查看 RV1126B 指南 →', 'Read the RV1126B guide →')}</Link></article>

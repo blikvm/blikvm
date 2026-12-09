@@ -57,6 +57,12 @@ bash scripts/load.sh
 
 看到 `C778 development driver is bound on CSI0` 表示视频驱动已绑定。
 
+## 通过 CSI 排线热更新固件 {#csi-firmware-update}
+
+在 Pi 5B 的 CAM/DISP 0 上，烧录工具通过原 CSI 排线内的 I²C 控制线访问 LT6911UXE。退出采集程序后保持模块供电。工具会检查芯片、备份原 Flash、写入配套固件，再逐字节校验 32 KiB 固件区。校验通过后，用 RSTN 或给 C778 的 5 V 供电断电再上电，确认运行版本后再开始采集。
+
+参见 [C778 烧录工具与操作说明](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/firmware-update.zh-CN.md)。
+
 ## 获取图像
 
 让 HDMI 源输出画面，然后检查输入、配置采集并读取 120 帧：
