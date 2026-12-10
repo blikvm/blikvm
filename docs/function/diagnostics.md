@@ -14,6 +14,7 @@ Diagnostic bundles may contain configuration, logs, addresses and device details
 ## Video and system monitoring
 
 - See [HDMI analysis and latency](../video/latency.md) for video details.
+- See [Monitoring](./monitoring.md) to collect temperature, memory, uptime and storage with a monitoring system.
 - Enable Prometheus in advanced settings if needed and check its status. Collectors must meet API authentication and permissions; do not expose monitoring publicly by default.
 - For permission errors check roles; for missing capabilities check image components before reinstalling drivers.
 
