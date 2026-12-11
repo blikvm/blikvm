@@ -105,6 +105,7 @@ export default {
         "function/vnc",
         "function/expand-filesystem",
         "function/diagnostics",
+        "function/monitoring",
         "function/factory-reset",
         "getting-started/flashing-os"
       ]
