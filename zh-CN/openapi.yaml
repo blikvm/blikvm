@@ -7655,12 +7655,59 @@ components:
             uptimeSec:
               type: integer
               format: int64
+              description: Seconds since the web server process started (resets on every app restart). For the device uptime use system.uptimeSec.
             pid:
               type: integer
               format: int64
             system:
               type: object
               additionalProperties: true
+              description: Host facts sampled at request time. Fields are left out when the host does not provide them.
+              properties:
+                cpuUsagePercent:
+                  type: number
+                  nullable: true
+                  description: CPU busy percent since the previous sample; null until two samples exist.
+                uptimeSec:
+                  type: number
+                  description: Seconds since the device booted (/proc/uptime).
+                loadAvg1:
+                  type: number
+                loadAvg5:
+                  type: number
+                loadAvg15:
+                  type: number
+                memTotalKB:
+                  type: integer
+                  format: int64
+                  description: Total memory in KiB (/proc/meminfo MemTotal).
+                memAvailableKB:
+                  type: integer
+                  format: int64
+                  description: Memory available for new work in KiB (/proc/meminfo MemAvailable).
+                thermalC:
+                  type: object
+                  additionalProperties:
+                    type: number
+                  description: Temperature in degrees Celsius per thermal zone, keyed by zone type (for example cpu-thermal).
+            storage:
+              type: object
+              required: [path, totalBytes, usedBytes, availBytes]
+              description: The writable data partition. Left out when it cannot be read.
+              properties:
+                path:
+                  type: string
+                  example: /data
+                totalBytes:
+                  type: integer
+                  format: int64
+                usedBytes:
+                  type: integer
+                  format: int64
+                availBytes:
+                  type: integer
+                  format: int64
+                  description: Bytes free for ordinary users, as reported by df.
     RestartResponse:
       type: object
       required: [ok, data]
