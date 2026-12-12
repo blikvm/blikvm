@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T07:16:31.743Z",
+  "generatedAt": "2026-12-12T07:32:01.355Z",
   "targets": {
     "bcm2711": {
       "stable": {
@@ -77,13 +77,12 @@
       },
       "preview": {
         "app": {
-          "version": "3.1.2-dev.14",
-          "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2-dev.14",
+          "version": "3.1.2-dev.16",
+          "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2-dev.16",
           "artifact": {
-            "name": "blikvm-v4-app-3.1.2-dev.14.tar.gz",
-            "size": 36951477,
-            "sha256": "7021f813fbf3a394685f5066743ceaf3ead73e6b05c113282d194814cda45fa2",
-            "atomgit": true,
+            "name": "blikvm-v4-app-3.1.2-dev.16.tar.gz",
+            "size": 36951993,
+            "sha256": "0ab270c50f69d8c1a6e34556db828e15c79c667b6d6bac838d43bc274551f9da",
             "minOSVersion": "3.1.1"
           }
         },
