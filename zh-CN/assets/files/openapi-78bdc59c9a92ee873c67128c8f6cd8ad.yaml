@@ -5273,41 +5273,69 @@ paths:
         '403':
           description: Permission denied
   /api/v1/video/resolution:
+    get:
+      x-permission: device.configure
+      tags: [stream]
+      summary: Get selectable capture resolutions
+      description: Available when capabilities includes captureResolutionControl. Effective dimensions come from the live input.
+      operationId: getVideoResolution
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Capture modes and current resolution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaptureResolutionResponse'
+        '401':
+          description: Authentication required
+        '403':
+          description: Permission denied
+        '405':
+          description: This device does not offer capture resolution control
     post:
       x-permission: device.configure
       tags: [stream]
       summary: Set video resolution preset
+      description: Devices with captureResolutionControl apply the selected mode and confirm it on the live input before saving.
       operationId: postVideoResolution
-      security:
-        - bearerAuth: []
+      security: [{ bearerAuth: [] }]
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
+              required: [resolution]
               properties:
-                resolution:
-                  type: string
+                resolution: { type: string, example: 1280x720 }
       responses:
         '200':
           description: Saved resolution
           content:
             application/json:
               schema:
-                type: object
+                anyOf:
+                  - $ref: '#/components/schemas/CaptureResolutionResponse'
+                  - type: object
+                    properties:
+                      ok: { type: boolean }
+                      data:
+                        type: object
+                        properties:
+                          resolution: { type: string }
         '400':
-          description: Invalid request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+          description: Invalid request or unsupported dimensions
         '401':
-          description: Missing or invalid token
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+          description: Authentication required
+        '403':
+          description: Permission denied
+        '409':
+          description: The current codec cannot use this resolution
+        '503':
+          description: The capture source could not apply or save the requested resolution
+        '504':
+          description: No live frame confirmed the requested resolution before the deadline
   /api/v1/video/edid:
     get:
       x-permission: device.configure
@@ -6354,7 +6382,9 @@ paths:
       x-permission: kvm.view
       operationId: getApiV1Capabilities
       summary: GET /api/v1/capabilities
-      description: The ddnsApp flag and vpnAppProviders map indicate which Remote Access services can use their App Center entries without hiding an active or configured legacy provider.
+      description: >-
+        The ddnsApp flag and vpnAppProviders map indicate which Remote Access services can use their App Center entries without hiding an active or configured legacy provider.
+        The captureResolutionControl flag advertises the live capture resolution API.
       security: [{ bearerAuth: [] }]
       responses:
         '200':
@@ -6800,6 +6830,8 @@ paths:
           description: Authentication required
         '403':
           description: Required permission missing
+        '409':
+          description: The current capture resolution requires MJPEG
     put:
       x-permission: device.configure
       operationId: putApiV1VideoPublisher
@@ -6820,6 +6852,8 @@ paths:
           description: Authentication required
         '403':
           description: Required permission missing
+        '409':
+          description: The current capture resolution requires MJPEG
   /api/v1/video/webrtc:
     get:
       x-permission: device.configure
@@ -7166,6 +7200,40 @@ components:
       scheme: bearer
       bearerFormat: BliKVM API Token
   schemas:
+    CaptureSize:
+      type: object
+      required: [width, height]
+      properties:
+        width: { type: integer }
+        height: { type: integer }
+    CaptureResolutionResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok: { type: boolean }
+        data:
+          type: object
+          required: [modes, requested]
+          properties:
+            modes:
+              type: array
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/CaptureSize'
+                  - type: object
+                    required: [mjpeg, h264]
+                    properties:
+                      mjpeg: { type: boolean }
+                      h264: { type: boolean }
+            requested:
+              $ref: '#/components/schemas/CaptureSize'
+            effective:
+              allOf:
+                - $ref: '#/components/schemas/CaptureSize'
+                - type: object
+                  required: [fps]
+                  properties:
+                    fps: { type: number }
     SSHTrustedKey:
       type: object
       required: [id, name, algorithm, fingerprint]
