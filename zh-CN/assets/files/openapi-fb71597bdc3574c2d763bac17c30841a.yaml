@@ -3367,6 +3367,9 @@ paths:
                 track: {type: string, enum: [application, system]}
                 version: {type: string}
                 source: {type: string, enum: [auto, github, atomgit]}
+                includePrerelease:
+                  type: boolean
+                  description: True includes preview releases alongside stable releases. False checks only stable releases. If omitted, preview releases are included when the installed version on the selected track is a prerelease.
       responses:
         '202':
           description: The download started on the device
