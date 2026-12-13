@@ -3,7 +3,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
-export async function syncDemo({sourceDir, targetDir, sourceCommit, builtAt}) {
+export async function syncDemo({sourceDir, targetDir, sourceCommit, builtAt, releases = null}) {
   if (!/^[a-f0-9]{40}$/.test(sourceCommit || '')) throw new Error('A full frontend source commit is required.');
   if (typeof builtAt !== 'string' || !builtAt.endsWith('Z') || !Number.isFinite(Date.parse(builtAt))) throw new Error('A UTC build timestamp is required.');
   const dist = path.resolve(sourceDir, 'dist-demo');
@@ -37,7 +37,7 @@ export async function syncDemo({sourceDir, targetDir, sourceCommit, builtAt}) {
       if (entry === 'data') continue;
       await fs.cp(path.join(dist, entry), path.join(staged, entry), {recursive:true});
     }
-    const version = {sourceRepository:'https://github.com/blikvm/web_client_vanilla', sourceCommit, builtAt, buildCommand:'npm run build:demo', basePath:'/demo/', excludedPaths:['data/']};
+    const version = {sourceRepository:'https://github.com/blikvm/web_client_vanilla', sourceCommit, builtAt, releases, buildCommand:'npm run build:demo', basePath:'/demo/', excludedPaths:['data/']};
     await fs.writeFile(path.join(staged, 'version.json'), JSON.stringify(version, null, 2) + '\n');
     await fs.rm(target, {recursive:true, force:true});
     await fs.rename(staged, target);
@@ -51,7 +51,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const sourceDir = path.resolve(process.argv[2] || '.demo-source');
   const targetDir = path.resolve(process.argv[3] || 'static/demo');
   const sourceCommit = execFileSync('git', ['-C', sourceDir, 'rev-parse', 'HEAD'], {encoding:'utf8'}).trim();
-  const version = await syncDemo({sourceDir, targetDir, sourceCommit, builtAt:process.env.BUILD_TIME || new Date().toISOString()});
+  const version = await syncDemo({sourceDir, targetDir, sourceCommit, releases:JSON.parse(process.env.DEMO_RELEASES || "null"), builtAt:process.env.BUILD_TIME || new Date().toISOString()});
   console.log(`Demo synchronized from ${version.sourceCommit}; built at ${version.builtAt}.`);
   if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `### Online demo\nFrontend source: \`${version.sourceCommit}\`\n\nBuilt at ${version.builtAt}. [Online demo](https://blikvm.com/demo/) · [Source record](https://blikvm.com/demo/version.json)\n`);
 }

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {syncDemo} from './sync-demo.mjs';
+import {demoReleases} from './demo-releases.mjs';
 
 async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'blikvm-demo-'));
@@ -52,4 +53,22 @@ test('invalid provenance cannot replace an existing demo', async t=>{
 });
 test('overlapping source and destination cannot remove the source tree', async t=>{
   const f=await fixture(t);await assert.rejects(syncDemo({...f,targetDir:f.sourceDir}),/overlap/);assert.equal(await fs.readFile(path.join(f.dist,'assets/main.js'),'utf8'),'console.log("latest demo")');
+});
+
+
+test('demo preserves independent stable versions and skips preview assets', async t => {
+  const entry = version => ({version, releaseUrl:'https://github.com/blikvm/blikvm/releases/tag/v'+version});
+  const targets = {
+    bcm2711:{stable:{app:entry('4.1.0'),system:entry('4.0.0')},preview:{app:entry('5.0.0-rc.1')}},
+    sun50i:{stable:{app:entry('3.9.1'),system:entry('3.9.0')}},
+  };
+  const releases = demoReleases({targets});
+  const f = await fixture(t);
+  await syncDemo({...f,releases});
+  const record = JSON.parse(await fs.readFile(path.join(f.targetDir,'version.json'),'utf8'));
+  assert.deepEqual(record.releases,{bcm2711:targets.bcm2711.stable,sun50i:targets.sun50i.stable});
+  targets.sun50i.stable.app = null;
+  assert.throws(() => demoReleases({targets}), /sun50i\/app/);
+  targets.sun50i.stable.app = entry('5.0.0-rc.1');
+  assert.throws(() => demoReleases({targets}), /sun50i\/app/);
 });
