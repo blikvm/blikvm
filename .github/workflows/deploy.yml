@@ -44,12 +44,23 @@ jobs:
       - name: Test demo staging
         run: node --test scripts/sync-demo.test.mjs
 
+      - name: Test public update index
+        run: node --test scripts/sync-update-index.test.mjs
+
+      - name: Generate public update index from published Releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
+        run: node scripts/sync-update-index.mjs
+
       - name: Build and stage the latest frontend demo
         shell: bash
         run: |
           set -euo pipefail
           export GIT_COMMIT="$(git -C .demo-source rev-parse HEAD)"
           export BUILD_TIME="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          DEMO_RELEASES=$(node scripts/demo-releases.mjs)
+          export DEMO_RELEASES
           (cd .demo-source && npm ci && npx tsc --noEmit && npm run build:demo)
           node scripts/sync-demo.mjs .demo-source static/demo
           rm -rf .demo-source
@@ -62,15 +73,6 @@ jobs:
 
       - name: Test local device discovery
         run: node --test src/components/DeviceDiscovery/discovery.test.mjs
-
-      - name: Test public update index
-        run: node --test scripts/sync-update-index.test.mjs
-
-      - name: Generate public update index from published Releases
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
-        run: node scripts/sync-update-index.mjs
 
       - name: Record website revision
         run: |
