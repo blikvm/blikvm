@@ -1,26 +1,26 @@
 {
   "sourceRepository": "https://github.com/blikvm/web_client_vanilla",
-  "sourceCommit": "edfdb7517573934f7a8b7567365f5bd316c2b7ce",
-  "builtAt": "2026-12-13T08:16:36Z",
+  "sourceCommit": "cf6b953956be09770601341b02617f1911370f54",
+  "builtAt": "2026-12-13T21:18:49Z",
   "releases": {
     "bcm2711": {
       "app": {
-        "version": "3.1.2",
-        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+        "version": "3.1.3",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.3"
       },
       "system": {
-        "version": "3.1.2",
-        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+        "version": "3.1.3",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.3"
       }
     },
     "sun50i": {
       "app": {
-        "version": "3.1.2",
-        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+        "version": "3.1.3",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.3"
       },
       "system": {
-        "version": "3.1.2",
-        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+        "version": "3.1.3",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.3"
       }
     }
   },
