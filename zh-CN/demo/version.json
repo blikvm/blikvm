@@ -1,7 +1,29 @@
 {
   "sourceRepository": "https://github.com/blikvm/web_client_vanilla",
   "sourceCommit": "670428451c143923d2ada2465d2dc85483b255c2",
-  "builtAt": "2026-12-13T04:14:53Z",
+  "builtAt": "2026-12-13T08:11:53Z",
+  "releases": {
+    "bcm2711": {
+      "app": {
+        "version": "3.1.2",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+      },
+      "system": {
+        "version": "3.1.2",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+      }
+    },
+    "sun50i": {
+      "app": {
+        "version": "3.1.2",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+      },
+      "system": {
+        "version": "3.1.2",
+        "releaseUrl": "https://github.com/blikvm/blikvm/releases/tag/v3.1.2"
+      }
+    }
+  },
   "buildCommand": "npm run build:demo",
   "basePath": "/demo/",
   "excludedPaths": [

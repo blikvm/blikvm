@@ -2242,6 +2242,12 @@ paths:
               schema:
                 type: string
                 format: binary
+        '404':
+          description: No image with this name. A name the server would change (a folder part, or a character it replaces) is never an image name.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token
     delete:
@@ -2272,6 +2278,12 @@ paths:
                 $ref: '#/components/schemas/OkResponse'
         '400':
           description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: No image with this name. A name the server would change (a folder part, or a character it replaces) is never an image name.
           content:
             application/json:
               schema:
