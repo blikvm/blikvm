@@ -1,0 +1,49 @@
+name: Notify Discord of published releases
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository == 'blikvm/blikvm' && github.event.release.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send release link to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_RELEASE_WEBHOOK }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs'
+          import { setTimeout as sleep } from 'node:timers/promises'
+
+          const { release } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'))
+          const webhook = process.env.DISCORD_WEBHOOK?.trim()
+          if (!webhook?.startsWith('https://discord.com/api/webhooks/')) {
+            throw new Error('Missing or invalid Discord webhook')
+          }
+          const kind = release.prerelease ? 'Pre-release' : 'Release'
+          const body = JSON.stringify({
+            content: '**BliKVM ' + kind + '** ' + release.tag_name + '\n' + release.html_url,
+            allowed_mentions: { parse: [] }
+          })
+          for (let attempt = 0; ; attempt++) {
+            const response = await fetch(webhook + '?wait=true', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body,
+              redirect: 'error',
+              signal: AbortSignal.timeout(15000)
+            }).catch(() => { throw new Error('Discord request failed') })
+            if (response.ok) break
+            if (response.status !== 429 || attempt >= 2) {
+              throw new Error('Discord HTTP ' + response.status)
+            }
+            const { retry_after } = await response.json()
+            if (!(retry_after > 0 && retry_after <= 60)) throw new Error('Discord rate limit')
+            await sleep(Math.ceil(retry_after * 1000))
+          }
+          NODE

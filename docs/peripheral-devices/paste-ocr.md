@@ -10,18 +10,52 @@ Text arrives as keyboard events, not clipboard sharing or file upload. Layout, i
 
 English letters, digits, and punctuation available on the current keyboard layout can be pasted directly. Match the layout in BliKVM to the target keyboard layout. No commands or registry changes are needed on the target. The same applies to accented letters the layout can type directly.
 
-Characters the layout cannot type directly, such as Chinese characters, Japanese kana and kanji, and some accented letters, require Unicode input through the Windows or Linux method below. The character and keyboard layout determine whether setup is needed.
+For characters outside the layout, such as Chinese or Japanese text, choose the target system under **Paste → Remote OS**. **Not set** sends only characters available on the current layout.
 
-1. Open **Paste** in the BliKVM console. Set **Remote OS** to the target computer's actual OS (Windows or Linux) and select the keyboard layout currently in use on that computer.
-2. Configure the **target computer** as shown below. If a Japanese input method is active, switch it to Latin input first.
-3. Focus a text editor on the target and send a short sample such as `中文テスト`. Check the characters before sending longer text.
+Follow the steps on the **target computer**. No BliKVM client installation is required. After setup, send `中文テスト` to a text editor on the target before sending longer text.
 
-| Target OS | Setup and verification |
-| --- | --- |
-| Windows | In the target user's registry, set the string value (`REG_SZ`) `EnableHexNumpad` to `1` under `HKEY_CURRENT_USER\Control Panel\Input Method`. Sign out and back in. BliKVM sends Alt + numpad plus and the hexadecimal code for characters unavailable on the selected layout. |
-| Linux | Use a desktop application that supports `Ctrl+Shift+U` Unicode input. In the target application, press `Ctrl+Shift+U`, type `4e2d`, and press Space. If the application inserts 中, it supports this input method. |
+### Windows
 
-With **Remote OS** set to **Not set**, Paste uses the keys available in the selected layout. If you see digits or symbols or trigger a shortcut, check the target configuration, application support, and keyboard layout.
+Choose **Windows** in BliKVM and match the target keyboard layout. Switch any active input method to Latin input.
+
+Open PowerShell or Command Prompt as the signed-in target user. Check and record the original value. A missing key or value usually means this setting has never been configured.
+
+```powershell
+reg.exe query "HKCU\Control Panel\Input Method" /v EnableHexNumpad
+```
+
+Skip setup if the result already shows `REG_SZ    1`. Otherwise, enable hexadecimal input with Alt and the numeric keypad plus key.
+
+```powershell
+reg.exe add "HKCU\Control Panel\Input Method" /v EnableHexNumpad /t REG_SZ /d 1 /f
+```
+
+Save your work, **sign out of Windows and sign back in**, then test Paste.
+
+To undo the change, restore the original value if one existed. Run the following command only if the value was originally absent. Sign out and back in again.
+
+```powershell
+reg.exe delete "HKCU\Control Panel\Input Method" /v EnableHexNumpad /f
+```
+
+### macOS
+
+1. Choose **Mac** in BliKVM. The keyboard layout locks to **English (US)** automatically.
+2. On the Mac, open **System Settings → Keyboard → Text Input → Edit**. You can also open Keyboard settings from Terminal.
+
+```bash
+open 'x-apple.systempreferences:com.apple.Keyboard-Settings.extension'
+```
+
+Click **+**, search for **Unicode Hex Input** and add it. Then **select Unicode Hex Input** from the input menu in the menu bar. Adding it alone does not activate it.
+
+In TextEdit, hold `Option`, type `4e2d` and release `Option`. You should see 中. Switch back to your usual input source after pasting to restore any affected Option shortcuts.
+
+### Linux
+
+Choose **Linux** in BliKVM and match the target keyboard layout. No setup command is usually needed. Support depends on the application and input method.
+
+In the target application, press and release `Ctrl+Shift+U`, type `4e2d` and press Space. If 中 appears, try Paste. If digits appear or a shortcut fires, check the layout or try an editor that supports this input method.
 
 ## Extract text from the picture
 
