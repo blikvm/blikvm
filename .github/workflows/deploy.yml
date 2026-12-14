@@ -85,6 +85,12 @@ jobs:
           OPENAPI_SOURCE_REF: main
         run: yarn build
 
+      # App 3.1.2 and 3.1.3 still use this path when both mirrors fail.
+      - name: Serve the signed v2 catalog at the previous fallback URL
+        run: |
+          cmp static/apps/v2/catalog.json build/apps/v2/catalog.json
+          install -Dm644 build/apps/v2/catalog.json build/apps/v1/catalog.json
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
