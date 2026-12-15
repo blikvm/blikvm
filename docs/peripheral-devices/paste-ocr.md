@@ -1,5 +1,15 @@
 # Paste and text extraction
 
+<iframe
+  style={{display: 'block', width: '100%', maxWidth: '560px', aspectRatio: '16 / 9', height: 'auto', border: 0}}
+  src="https://www.youtube.com/embed/QOUouYp_PYw?si=fyI5WXTbDqEgKnZK"
+  title="BliKVM multilingual paste and emoji demo on YouTube"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+/>
+
 ## Type through keyboard emulation
 
 Choose **Paste** in the toolbar, enter text and send it as directed. First test a short passage in an editor, checking keyboard layout and line breaks before real commands.
