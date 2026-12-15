@@ -1,5 +1,15 @@
 # 粘贴与文本提取
 
+<iframe
+  style={{display: 'block', width: '100%', maxWidth: '560px', aspectRatio: '16 / 9', height: 'auto', border: 0}}
+  src="https://player.bilibili.com/player.html?isOutside=true&aid=117783757064966&bvid=BV1qBCXzuECD&cid=44443763593&p=1&autoplay=0"
+  title="BliKVM 多语言与 Emoji 粘贴演示（哔哩哔哩）"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+/>
+
 ## 通过模拟键盘输入文本
 
 工具栏点击**粘贴**，输入或粘贴文本，再按界面发送。先在被控电脑文本编辑器中测试一小段，核对键盘布局和换行，再输入正式内容。
