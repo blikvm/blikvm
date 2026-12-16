@@ -2138,6 +2138,58 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/msd/drives:
+    get:
+      x-permission: media.use
+      tags: [msd]
+      summary: List USB drives plugged into the device
+      description: Lists each filesystem on a disk attached to the device's USB host ports (a partition, or a whole disk without a partition table). SD cards, eMMC and disks the system itself uses (mounted, swap, held by another device) are not listed. Listing mounts nothing. id names the drive by its filesystem UUID, so a drive keeps its id on another port; sharedId marks two listed drives with the same UUID. supported is whether the running kernel can mount the filesystem; NTFS is read-only.
+      operationId: getMsdDrives
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: USB drives
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    required: [drives]
+                    properties:
+                      drives:
+                        type: array
+                        items:
+                          type: object
+                          required: [id, device, size, filesystem, supported, readOnly]
+                          properties:
+                            id: { type: string, description: 'usb-<uuid>; empty when the UUID is unknown' }
+                            device: { type: string, example: sda1 }
+                            size: { type: integer, format: int64, description: bytes }
+                            filesystem: { type: string, description: 'vfat, exfat, ext2, ext3, ext4, ntfs, another type, or empty when unknown' }
+                            uuid: { type: string }
+                            label: { type: string }
+                            vendor: { type: string }
+                            model: { type: string }
+                            supported: { type: boolean }
+                            readOnly: { type: boolean }
+                            sharedId: { type: boolean }
+        '503':
+          description: Device usage could not be verified or the 10-second scan deadline elapsed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /api/v1/msd/flash:
     parameters:
       - in: query
@@ -6764,6 +6816,46 @@ paths:
       responses:
         '200':
           description: Operation result. Streaming and download endpoints return their native payload.
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Authentication required
+        '403':
+          description: Required permission missing
+  /api/v1/video/loopout:
+    get:
+      x-permission: device.configure
+      operationId: getApiV1VideoLoopout
+      summary: GET /api/v1/video/loopout
+      description: Session-scoped HDMI video mirror on supported boards. Limits H.264 and display to 30 fps.
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Current enabled flag, playback state, port and frame counters.
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Authentication required
+        '403':
+          description: Required permission missing
+    put:
+      x-permission: device.configure
+      operationId: putApiV1VideoLoopout
+      summary: PUT /api/v1/video/loopout
+      description: Session-scoped HDMI video mirror on supported boards. Limits H.264 and display to 30 fps.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled]
+              properties:
+                enabled: { type: boolean }
+      responses:
+        '200':
+          description: Current enabled flag, playback state, port and frame counters.
         '400':
           description: Invalid request parameters
         '401':
