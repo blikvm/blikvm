@@ -25,6 +25,7 @@ The product is currently perfectly compatible with BliKVM image and PiKVM image.
 ## **Features**
 
 - **Video capture** (HDMI, support 1080P@50Hz input)
+- **HDMI loopout** to a local monitor via HDMI 0 or HDMI 1 on the Raspberry Pi 4B.
 - **Keyboard forwarding**
 - **Mouse forwarding**
 - **Mass Storage Drive**
@@ -62,6 +63,20 @@ The product is currently perfectly compatible with BliKVM image and PiKVM image.
 7. A/V
 8. ETH(1000M) & PoE
 9. 2x USB 2.0 Ports & 2x USB 3.0 Ports
+
+## HDMI loopout on Raspberry Pi 4B {#hdmi-loopout}
+
+To view the target computer locally, connect a monitor to the Raspberry Pi 4B. The HDMI input is on the HAT and the two outputs are on the Pi.
+
+1. **Connect the computer.** Run an HDMI cable from the target computer’s HDMI output to **HDMI IN** on the HAT.
+2. **Connect the monitor.** Use a Micro HDMI to HDMI cable from **HDMI 0** or **HDMI 1** on the Pi to the monitor. Select the matching input on the monitor.
+3. **Enable loopout.** Open **Settings → Video & Camera → HDMI Video** in the BliKVM web interface. Under **HDMI Output**, turn on **HDMI Loopout**.
+
+BliKVM automatically selects one available port. **Playing on HDMI0** or **Playing on HDMI1** identifies the port carrying the captured video and audio.
+
+:::note Frame rate limit
+Loopout limits both H.264 encoding and local HDMI output to **30 fps**. Turn off loopout or restart the device to remove the limit. If the monitor stays blank, see [HDMI loopout troubleshooting](../video/hdmi-passthrough.md#pi4b).
+:::
 
 ## **Installation requirements**
 
