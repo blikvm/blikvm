@@ -211,7 +211,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '401':
-          description: Invalid credentials
+          description: Sign-in failed. The text never depends on the account, so it does not tell whether the name exists, has two-factor sign-in, or which part was wrong. When any account on the board uses two-factor sign-in, a failure without a code reads "2fa code required" and a failure with a code reads "invalid credentials"; otherwise every failure reads "invalid credentials"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Too many failed attempts from this address (for this account or across accounts); wait Retry-After seconds
           content:
             application/json:
               schema:
