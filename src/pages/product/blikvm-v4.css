@@ -1,0 +1,338 @@
+.bliv4 {
+  font:
+    18px/1.65 -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    Arial,
+    sans-serif;
+  color: #14283c;
+  background: white;
+  --a: #006b71;
+  overflow-wrap: break-word;
+}
+.bliv4 * {
+  box-sizing: border-box;
+}
+.bliv4 section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 72px max(6%, (100% - 1180px)/2);
+  border-bottom: 1px solid #e0ebef;
+  background: white;
+}
+.bliv4 section:nth-child(even) {
+  background: #eff6f8;
+}
+.bliv4 section:nth-child(odd) figure {
+  order: -1;
+}
+.bliv4 section:is(.intro, .u05, .u09, .u12, .u18, .end) {
+  background: radial-gradient(ellipse at 85% 36%, #154e62, transparent 60%), #081b30;
+  color: white;
+  --a: #62ebd0;
+}
+.bliv4 .intro figure {
+  order: 0 !important;
+}
+.bliv4 figure,
+.bliv4 dl,
+.bliv4 dd,
+.bliv4 p {
+  margin: 0;
+}
+.bliv4 img {
+  width: 100%;
+  max-height: 416px;
+  object-fit: contain;
+  display: block;
+}
+.bliv4 small,
+.bliv4 em {
+  font-size: 0.82em;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--a);
+  font-style: normal;
+}
+.bliv4 :is(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: inherit;
+  margin: 14px 0 20px;
+  text-wrap: balance;
+}
+.bliv4 h1 {
+  font-size: clamp(36px, 3.8vw, 56px);
+}
+.bliv4 h2 {
+  font-size: clamp(30px, 3vw, 42px);
+}
+.bliv4 h3 {
+  font-size: 1.4em;
+}
+.bliv4 aside {
+  margin-top: 20px;
+  font-size: 0.84em;
+  border-left: 3px solid var(--a);
+  padding-left: 14px;
+  opacity: 0.85;
+}
+.bliv4 nav,
+.bliv4 footer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.bliv4 nav {
+  margin-top: 26px;
+}
+.bliv4 nav a {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+.bliv4 nav a:first-child {
+  background: #62ebd0;
+  color: #071f2f;
+  padding: 12px 18px;
+  border-radius: 7px;
+}
+.bliv4 footer {
+  grid-column: 1/-1;
+  border-top: 1px solid #ffffff48;
+  padding-top: 24px;
+  justify-content: space-between;
+  color: #b4fff2;
+}
+.bliv4 dl > div {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid #bdced7;
+}
+.bliv4 dt {
+  font-weight: bold;
+}
+.bliv4 .end {
+  grid-template-columns: 1fr;
+}
+.bliv4 .terminal,
+.bliv4 .power {
+  padding: 8%;
+  border-radius: 18px;
+  color: white;
+  border: 1px solid #4e778c;
+  background: #091a2a;
+  font-size: 1.18em;
+}
+.bliv4 code {
+  display: block;
+  background: none;
+  border: none;
+  color: white;
+  padding: 0;
+  font-size: 1.2em;
+  margin-top: 12px;
+}
+.bliv4 hr {
+  margin: 18px 0;
+  background: #345264;
+  height: 1px;
+  border: none;
+}
+.bliv4 strong {
+  display: block;
+  font-size: 3em;
+  color: var(--a);
+  line-height: 1.2;
+}
+@media (max-width: 980px) {
+  .bliv4 {
+    font-size: clamp(17px, 3.55vw, 29px);
+  }
+  .bliv4 section {
+    grid-template-columns: 100%;
+    gap: 1.2em;
+    padding: 2em 6%;
+  }
+  .bliv4 .intro figure,
+  .bliv4 section:nth-child(odd) figure {
+    order: 0;
+  }
+  .bliv4 .intro h1 {
+    font-size: 2.08em;
+  }
+  .bliv4 h2 {
+    font-size: 1.72em;
+  }
+  .bliv4 footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 0.86em;
+    gap: 12px;
+  }
+  .bliv4 dl {
+    font-size: 0.88em;
+  }
+  .bliv4 img {
+    max-height: 65vw;
+  }
+  .bliv4 .terminal,
+  .bliv4 .power {
+    font-size: 1em;
+  }
+  .bliv4 .u04 img,
+  .bliv4 .u13 img {
+    max-height: 40vw;
+  }
+}
+.bliv4 .flows > div,
+.bliv4 .help a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0.85em 0;
+  border-bottom: 1px solid #91acb860;
+}
+.bliv4 .flows b,
+.bliv4 .help a,
+.bliv4 .pad,
+.bliv4 .api b,
+.bliv4 aside a {
+  color: var(--a);
+}
+.bliv4 .pad {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.bliv4 .pad svg {
+  width: 76%;
+  display: block;
+  margin: 0 auto 24px;
+}
+.bliv4 .api {
+  background: #051527;
+  padding: 6%;
+  border-radius: 16px;
+  font: 1em/2.35 monospace;
+}
+.bliv4 .api b {
+  display: inline-block;
+  width: 4em;
+}
+.bliv4 .cam {
+  max-width: 440px;
+  margin: auto;
+  overflow: hidden;
+  aspect-ratio: 1.05;
+  border-radius: 14px;
+  box-shadow: 0 8px 40px #1831471a;
+}
+.bliv4 .cam img {
+  max-height: none;
+}
+.bliv4 .terminal em,
+.bliv4 .power strong {
+  color: #62ebd0;
+}
+.bliv4 .help a {
+  text-decoration: none;
+}
+.bliv4 .help a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 980px) {
+  .bliv4 .api {
+    font-size: 0.86em;
+  }
+  .bliv4 .flows > div {
+    font-size: 0.91em;
+  }
+  .bliv4 .cam {
+    max-width: 100%;
+  }
+}
+
+.bliv4 .assembly {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 6px 28px #16374112;
+}
+.bliv4 .u10 code {
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.bliv4 .u14 {
+  grid-template-columns: 100%;
+  gap: 32px;
+}
+.bliv4 .u14 img.assembly {
+  max-height: none;
+}
+.bliv4 .u14 figure {
+  order: 0 !important;
+}
+.bliv4 .u14 > div {
+  max-width: 940px;
+}
+
+.bliv4 .switchPanels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+.bliv4 .switchPanel {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-items: start;
+  background: #0b2236;
+  color: #fff;
+  --a: #65edd1;
+  padding: 22px;
+  border-radius: 16px;
+}
+.bliv4 .switchPanel h3 {
+  font-size: 1.36em;
+  margin: 12px 0;
+}
+.bliv4 .switchPanel p {
+  font-size: 0.94em;
+}
+.bliv4 .switchPanel img {
+  border-radius: 9px;
+  max-height: none;
+  max-width: 510px;
+  margin: auto;
+  margin-top: 0;
+}
+.bliv4 .u14 figcaption {
+  font-size: 0.82em;
+  margin-top: 16px;
+  color: #445e71;
+}
+@media (max-width: 980px) {
+  .bliv4 .switchPanels {
+    display: block;
+  }
+  .bliv4 .switchPanel {
+    display: block;
+    padding: 6%;
+    margin-top: 22px;
+  }
+  .bliv4 .switchPanel img {
+    margin-top: 22px;
+  }
+}
