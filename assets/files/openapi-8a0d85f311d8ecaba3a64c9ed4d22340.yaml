@@ -5130,8 +5130,24 @@ paths:
                     properties:
                       items:
                         type: array
+                        description: The /dev/tty* serial devices.
                         items:
                           type: string
+                      byId:
+                        type: array
+                        description: >-
+                          Each /dev/serial/by-id name that leads to a device in items, with that device.
+                          A USB adapter keeps this name after a replug. Older servers do not send this field.
+                        items:
+                          type: object
+                          required: [path, device]
+                          properties:
+                            path:
+                              type: string
+                              example: /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A50285BI-if00-port0
+                            device:
+                              type: string
+                              example: /dev/ttyUSB0
         '401':
           description: Missing or invalid token
           content:
