@@ -1726,7 +1726,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: HID disabled or mouse mode conflict
+          description: HID disabled or mouse mode conflict, channel switching (switch_settling), or input cancelled by a connection or input change (hid_input_cancelled). Earlier input may have reached the original host. Check the target before retrying.
           content:
             application/json:
               schema:
@@ -1816,7 +1816,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: HID disabled
+          description: HID disabled, channel switching (switch_settling), or input cancelled by a connection or input change (hid_input_cancelled). Earlier input may have reached the original host. Check the target before retrying.
           content:
             application/json:
               schema:
@@ -1891,7 +1891,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: HID disabled
+          description: HID disabled, channel switching (switch_settling), or input cancelled by a connection or input change (hid_input_cancelled). Earlier input may have reached the original host. Check the target before retrying.
           content:
             application/json:
               schema:
@@ -1993,6 +1993,10 @@ paths:
       x-permission: input.automation
       tags: [hid]
       summary: Configure mouse jiggler
+      description: |
+        While idle, move once per interval using the relative mouse when available.
+        In absolute-only mode, move from the last reported position and reverse at screen edges.
+        No movement is sent while a mouse button is held or the switch is changing channels.
       operationId: postMouseJiggler
       security:
         - bearerAuth: []
@@ -2117,6 +2121,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Another media operation is running (code media_busy)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token
           content:
@@ -2192,6 +2202,87 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/msd/store:
+    post:
+      x-permission: device.configure
+      tags: [msd]
+      summary: Choose where Virtual Media images are kept
+      description: id internal switches back to the device's own storage and unmounts the drive before it answers (a failed unmount gives a detach-failed notice). A USB drive id from /api/v1/msd/drives is mounted in the background (202, state connecting); /api/v1/msd/state shows when it is ready, or a notice when it failed. The choice is kept across restarts; when the drive is unplugged the device returns to internal storage with a drive-lost notice. dismissNotice clears the notice; it is sent without id (both together are refused).
+      operationId: postMsdStore
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: string, description: 'internal, or usb-<uuid>' }
+                dismissNotice: { type: boolean }
+      responses:
+        '200':
+          description: Already in use, switched to internal, or notice dismissed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      store: { $ref: '#/components/schemas/MsdStore' }
+        '202':
+          description: The drive is being mounted
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      store: { $ref: '#/components/schemas/MsdStore' }
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Permission denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: USB drive not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: A switch is refused when an image is connected (also while USB Mass Storage is off; the virtual USB drive does not count, it stays on the device's own storage), a transfer or another drive change is running, the virtual USB drive is open, two drives share the id, or the filesystem is not supported. Choosing the storage already in use is not refused (200)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The USB drive scan was incomplete (device usage could not be verified or its 10-second deadline elapsed); try again
           content:
             application/json:
               schema:
@@ -2306,6 +2397,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: For an image name, a USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own images, and the virtual drive's files with kind=file stay available)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token
     delete:
@@ -2342,6 +2439,12 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: No image with this name. A name the server would change (a folder part, or a character it replaces) is never an image name.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: For an image name, a USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own images, and the virtual drive's files with kind=file stay available)
           content:
             application/json:
               schema:
@@ -2608,6 +2711,12 @@ paths:
                               format: int64
         '400':
           description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: For an image (a file name of an image type, without kind=file or kind=folder), a USB drive is the image storage, a drive is connecting, or the image storage is being switched (images go to the device's own images; files and folders go into the virtual USB drive, which stays available)
           content:
             application/json:
               schema:
@@ -4184,10 +4293,14 @@ paths:
           application/json:
             schema:
               type: object
-              required: [password]
+              required: [password, code]
               properties:
                 password:
                   type: string
+                code:
+                  type: string
+                  pattern: '^[0-9]{6}$'
+                  description: Current unused code from the enrolled authenticator
       responses:
         '200':
           description: 2FA disabled
@@ -4202,11 +4315,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '401':
-          description: Missing or invalid token
+          description: Missing or invalid token, password or authenticator code
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Account or 2FA state changed
+        '429':
+          description: Too many attempts
   /api/v1/conduct:
     get:
       x-permission: device.configure
@@ -4663,6 +4780,108 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/locator:
+    get:
+      x-permission: kvm.view
+      tags: [device]
+      summary: Read the find-this-device buzzer state
+      description: Boards without a buzzer answer 501. The state has no wall-clock time; remainingMs counts down on the device.
+      operationId: getLocator
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Buzzer state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocatorResponse'
+        '401':
+          description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Needs kvm.view
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '501':
+          description: This device has no buzzer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      x-permission: kvm.input
+      tags: [device]
+      summary: Start or stop the find-this-device buzzer
+      description: >-
+        {"active": true, "durationSec": n} beeps three short tones every 2.25 s for n seconds
+        (whole number, 1 to 1800, default 60). A start during a run starts the time again.
+        {"active": false} stops it. The line is driven low at every end.
+      operationId: postLocator
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [active]
+              properties:
+                active:
+                  type: boolean
+                durationSec:
+                  type: integer
+                  minimum: 1
+                  maximum: 1800
+                  default: 60
+      responses:
+        '200':
+          description: Buzzer state after the change
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LocatorResponse'
+        '400':
+          description: Bad body or duration
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Needs kvm.input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '501':
+          description: This device has no buzzer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: The first beep failed or timed out, the buzzer may still be on, or the server is shutting down. Retry Stop if data.offFailed is true.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/ErrorResponse'
+                  - type: object
+                    properties:
+                      data:
+                        $ref: '#/components/schemas/LocatorResponse/properties/data'
   /api/v1/network/port:
     post:
       x-permission: device.configure
@@ -6550,6 +6769,12 @@ paths:
           description: Operation result. Streaming and download endpoints return their native payload.
         '400':
           description: Invalid request parameters
+        '409':
+          description: A USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own storage)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Authentication required
         '403':
@@ -7625,6 +7850,27 @@ components:
         ok:
           type: boolean
           enum: [true]
+    LocatorResponse:
+      type: object
+      required: [ok, data]
+      properties:
+        ok:
+          type: boolean
+        data:
+          type: object
+          required: [active, remainingMs, durationSec]
+          properties:
+            active:
+              type: boolean
+            offFailed:
+              type: boolean
+              description: The last attempt to silence the buzzer failed. Keep Stop available until a successful retry. Absent means false.
+            remainingMs:
+              type: integer
+              description: Milliseconds left in the run; 0 when idle.
+            durationSec:
+              type: integer
+              description: Length of the current run; 0 when idle.
     ErrorResponse:
       type: object
       required: [ok, error]
@@ -8339,7 +8585,7 @@ components:
           $ref: '#/components/schemas/MouseJigglerConfig/properties/end'
         unavailableReason:
           type: string
-          enum: [hid_disabled, relative_mouse_required, mouse_unavailable]
+          enum: [hid_disabled, mouse_unavailable]
 
     HidFunctionConnection:
       type: object
@@ -8671,6 +8917,31 @@ components:
                 localBusy: {type: boolean}
                 usbFunctionEnabled: {type: boolean}
                 fileAccess: {type: string, enum: [disconnected-only]}
+            store:
+              $ref: '#/components/schemas/MsdStore'
+
+    MsdStore:
+      type: object
+      description: Where the image list comes from. internal is the device's own storage; usb is a plugged USB drive chosen with POST /api/v1/msd/store. In this version a drive is mounted read-only and its images are listed only; upload, delete, download and connect of its images are refused. The virtual USB drive stays on the device's own storage and works as before.
+      required: [kind, id, state]
+      properties:
+        kind: { type: string, enum: [internal, usb] }
+        id: { type: string, description: 'internal, or usb-<uuid> from /api/v1/msd/drives' }
+        label: { type: string }
+        state: { type: string, enum: [ready, connecting], description: connecting while the drive is mounted in the background }
+        total: { type: integer, format: int64, description: bytes, when a drive is ready }
+        avail: { type: integer, format: int64, description: bytes, when a drive is ready }
+        readOnlyImages: { type: boolean }
+        notice:
+          type: object
+          description: Why the last USB drive choice did not hold. It stays until dismissed with dismissNotice.
+          required: [code, store, time]
+          properties:
+            code: { type: string, enum: [drive-not-found, scan-unavailable, drive-lost, mount-lost, mount-failed, image-connected, detach-failed], description: 'scan-unavailable: at start the USB drive scan stayed incomplete for the whole wait, so the device could not tell whether the saved drive is plugged in; mount-lost: the drive is still plugged in but its mount ended (unmounted from outside), so the device returned to internal storage; image-connected: an image was connected at start, so the saved drive was not used; detach-failed: after a switch back to internal storage or to another drive, the drive named in store could not be unmounted, do not pull it yet; a switch shows ready only after that unmount has ended, and later choices keep this notice while that drive is still mounted' }
+            store: { type: string }
+            label: { type: string }
+            error: { type: string }
+            time: { type: integer, format: int64, description: Unix seconds }
 
     MsdImagesResponse:
       type: object
@@ -8685,6 +8956,8 @@ components:
           properties:
             flashError: {type: string}
             flashBusy: {type: boolean}
+            storeBusy: {type: boolean, description: a USB drive is being connected; its images are listed once it is ready (the virtual USB drive's entries are listed meanwhile)}
+            storeError: {type: string, description: 'set when the USB drive chosen as the image storage cannot be read: its images are not listed; the virtual USB drive (on the device storage) still is'}
             items:
               type: array
               items:
@@ -8699,6 +8972,9 @@ components:
                   kind:
                     type: string
                     enum: [image, file, legacyFile, downloading, uploading]
+                  renameNeeded:
+                    type: boolean
+                    description: On a USB drive, the file name has characters the device does not accept; rename it on a computer.
 
     USBCameraConfig:
       type: object
