@@ -1,0 +1,24 @@
+{
+  "minimumCore": "3.1.4-dev.2026121981",
+  "minimumSystem": "3.1.3",
+  "githubTarget": "bfc94b8b097fcad53e3e418bb73a60728667b84a",
+  "catalogs": {
+    "github": {
+      "previous": "d61781282286061de948aece29751f3bb99885a770f553d0671b79b1c3777a4f",
+      "v2": "cb0139b69b5328c0022a73ced4f16b85fbe1e27626ed2a357a5041029c540c5a"
+    },
+    "atomgit": {
+      "previous": "0f203d4e8146256f57152aa8b1f3a397a3b1066bac2b1b389143968f6a1c1bf9",
+      "v2": "decb5a3c7bf552b1a30f3ec40f185018163efca6282574d9958ea5f9ab0a20e6"
+    }
+  },
+  "releases": {
+    "cloudflared": {
+      "file": "blikvm-cloudflared-2026.12.2-arm64.tar.gz",
+      "version": "2026.12.2",
+      "tag": "cloudflared-v2026.12.2",
+      "size": 21371733,
+      "sha256": "c8b4382116b8a77af06b1b46ef08d84a5b8c4dab9022cda20539483d6007ffef"
+    }
+  }
+}
