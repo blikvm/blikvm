@@ -1,34 +1,32 @@
-name: Mirror firmware to AtomGit
+name: Publish the reviewed App Center release set to AtomGit
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: Published GitHub release tag to mirror
+        description: Choose preflight, assets or catalog
         required: true
         type: string
 permissions:
   contents: read
 concurrency:
-  group: atomgit-firmware-mirror-${{ github.event.release.tag_name || inputs.tag }}
+  group: atomgit-app-center-cloudflare-20261219
   cancel-in-progress: false
 jobs:
   mirror:
-    if: github.repository == 'blikvm/blikvm'
-    # Set ATOMGIT_RUNNER to the label of a trusted runner with good AtomGit connectivity.
-    runs-on: ${{ vars.ATOMGIT_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 90
+    if: github.repository == 'blikvm/blikvm' && github.ref == 'refs/heads/codex/cloudflare-all-mirror-20261219' && contains(fromJSON('["preflight","assets","catalog"]'), inputs.tag)
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: master
+          ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Check upload recovery behavior
-        run: python3 -B scripts/test-mirror-atomgit-release.py
-      - name: Sync and verify firmware assets
+      - name: Verify the reviewed stage
         env:
-          GH_TOKEN: ${{ github.token }}
           ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
-          SOURCE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
-        run: python3 scripts/mirror-atomgit-release.py "$SOURCE_TAG"
+          ATOMGIT_STAGE: ${{ inputs.tag }}
+        run: |
+          python3 -B scripts/app-publication/mirror-atomgit-apps.py "$ATOMGIT_STAGE" \
+            scripts/app-publication/app-publication-plan.json \
+            scripts/app-publication/atomgit.catalog-v2.json \
+            --uploader scripts/mirror-atomgit-release.py
