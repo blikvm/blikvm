@@ -1,5 +1,15 @@
 # 通过 Cloudflare 远程访问 BliKVM
 
+<iframe
+  style={{display: 'block', width: '100%', maxWidth: '560px', aspectRatio: '16 / 9', height: 'auto', border: 0}}
+  src="https://player.bilibili.com/player.html?isOutside=true&aid=117817663817024&bvid=BV1yYUWzmEaf&cid=44610489043&p=1&autoplay=0"
+  title="用 Codex 配置 Cloudflare Tunnel，远程访问 BliKVM V4"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+/>
+
 用管理员账号在 **设置 → 应用中心 → 商店** 安装 **Cloudflare**，再到 **设置 → 远程访问 → Cloudflare** 配置。连接器直接运行在 BliKVM 上，无需另找一台电脑运行 `cloudflared`。
 
 | 你想做什么 | 启用哪项 | 需要准备 |

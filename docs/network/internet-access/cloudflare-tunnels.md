@@ -1,5 +1,15 @@
 # Remote access to BliKVM with Cloudflare
 
+<iframe
+  style={{display: 'block', width: '100%', maxWidth: '560px', aspectRatio: '16 / 9', height: 'auto', border: 0}}
+  src="https://www.youtube.com/embed/jXr0UUdD51Y?si=pwrVMgmqpHU7JeB6"
+  title="Set up Cloudflare Tunnel for BliKVM V4 with Codex"
+  loading="lazy"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerPolicy="strict-origin-when-cross-origin"
+  allowFullScreen
+/>
+
 Sign in as an administrator and install **Cloudflare** from **Settings → App Center → Store**. Configure it under **Settings → Remote Access → Cloudflare**. The connector runs on BliKVM itself, so you don't need a separate computer to run `cloudflared`.
 
 | Goal | Enable | What you need |
