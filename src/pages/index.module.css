@@ -942,12 +942,45 @@
 
 .heroPrimary,
 .heroSecondary {
+  justify-content: center;
+  text-align: center;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 8px 16px;
+  padding: 8px 10px;
   border-radius: 9px;
+}
+
+.homeHeroInner > div {
+  container-type: inline-size;
+}
+
+.heroActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  font-size: .925rem;
+}
+
+.heroActions:lang(en) { font-size: .875rem; }
+.heroActions:lang(en) > a { padding-inline: 4px; }
+.heroPrimary { grid-column: 1 / -1; }
+
+@container (min-width: 460px) {
+  .heroActions { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .heroActions > a { grid-column: span 2; }
+  .heroActions > a:nth-last-child(-n + 2) { grid-column: span 3; }
+}
+
+@container (min-width: 490px) {
+  .heroActions:lang(zh) { display: flex; }
+  .heroActions:lang(zh) > a { flex: auto; }
+}
+
+@container (min-width: 680px) {
+  .heroActions { display: flex; }
+  .heroActions > a { flex: auto; }
 }
 
 .heroPrimary,

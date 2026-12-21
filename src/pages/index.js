@@ -213,8 +213,9 @@ export default function Home() {
             <p>{intro}</p>
             <div className={styles.heroActions}>
               <a href="#demo-preview" className={styles.heroPrimary}>{t('在线体验', 'Try the demo')} <span aria-hidden="true">↓</span></a>
+              <Link className={styles.heroSecondary} to={`${base}/features`}>{t('查看功能', 'View features')}</Link>
               <a href="#products" className={styles.heroSecondary}>{t('选择型号', 'Choose a model')}</a>
-              <Link to={`${base}/docs/`}>{t('查看文档', 'Documentation')}</Link>
+              <Link className={styles.heroSecondary} to={`${base}/docs/`}>{t('查看文档', 'Documentation')}</Link>
               <Link className={styles.heroSecondary} to={`${base}/api-reference`}>OpenAPI</Link>
             </div>
           </div>
