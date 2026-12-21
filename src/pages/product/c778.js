@@ -53,6 +53,126 @@ function Mode({ split }) {
     </div>
   );
 }
+function SignalOverview({ photo }) {
+  const { t, zh } = useSiteLanguage();
+  return (
+    <section className={s.block} id="overview">
+      <h2>{t('C778 信号传输示意图', 'C778 signal flow')}</h2>
+      <p>
+        {zh ? (
+          <>
+            C778 通过龙迅 <b>LT6911UXE</b> 将 HDMI 视频转换为双路 MIPI CSI-2
+            信号，并通过独立的 I²S 接口输出数字音频。
+          </>
+        ) : (
+          <>
+            The C778 uses a <b>Lontium LT6911UXE</b> to convert HDMI video to
+            two MIPI CSI-2 streams and output digital audio over a separate I²S
+            interface.
+          </>
+        )}
+      </p>
+      <div className={s.signal}>
+        <div className={s.source}>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 48 40">
+              <rect x="6" y="4" width="36" height="25" rx="2" />
+              <path d="M6 29l-4 5q0 2 3 2h38q3 0 3-2l-4-5M20 32h8" />
+            </svg>
+            {t('电脑', 'Computer')}
+          </div>
+          <div>
+            <svg aria-hidden="true" viewBox="0 0 48 40">
+              <path d="M16 9h16q8 0 10 10l3 12q-1 9-9 2l-6-6H18l-6 6q-8 7-9-2l3-12Q8 9 16 9Z M11 18h9m-4.5-4.5v9" />
+              <circle cx="31" cy="20" r="1.4" />
+              <circle cx="36" cy="16" r="1.4" />
+            </svg>
+            {t('游戏主机', 'Game console')}
+          </div>
+        </div>
+        <div className={s.wire + ' ' + s.input}>
+          <b>{t('HDMI 输入', 'HDMI input')}</b>
+          <i></i>
+          <small>4K60 / 1080p240</small>
+        </div>
+        <div className={s.unit}>
+          {photo(
+            'c778-front-cutout-v1.png',
+            t('C778 桥接模块', 'C778 bridge module'),
+          )}
+          <strong>C778</strong>
+        </div>
+        <div className={s.outputs}>
+          <div className={s.wire}>
+            <b>MIPI0</b>
+            <i></i>
+            <small>{t('视频', 'Video')}</small>
+          </div>
+          <div className={s.wire}>
+            <b>MIPI1</b>
+            <i></i>
+            <small>{t('视频', 'Video')}</small>
+          </div>
+          <div className={s.wire + ' ' + s.sound}>
+            <b>I²S</b>
+            <i></i>
+            <small>{t('数字音频', 'Digital audio')}</small>
+          </div>
+        </div>
+        <div className={s.host}>
+          <svg aria-hidden="true" viewBox="0 0 84 64">
+            <rect x="4" y="4" width="74" height="56" rx="6" />
+            <path d="M12 11h44v7H12zM17 11v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7m6-7v7M66 12h15v16H66zM66 35h15v16H66zM12 28h5v20h-5zM26 50h13v11H26zM46 50h13v11H46z" />
+            <rect x="31" y="25" width="18" height="17" rx="2" />
+            <path d="M35 22v3m5-3v3m5-3v3M35 42v3m5-3v3m5-3v3M28 29h3m-3 5h3m-3 5h3m18-10h3m-3 5h3m-3 5h3" />
+          </svg>
+          {t('树莓派或其他嵌入式主机', 'Raspberry Pi or another embedded host')}
+        </div>
+      </div>
+      <p className={s.note}>
+        {t(
+          '两个 MIPI 接口均采用树莓派 22Pin CSI 线序。1080p240 需信号源和 EDID 支持对应时序，实际采集帧率取决于固件和主机配置。',
+          'Both MIPI ports follow the Raspberry Pi 22-pin CSI pinout.',
+        )}
+      </p>
+      <h3>{t('典型应用', 'Typical applications')}</h3>
+      <div className={s.applications}>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <rect x="2" y="9" width="25" height="22" rx="4" />
+            <path d="M27 16l10-5v18l-10-5Z" />
+            <circle cx="10" cy="16" r="2" fill="currentColor" />
+          </svg>
+          {t('HDMI 视频采集', 'HDMI capture')}
+        </div>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <path d="M4 12V5h8m16 0h8v7M4 28v7h8m16 0h8v-7M4 20Q20 1 36 20Q20 39 4 20Z" />
+            <circle cx="20" cy="20" r="5" />
+          </svg>
+          {t('嵌入式视觉', 'Embedded vision')}
+        </div>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <rect x="4" y="5" width="32" height="24" rx="3" />
+            <path d="M17 11v12l10-6zM4 35h7m6 0h19" />
+            <circle cx="14" cy="35" r="3" />
+          </svg>
+          {t('视频处理', 'Video processing')}
+        </div>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 40 40">
+            <rect x="3" y="5" width="34" height="23" rx="3" />
+            <path d="M14 35h10m-5-7v7" />
+            <path fill="#fff" d="M21 17l5 17 3-6 6 8 3-3-6-7 6-2Z" />
+          </svg>
+          {t('KVM 远程控制', 'Remote KVM')}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function C778() {
   const { base, t, zh } = useSiteLanguage();
   const [shop, setShop] = React.useState(false);
@@ -235,51 +355,7 @@ export default function C778() {
             </tbody>
           </table>
         </section>
-        <section className={s.block} id="overview">
-          <h2>
-            {t(
-              'C778 4K60 HDMI 转 MIPI CSI-2 模块',
-              'C778 4K60 HDMI to MIPI CSI-2 module',
-            )}
-          </h2>
-          {zh ? (
-            <>
-              <p>
-                C778 采用<b>龙迅半导体（Lontium）LT6911UXE</b>{' '}
-                桥接芯片，接收电脑、游戏主机等设备的 HDMI 视频，通过{' '}
-                <b>MIPI0 和 MIPI1 两个 CSI-2 接口</b>
-                将视频传输到树莓派或其他嵌入式主机，并通过独立的 <b>I²S 接口</b>
-                输出数字音频。
-              </p>
-              <p>
-                C778 最高支持 <b>4K（3840 × 2160）60&nbsp;Hz</b> HDMI
-                输入，也支持 <b>1080p（1920 × 1080）240&nbsp;Hz</b>{' '}
-                高刷新率输入。两个 MIPI 接口均采用<b>树莓派 22Pin CSI 线序</b>
-                ，默认输出两路相同的完整画面，也可切换为左右半幅输出。适用于
-                HDMI 视频采集、嵌入式视觉、视频处理和 KVM 集成项目。
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                The C778 uses a <b>Lontium LT6911UXE</b> bridge to route HDMI
-                video from a computer, game console or other source to a
-                Raspberry Pi or another embedded host. Video travels over the
-                two CSI-2 ports, <b>MIPI0 and MIPI1</b>. A separate{' '}
-                <b>I²S interface</b> carries digital audio.
-              </p>
-              <p>
-                The module accepts HDMI input at up to{' '}
-                <b>4K (3840 × 2160) at 60 Hz</b> or{' '}
-                <b>1080p (1920 × 1080) at 240 Hz</b>. Both ports follow the{' '}
-                <b>Raspberry Pi 22-pin CSI pinout</b>. They duplicate the full
-                frame by default or split it into left and right halves for
-                video capture, embedded vision, video processing and KVM
-                applications.
-              </p>
-            </>
-          )}
-        </section>
+        <SignalOverview photo={photo} />
         <section className={s.block} id="mode">
           <h2>
             {t('MIPI0 / MIPI1 的两种输出模式', 'MIPI0 and MIPI1 output modes')}
@@ -290,8 +366,8 @@ export default function C778() {
           </div>
           <p className={s.note}>
             {t(
-              '以 1920 × 1080 输入为例。左右半幅与接口的对应关系以固件为准。1080p240 需要信号源和 EDID 支持相应时序，实际采集帧率取决于固件和主机配置。',
-              'Example with a 1920 × 1080 input. Firmware determines which port carries each half. For 1080p240, the source and EDID must support the timing. Actual capture rates depend on the firmware and host configuration.',
+              '以 1920 × 1080 输入为例。左右半幅与接口的对应关系以固件为准。',
+              'Example with a 1920 × 1080 input. Firmware determines which port carries each half.',
             )}
           </p>
         </section>
