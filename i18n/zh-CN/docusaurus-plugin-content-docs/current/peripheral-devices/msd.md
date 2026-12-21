@@ -53,3 +53,7 @@ BliKVM 根据被控电脑的读取请求分段读取 ISO，以只读光盘的形
 | 修改 USB 后键鼠异常 | 检查 USB 功能组合及电脑兼容性；重新配置 USB 可能触发设备重连。 |
 
 USB 设备功能应通过当前网页设置调整。旧文档中的 `/mnt/exec/release/config/app.json` 存储配置，不适用于当前软件的配置流程。
+
+## 外接镜像存储 API
+
+3.1.4 开发版可通过 `GET /api/v1/msd/drives` 查看可用的 USB 磁盘。具有设备配置权限的账号可通过 `POST /api/v1/msd/store` 选择存储位置，通过 `GET /api/v1/msd/state` 查看连接结果。NTFS 仅支持读取。此功能选择镜像的存放位置，与被控电脑看到的虚拟 U 盘不同。

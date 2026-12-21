@@ -1,6 +1,6 @@
 # Troubleshooting, logs and monitoring
 
-Open **Settings → Advanced & Diagnostics → Troubleshooting** with the required management permissions.
+Open **Settings → Maintenance → Troubleshooting** with the required management permissions.
 
 ## Collect information
 
@@ -15,7 +15,7 @@ Diagnostic bundles may contain configuration, logs, addresses and device details
 
 - See [HDMI analysis and latency](../video/latency.md) for video details.
 - See [Monitoring](./monitoring.md) to collect temperature, memory, uptime and storage with a monitoring system.
-- Enable Prometheus in advanced settings if needed and check its status. Collectors must meet API authentication and permissions; do not expose monitoring publicly by default.
+- Search for **Prometheus**, enable it and copy the endpoint. Look under **Maintenance** in App 3.1.3 or **Integrations** in 3.1.4 development builds. Collectors need the appropriate permissions.
 - For permission errors check roles; for missing capabilities check image components before reinstalling drivers.
 
 ## Support template

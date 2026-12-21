@@ -1,6 +1,6 @@
 # IPMI, Serial over LAN and Redfish
 
-These services manage the single computer attached to BliKVM. Open **Settings → Maintenance → IPMI and Redfish** as an administrator on an App version that includes this page. Both services are off by default. The page saves settings automatically.
+These services manage the single computer attached to BliKVM. As an administrator, search settings for **IPMI and Redfish**. Look under **Maintenance** in App 3.1.3 or **Integrations** in 3.1.4 development builds. Both services are off by default. The page saves settings automatically.
 
 Power operations use the [ATX connection](./atx.md) to the computer. Connect the applicable motherboard power, reset and power-state leads before testing those operations.
 

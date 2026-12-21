@@ -53,3 +53,7 @@ Finish writes and safely eject writable media on the computer before disconnecti
 | Input fails after USB changes | USB function combination and compatibility; reconfiguration can reconnect devices |
 
 Use current USB settings. The old `/mnt/exec/release/config/app.json` storage configuration does not apply.
+
+## External image storage API
+
+In 3.1.4 development builds, list available USB drives with `GET /api/v1/msd/drives`. With device configuration permission, select the image store through `POST /api/v1/msd/store` and check the result through `GET /api/v1/msd/state`. NTFS is read-only. This selects where BliKVM stores images, independently of the virtual USB drive presented to the computer.
