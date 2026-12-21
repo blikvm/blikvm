@@ -132,7 +132,7 @@ function SignalOverview({ photo }) {
       <p className={s.note}>
         {t(
           '两个 MIPI 接口均采用树莓派 22Pin CSI 线序。1080p240 需信号源和 EDID 支持对应时序，实际采集帧率取决于固件和主机配置。',
-          'Both MIPI ports follow the Raspberry Pi 22-pin CSI pinout.',
+          'Both MIPI ports follow the Raspberry Pi 22-pin CSI pinout. For 1080p240, the source and EDID must support the timing. Actual capture rates depend on the firmware and host configuration.',
         )}
       </p>
       <h3>{t('典型应用', 'Typical applications')}</h3>
