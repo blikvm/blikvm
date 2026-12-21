@@ -11,3 +11,7 @@ Open **Settings → Interface Preferences**. These mostly affect the current bro
 Cursor appearance is under **Keyboard, Mouse & USB → Cursor Style**. Absolute / relative behavior relates to USB input; see [Mouse modes](../peripheral-devices/keyboard-mouse/mouse.md).
 
 Language, theme and touch preferences can change with browser, site origin or storage cleanup. A different device address or port creates a different storage origin. Factory reset does not clear preferences on the management computer.
+
+## Keyboard layouts
+
+Use the language button on the on-screen keyboard to select the target layout. In Web UI Preferences, open Keyboard Input to choose between using your local layout and sending physical key positions. With position-based input the target layout determines the character.

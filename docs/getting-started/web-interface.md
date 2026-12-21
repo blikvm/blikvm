@@ -25,21 +25,32 @@ English and other characters available on the target layout need no target OS se
 
 ## Settings: find an entry by task
 
-Open the gear icon, choose a group and enter a function. Use the back arrow to return.
+Open the gear menu and search by setting name or keyword. Available controls depend on the App version, hardware and account permissions.
 
 | Group | Typical tasks |
 | --- | --- |
-| Device & System | Device information, fan, display, updates and maintenance. |
-| Video & Cameras | HDMI and supported camera functions. |
-| Keyboard, Mouse & USB | Input behavior and USB device functions. |
-| Network | BliKVM network connections. |
-| Remote Access | Supported remote access services. |
-| Accounts & Security | Accounts, passwords, 2FA and IP rules. |
-| Interface Preferences | Browser interface preferences. |
-| KVM Switch | Select or configure a supported external switch. |
-| Advanced & Diagnostics | VNC service, scripts, terminal tools and diagnostics. |
+| Device | Check health, display settings and updates. On v4 with a buzzer, 3.1.4 development builds offer **Find this device**. Set a beep duration or stop it early. |
+| Video & Camera | Configure HDMI video, external USB cameras and browser camera forwarding. |
+| Keyboard, Mouse & USB | Select input modes, USB functions and USB networking. |
+| Network | Set IP addresses, time, preferred uplink and Wake-on-LAN. Enable mDNS in Network Details to copy the .local address and download the local CA certificate. |
+| KVM Switch | Select or configure an external switch. |
+| Remote Access | Configure [VNC Service](../function/vnc.md) and installed networking apps. |
+| Account Management | Manage accounts, passwords, two-factor authentication and API tokens. |
+| App Center | Install, update and uninstall extensions. |
+| Maintenance | Configure serial ports, manage scripts and troubleshoot the device. |
+| Web UI Preferences | Adjust language, theme, input and notifications. |
 
-For native VNC clients, open **Advanced & Diagnostics → VNC Service**; see the [VNC guide](../function/vnc.md) for H.264 compatibility and TLS login.
+**Menu changes.** In App 3.1.3, **Network** contains HTTPS certificates, SSH and IP access rules. **Maintenance** contains Prometheus, Home Assistant and IPMI / Redfish. In 3.1.4 development builds, these groups move to **Security** and **Integrations**, respectively.
+
+### App Center and device management
+
+As an administrator, open **App Center → Store** and check the minimum App version before installing an extension. Under **Installed**, open settings, update or uninstall the extension. Networking options include WireGuard, Tailscale, ZeroTier and NetBird. For [Cloudflare](../network/internet-access/cloudflare-tunnels.md), check the separate requirements for web access and media relay.
+
+BliKVM Manager requires App 3.1.4-dev.2026122105 or later. Use the new-tab icon in the installed list to open the device directory and check online status.
+
+### Home Assistant
+
+Search settings for **Home Assistant**, enter the MQTT broker address, port and credentials, test the connection and enable auto-discovery. Home Assistant on the same broker can display device availability, HDMI signal and USB HID connection status. For power and reset buttons, check the [ATX wiring](../function/atx.md) before enabling remote control.
 
 Some actions require an administrator. Operators can receive individual feature permissions; viewers have no keyboard or mouse control. See [Accounts and security](./auth.mdx).
 

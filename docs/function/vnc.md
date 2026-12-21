@@ -3,9 +3,7 @@
 Use a compatible VNC viewer to view the controlled computer's HDMI picture and
 operate its USB keyboard and mouse. The target computer needs no VNC agent.
 
-Open **Settings → Advanced & Diagnostics → VNC Service**. This guide describes
-the layout validated with App **3.0.3-dev.16**. Check the selected release notes
-for availability on your model; older Apps may not have this entry.
+In App 3.1.3 and 3.1.4 development builds, open **Settings → Remote Access → VNC Service**. Older releases may list it under **Advanced & Diagnostics**.
 
 ## Enable the service
 

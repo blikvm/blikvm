@@ -12,7 +12,7 @@ const channels = [
   ['实验台', 'Lab'],
 ];
 
-const featuredSearches = ['ISO', 'UVC', 'Switch'];
+const featuredSearches = ['ISO', 'UVC', 'Switch', 'Manager', 'MQTT', '3.1.4'];
 
 function normalizeSearch(value) {
   return value.normalize('NFKC').toLowerCase().trim();
@@ -126,7 +126,7 @@ export default function Features() {
       ...group,
       features: group.features.filter(([nameZh, nameEn, summaryZh, summaryEn, , options]) => {
         const searchable = normalizeSearch([
-          nameZh, nameEn, summaryZh, summaryEn, options?.keywords, ...(options?.requirements ?? []),
+          ...group.title, nameZh, nameEn, summaryZh, summaryEn, options?.keywords, ...(options?.requirements ?? []),
         ].join(' '));
         return searchTerms.every((term) => searchable.includes(term));
       }),
@@ -196,6 +196,12 @@ export default function Features() {
                 {t('比较 BliKVM 型号', 'Compare BliKVM models')} <span aria-hidden="true">→</span>
               </Link>
             </div>
+            <p>
+              {t(
+                '清单涵盖 App 3.1.3 和 3.1.4 开发版。开发版功能、扩展应用和硬件要求见各条目。搜索“3.1.4”可查看开发版变化。',
+                'This list covers App 3.1.3 and 3.1.4 development builds. Check each entry for extensions and hardware requirements. Search “3.1.4” for changes in development builds.',
+              )}
+            </p>
             <div className={styles.filters} role="group" aria-label={t('按功能分类筛选', 'Filter by category')}>
               <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
                 {t('全部', 'All')}
