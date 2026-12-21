@@ -1,25 +1,586 @@
-.page{max-width:1200px;margin:auto;padding:24px 32px 64px;color:var(--ifm-font-color-base)}
-.preview{background:var(--ifm-color-emphasis-100);border-left:3px solid #3d8c6d;padding:12px 18px;font-size:14px;border-radius:3px}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:52px;padding:62px 0 48px}
-.hero h1{font-size:clamp(32px,3.3vw,48px);line-height:1.2;letter-spacing:-1px;max-width:650px}
-.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--ifm-color-primary);margin:28px 0 18px}
-.lead{font-size:18px;line-height:1.85;color:var(--ifm-color-emphasis-700)}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 18px}
-.small,.note{font-size:14px;line-height:1.8;color:var(--ifm-color-emphasis-700)}
-.heroImage{margin:0;background:#f2f2ef;border-radius:20px;overflow:hidden;position:relative}
-.heroImage img{display:block;width:100%;height:440px;object-fit:contain;object-position:center;padding:20px}
-.heroImage figcaption{position:absolute;bottom:14px;left:18px;padding:6px 12px;background:rgba(255,255,255,.92);color:#183b2d;border-radius:5px;font-size:12px;font-weight:700}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ifm-color-emphasis-200);border-bottom:1px solid var(--ifm-color-emphasis-200);padding:25px 0;gap:20px}
-.metrics strong,.metrics span{display:block}.metrics strong{font-size:23px}.metrics span{color:var(--ifm-color-emphasis-700);font-size:14px;margin-top:6px}
-.section{padding:46px 0 8px;scroll-margin-top:80px}.section h2{font-size:30px}.section>p:not(.eyebrow){max-width:930px;line-height:1.8}
-.flow{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:30px 0;background:#112f28;color:white;border-radius:14px;padding:32px}
-.flow>div{display:flex;flex-direction:column;gap:10px}.flow small{color:#9cceb9;letter-spacing:1px;font-size:11px}.flow strong{font-size:23px}.flow span{font-size:13px;color:#c9dbd5}.flow .arrow{font-size:28px}.bridge{padding:0 14px}
-.platforms,.diagrams,.specs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:25px}
-.platforms article{padding:28px;border:1px solid var(--ifm-color-emphasis-200);border-radius:12px}.platforms p{line-height:1.8;color:var(--ifm-color-emphasis-700)}.status{font-size:12px;color:var(--ifm-color-primary);font-weight:600}.platforms h3{margin-top:14px}
-.diagrams figure{margin:0;background:white;border:1px solid #e2e7e3;padding:20px;border-radius:12px}.diagrams img{width:100%;height:360px;object-fit:contain}.diagrams figcaption{color:#53675d;font-size:13px;margin-top:18px}
-.specs dl{margin:0}.specs dl>div{display:grid;grid-template-columns:1fr 1.4fr;padding:13px 0;border-bottom:1px solid var(--ifm-color-emphasis-200);gap:10px}.specs dt{font-weight:400;color:var(--ifm-color-emphasis-700)}.specs dd{margin:0}.specs>div{padding:12px 0 0 28px}.specs li{padding:4px 0}
-.closing{margin-top:60px;padding:32px;background:var(--ifm-color-emphasis-100);border-radius:12px}.closing p{line-height:1.8;max-width:850px}
-@media(max-width:760px){.page{padding:18px 20px 40px}.hero{grid-template-columns:1fr;gap:24px;padding:32px 0}.heroImage img{height:320px}.metrics{grid-template-columns:1fr 1fr}.platforms,.diagrams,.specs{grid-template-columns:1fr}.section h2{font-size:26px}.flow{flex-direction:column;align-items:stretch;padding:24px;gap:20px}.flow .arrow{transform:rotate(90deg);align-self:center}.bridge{padding:0}.diagrams img{height:auto}.specs>div{padding-left:0}.closing{padding:24px}.hero h1{letter-spacing:0}}
-
-.modeDiagram{display:block;width:100%;height:auto;margin:24px 0;border-radius:12px}
-.packageImage{display:block;width:100%;height:auto;margin-top:30px;border-radius:12px}
+.page {
+  margin: 0;
+  color: #102f5c;
+  font:
+    16px/1.75 Arial,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+.page a {
+  text-decoration: none;
+  color: #0864d8;
+}
+.page a:hover {
+  text-decoration: underline;
+}
+.page nav,
+.page section,
+.page .hero {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+.page nav,
+.page nav div,
+.page .features,
+.page article,
+.page .hero {
+  display: flex;
+  align-items: center;
+}
+.page nav {
+  height: 70px;
+  justify-content: space-between;
+}
+.page nav div {
+  gap: 32px;
+}
+.page nav a {
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+.page h1 span {
+  color: #0968dc;
+}
+.page .manual {
+  background: #0968dc;
+  color: white;
+  padding: 8px 18px;
+  border-radius: 6px;
+}
+.page .banner {
+  background: linear-gradient(114deg, #f6faff 15%, #e4f1ff);
+  overflow: hidden;
+}
+.page .hero {
+  min-height: 465px;
+  justify-content: space-between;
+}
+.page .intro {
+  width: 55%;
+  padding: 45px 0;
+  z-index: 1;
+}
+.page h1 {
+  font-size: clamp(31px, 3.2vw, 47px);
+  line-height: 1.23;
+  margin: 0;
+  letter-spacing: -1px;
+}
+.page h1 span {
+  display: block;
+  font-size: 1.85em;
+  letter-spacing: -0.045em;
+}
+.page h1 small {
+  display: block;
+  font-size: 0.63em;
+  margin-top: 8px;
+}
+.page p {
+  color: #405675;
+  margin: 12px 0;
+}
+.page .intro p {
+  font-size: 18px;
+  max-width: 490px;
+  margin: 22px 0 0;
+}
+.page .photo {
+  position: relative;
+  width: 45%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.page .photo:before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(#90b6e5 1px, transparent 1.3px) 0 0/18px 18px;
+  mask-image: radial-gradient(ellipse, #0009, transparent 68%);
+  z-index: -1;
+}
+.page .photo img {
+  width: 71%;
+  filter: drop-shadow(0 16px 14px #00255238);
+}
+.page img {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.page .features {
+  padding: 34px 0;
+  border-bottom: 1px solid #dae5f3;
+}
+.page .features article {
+  flex: 1;
+  justify-content: center;
+  gap: 16px;
+}
+.page .features article + article {
+  border-left: 1px solid #dbe5f1;
+}
+.page svg {
+  width: 38px;
+  stroke: #0869e2;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.page strong {
+  display: block;
+  font-size: 21px;
+  line-height: 1.45;
+}
+.page article span,
+.page .note {
+  color: #566e8e;
+  font-size: 14px;
+}
+.page section.block {
+  padding-top: 64px;
+}
+.page h2 {
+  font-size: 30px;
+  line-height: 1.3;
+  margin: 0 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.page h2:before {
+  content: '';
+  width: 5px;
+  height: 1em;
+  background: #1478ed;
+}
+.page .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.page .mode {
+  background: #f2f7fe;
+  border-radius: 14px;
+  padding: 26px 30px;
+}
+.page h3 {
+  font-size: 22px;
+  margin: 0;
+}
+.page .mode h3 span {
+  color: #0968dc;
+  font-size: 15px;
+  margin-right: 12px;
+  vertical-align: 2px;
+}
+.page .mode p {
+  min-height: 3.5em;
+  margin: 6px 0 20px;
+}
+.page .flow {
+  text-align: center;
+  font-size: 14px;
+  color: #1858a6;
+  font-weight: bold;
+}
+.page .screen {
+  display: flex;
+  width: 122px;
+  height: 66px;
+  margin: 6px auto;
+  background: #e1efff;
+  border: 1px solid #70affc;
+  border-radius: 5px;
+  align-items: stretch;
+}
+.page .screen b {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+.page .screen b + b {
+  border-left: 1px dashed #70affc;
+  background: #cfe5ff;
+}
+.page .chip {
+  background: #103468;
+  color: white;
+  margin: 30px auto;
+  width: 132px;
+  padding: 10px;
+  border-radius: 5px;
+  position: relative;
+}
+.page .chip:before,
+.page .chip:after {
+  content: '↓';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  font-size: 23px;
+  color: #1379ee;
+  line-height: 30px;
+}
+.page .chip:before {
+  bottom: 100%;
+}
+.page .chip:after {
+  top: 100%;
+}
+.page .out {
+  display: flex;
+  justify-content: space-evenly;
+}
+.page .half .out .screen {
+  width: 61px;
+}
+.page .half .out div + div .screen {
+  background: #cfe5ff;
+}
+.page .flow small {
+  font: 14px Arial;
+  color: #506a8c;
+}
+.page figure {
+  margin: 0;
+  text-align: center;
+}
+.page figure img {
+  height: clamp(220px, 30vw, 365px);
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+.page figcaption {
+  font-size: 19px;
+  font-weight: bold;
+}
+.page figure a {
+  font-size: 15px;
+}
+.page table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.page th,
+.page td {
+  padding: 11px 22px;
+}
+.page thead {
+  background: #103364;
+  color: white;
+}
+.page tbody tr:nth-child(odd) {
+  background: #e9f3ff;
+}
+.page tbody th {
+  width: 30%;
+}
+.page li {
+  margin-bottom: 10px;
+}
+.page dialog {
+  border: 0;
+  padding: 0;
+  max-width: 96vw;
+  max-height: 96vh;
+}
+.page dialog::backdrop {
+  background: #001634cc;
+}
+.page dialog img {
+  width: auto;
+  max-width: 95vw;
+  max-height: 94vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+.page dialog button {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  background: #103364;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 26px;
+  cursor: pointer;
+}
+.page.shop {
+  max-width: 750px;
+  margin: auto;
+}
+.shop .grid {
+  grid-template-columns: 1fr;
+}
+.shop figure img {
+  height: auto;
+}
+.shop .hero {
+  flex-direction: column;
+  text-align: center;
+  padding-bottom: 50px;
+}
+.shop .intro {
+  width: 100%;
+}
+.shop .intro p {
+  margin: 20px auto 0;
+}
+.shop .features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 820px) {
+  .page nav div:first-of-type {
+    display: none;
+  }
+  .page .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 45px;
+  }
+  .page .intro {
+    width: 100%;
+    padding: 32px 0 24px;
+  }
+  .page .intro p {
+    font-size: 16px;
+    margin: 16px auto 0;
+  }
+  .page .photo {
+    width: min(80%, 380px);
+  }
+  .page .grid {
+    grid-template-columns: 1fr;
+  }
+  .page .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 10px;
+    padding: 26px 0;
+  }
+  .page .features article {
+    gap: 9px;
+    justify-content: flex-start;
+  }
+  .page .features article + article {
+    border: none;
+  }
+  .page strong {
+    font-size: 16px;
+  }
+  .page article span {
+    font-size: 12px;
+  }
+  .page svg {
+    width: 28px;
+  }
+  .page section.block {
+    padding-top: 40px;
+  }
+  .page h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+  }
+  .page .mode {
+    padding: 20px 14px;
+  }
+  .page .out {
+    justify-content: space-around;
+  }
+  .page .screen {
+    width: 104px;
+    height: 59px;
+  }
+  .page .half .out .screen {
+    width: 52px;
+  }
+  .page figure img {
+    height: auto;
+  }
+  .page th,
+  .page td {
+    padding: 9px;
+    font-size: 14px;
+  }
+  .page nav {
+    height: 58px;
+  }
+  .page nav div {
+    gap: 16px;
+  }
+  .page .manual {
+    padding: 5px 12px;
+  }
+  .page nav a {
+    font-size: 14px;
+  }
+  .page h1 {
+    font-size: clamp(24px, 7.6vw, 35px);
+  }
+}
+.page [id='overview'] h2 {
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+.page [id='overview'] p {
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.page [id='overview'] b {
+  color: #102f5c;
+}
+.page [id='overview'] p:last-child {
+  margin-bottom: 0;
+}
+/* PCB bounds in original pixels. Both drawings use the same board origin and scale. */
+.page .board {
+  position: relative;
+  aspect-ratio: 180/140;
+  margin-bottom: 15px;
+}
+.page .ports {
+  --x: 107;
+  --y: 44;
+  --pcb: 494;
+  --source: 697;
+}
+.page .drawing {
+  --x: 11;
+  --y: 12;
+  --pcb: 487;
+  --source: 774;
+}
+.page [id='size'] .board img {
+  position: absolute;
+  margin: 0;
+  height: auto;
+  width: calc(100% * var(--source) / var(--pcb) / 1.8);
+  left: calc((var(--origin, 22.5%) - 100% * var(--x) / var(--pcb)) / 1.8);
+  top: calc((9.5% - 100% * var(--y) / var(--pcb)) / 1.4);
+}
+@media (min-width: 821px) {
+  .page:not(.shop) .ports {
+    --origin: 39%;
+  }
+}
+.page {
+  background: white;
+  padding-bottom: 50px;
+  color-scheme: light;
+}
+.page :is(h1, h2, h3) {
+  font-family: inherit;
+  color: inherit;
+  font-weight: bold;
+}
+.page section {
+  scroll-margin-top: 90px;
+}
+.page nav {
+  position: sticky;
+  top: var(--ifm-navbar-height);
+  background: white;
+  z-index: 2;
+}
+.page nav a.manual {
+  color: white;
+}
+.page table {
+  display: table;
+  table-layout: fixed;
+}
+.page tr,
+.page th,
+.page td {
+  background: transparent;
+  border: 0;
+  text-align: left;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.page thead th:first-child {
+  width: 30%;
+}
+.page .zoom {
+  display: block;
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  cursor: zoom-in;
+}
+.page .photo .zoom img {
+  width: 100%;
+}
+.page .photo .zoom {
+  width: 71%;
+}
+.page .board .zoom {
+  height: 100%;
+}
+.page .mode {
+  display: flex;
+  flex-direction: column;
+}
+.page .flow {
+  margin-top: auto;
+}
+.english .board {
+  aspect-ratio: 2/1.55;
+  --origin: 40%;
+}
+.english .ports {
+  --x: 246;
+  --y: 101;
+  --pcb: 628;
+  --source: 1100;
+}
+.page.english [id='size'] .board img {
+  width: calc(100% * var(--source) / var(--pcb) / 2);
+  left: calc((40% - 100% * var(--x) / var(--pcb)) / 2);
+  top: calc((18% - 100% * var(--y) / var(--pcb)) / 1.55);
+}
+.page.shop img {
+  cursor: auto;
+}
+:global(body):has(.shop) :global(.navbar),
+:global(body):has(.shop) :global(.footer) {
+  display: none;
+}
+@media (max-width: 960px) {
+  .page nav div {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .page.english h1 {
+    font-size: 6.9vw;
+  }
+  .page article {
+    min-width: 0;
+  }
+  .page article svg {
+    flex-shrink: 0;
+  }
+  .page article strong {
+    font-size: 15px;
+  }
+  .page article span {
+    line-height: 1.4;
+    display: block;
+  }
+  .page h3 {
+    font-size: 19px;
+  }
+}
