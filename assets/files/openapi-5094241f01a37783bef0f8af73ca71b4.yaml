@@ -3398,6 +3398,61 @@ paths:
         '403': {description: Authenticated administrator session required}
         '404': {description: Application not installed}
         '503': {description: Application status unavailable}
+  /api/v1/apps/{id}/ui/page:
+    get:
+      x-permission: device.update
+      x-admin-account-required: true
+      tags: [system]
+      summary: Read the installed standalone application page as JSON
+      operationId: getApplicationUI
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {$ref: '#/components/schemas/DeviceApplicationId'}}
+        - {name: X-BliKVM-Request, in: header, required: true, schema: {type: string, enum: [app-center]}}
+      responses:
+        '200':
+          description: HTML for a sandboxed iframe
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [html]
+                properties:
+                  html: {type: string}
+        '401': {description: Authentication required}
+        '403': {description: Administrator session and trusted installation required}
+        '404': {description: Application UI unavailable}
+        '502': {description: Invalid page}
+  /api/v1/apps/{id}/ui/rpc:
+    post:
+      x-permission: device.update
+      x-admin-account-required: true
+      tags: [system]
+      summary: Send an administrator request to the enabled application UI controller
+      operationId: callApplicationUI
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {$ref: '#/components/schemas/DeviceApplicationId'}}
+        - {name: X-BliKVM-Request, in: header, required: true, schema: {type: string, enum: [app-center]}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          description: Application JSON response
+          content:
+            application/json:
+              schema: {}
+        '400': {description: Invalid request body}
+        '401': {description: Authentication required}
+        '403': {description: Administrator session and trusted App Center installation required}
+        '404': {description: Application UI unavailable}
+        '502': {description: Invalid application response}
+        '503': {description: Controller unavailable}
   /api/v1/apps/{id}/{action}:
     post:
       x-permission: device.update
@@ -7748,6 +7803,12 @@ components:
         name: {type: string}
         targets: {type: array, items: {type: string}}
         minApp: {type: string}
+        ui:
+          type: object
+          required: [type, entry]
+          properties:
+            type: {type: string, enum: [standalone]}
+            entry: {type: string, example: index.html}
         fields:
           type: array
           nullable: true
