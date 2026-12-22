@@ -7346,6 +7346,7 @@ paths:
   /api/v1/switch/{id}/channel:
     post:
       summary: Channel HDMI switch
+      description: 'HID input pauses from before the command is written until the outcome is known, with a deadline measured from the start of the pause. BliSwitch V1/V2 reopen input immediately on confirmation or after at most 2 s. Switches without read-back wait 2 s after a successful write, subject to a 5 s overall pause limit. When the command may have moved the switch and no reading says where (not confirmed, or a write that failed or did not return), input opens at the applicable deadline with the channel unknown: the switch state frame then carries flags 4 and 8 until the switch reports a channel. Input from before the change is released and not replayed. A command that wrote nothing leaves input as it was, unless the switch reported a channel while it ran: input then opens on that channel. A switch that stops answering while no change runs does not pause input.'
       operationId: postSwitchChannel
       x-permission: switch.select
       security: [{ bearerAuth: [] }]
@@ -7368,6 +7369,8 @@ paths:
         '400': { description: Invalid switch action or configuration }
         '401': { description: Authentication required }
         '403': { description: Required permission missing }
+        '409': { description: 'The last channel change is not settled yet, input is paused until it is or until its model-specific deadline (code switch_settling)' }
+        '500': { description: 'The command could not be written (error switch write failed); when bytes may have left, input stays paused until the applicable deadline' }
   /api/v1/switch/{id}/update:
     post:
       summary: Update HDMI switch
