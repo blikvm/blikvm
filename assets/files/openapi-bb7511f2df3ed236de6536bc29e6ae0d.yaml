@@ -2175,8 +2175,9 @@ paths:
                   ok: { type: boolean }
                   data:
                     type: object
-                    required: [drives]
+                    required: [drives, usbHost]
                     properties:
+                      usbHost: { type: boolean, description: whether the device has a USB host port (a root hub under an xHCI, EHCI or OHCI controller); false on boards whose only USB port is the dual-role one to the target }
                       drives:
                         type: array
                         items:
@@ -8998,9 +8999,10 @@ components:
           description: Why the last USB drive choice did not hold. It stays until dismissed with dismissNotice.
           required: [code, store, time]
           properties:
-            code: { type: string, enum: [drive-not-found, scan-unavailable, drive-lost, mount-lost, mount-failed, image-connected, detach-failed], description: 'scan-unavailable: at start the USB drive scan stayed incomplete for the whole wait, so the device could not tell whether the saved drive is plugged in; mount-lost: the drive is still plugged in but its mount ended (unmounted from outside), so the device returned to internal storage; image-connected: an image was connected at start, so the saved drive was not used; detach-failed: after a switch back to internal storage or to another drive, the drive named in store could not be unmounted, do not pull it yet; a switch shows ready only after that unmount has ended, and later choices keep this notice while that drive is still mounted' }
+            code: { type: string, enum: [drive-not-found, scan-unavailable, drive-lost, mount-lost, mount-failed, image-connected, detach-failed, image-lost, image-restart], description: 'image-lost: the connected image on the drive stopped answering and was disconnected; image-restart: the image named in image was connected when the server stopped and is not reconnected; scan-unavailable: at start the USB drive scan stayed incomplete for the whole wait, so the device could not tell whether the saved drive is plugged in; mount-lost: the drive is still plugged in but its mount ended (unmounted from outside), so the device returned to internal storage; image-connected: an image was connected at start, so the saved drive was not used; detach-failed: after a switch back to internal storage or to another drive, the drive named in store could not be unmounted, do not pull it yet; a switch shows ready only after that unmount has ended, and later choices keep this notice while that drive is still mounted' }
             store: { type: string }
             label: { type: string }
+            image: { type: string, description: the image the notice is about (image-lost, image-restart) }
             error: { type: string }
             time: { type: integer, format: int64, description: Unix seconds }
 
