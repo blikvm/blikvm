@@ -21,6 +21,7 @@ This manual describes the current software. Available functions depend on hardwa
 | Adjust video or troubleshoot a black screen | [Video modes](/docs/video/video-modes), [WebRTC](/docs/video/webrtc) |
 | Configure input, USB networking or cameras | [USB functions](/docs/peripheral-devices/usb) |
 | Install an OS or transfer files | [Virtual media](/docs/peripheral-devices/msd) |
+| Install and manage apps | [App Center](/docs/function/app-center) |
 | Connect from outside your LAN | [Remote access options](/docs/network/internet-access/overview) |
 | Update, recover or troubleshoot | [Updates](/docs/function/update), [Diagnostics](/docs/function/diagnostics), [Factory reset](/docs/function/factory-reset) |
 | Find device files or API documentation | [Persistent directories and logs](/docs/development/architecture), [API](/docs/development/api) |

@@ -1,0 +1,50 @@
+---
+sidebar_label: App Center
+description: Install, configure, update and remove apps on BliKVM or upload an app you built yourself.
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# App Center
+
+Use App Center to add features to BliKVM. For example, install WireGuard to join an existing VPN or Cloudflare to reach the console through your own domain. These apps run on BliKVM. You don't need to install them on the computer you control.
+
+Sign in to BliKVM as an administrator. Click the gear in the upper right and go to **Settings → App Center**. Browse the **Store** for new apps or open **Installed** to manage the apps on your device.
+
+## Install an app from the Store
+
+For this WireGuard example, ask your VPN administrator for a `wg0.conf` file before you start.
+
+1. Search for **WireGuard** in the **Store**. Check that your device meets the minimum BliKVM App version, then click **Install**.
+2. When the button changes to **Open**, click it to open the WireGuard settings.
+3. Select your configuration file and click **Upload and enable**. Once the tunnel IP appears, connect to BliKVM from a computer on the same VPN. Test video, keyboard and mouse input.
+
+<video controls playsInline preload="metadata" style={{width:'100%',borderRadius:'8px'}} poster={useBaseUrl('/videos/app-center-zh.jpg')} src={useBaseUrl('/videos/app-center-zh.mp4')} aria-label="BliKVM App Center Store demo in Chinese" />
+
+*Store demo (17 seconds, Chinese interface). The apps available on your device may vary.*
+
+## Configure an installed app
+
+After installation, configure and enable the service. To change its settings later, open it from **App Center → Installed**.
+
+| Task | Setup guide |
+| --- | --- |
+| Connect to a private network using an existing VPN configuration | [WireGuard](../network/internet-access/wireguard.md) |
+| Add BliKVM to your Tailscale network | [Tailscale](../network/internet-access/tailscale.md) |
+| Access the console through your domain or configure a TURN relay for video | [Cloudflare](../network/internet-access/cloudflare-tunnels.md) |
+
+## Update or uninstall an app
+
+If you rely on the app for remote access, updating or uninstalling it may disconnect you. First verify that you can sign in over the LAN or through another remote connection.
+
+Go to **Settings → App Center → Installed**, find the app and choose **Update** or **Uninstall**. After an update, reopen the app and check the service status.
+
+## Install an app you built
+
+If your firmware supports local apps, follow the example in the [BliKVM Apps guide](https://github.com/blikvm/blikvm-apps/blob/HEAD/README.md) to build and sign a package on your development computer.
+
+Go to **App Center → Installed → Upload package** and select the package. Check that the public key fingerprint matches the one printed during packaging before you install it. Then open the app and enable it.
+
+:::caution Full access
+An app with full access runs as root and can reach devices on your local network. Grant full access only to trusted apps that need it.
+:::

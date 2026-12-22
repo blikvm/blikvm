@@ -36,7 +36,7 @@ Open the gear menu and search by setting name or keyword. Available controls dep
 | KVM Switch | Select or configure an external switch. |
 | Remote Access | Configure [VNC Service](../function/vnc.md) and installed networking apps. |
 | Account Management | Manage accounts, passwords, two-factor authentication and API tokens. |
-| App Center | Install, update and uninstall extensions. |
+| [App Center](../function/app-center.mdx) | Install, update and uninstall extensions. |
 | Maintenance | Configure serial ports, manage scripts and troubleshoot the device. |
 | Web UI Preferences | Adjust language, theme, input and notifications. |
 
@@ -44,7 +44,7 @@ Open the gear menu and search by setting name or keyword. Available controls dep
 
 ### App Center and device management
 
-As an administrator, open **App Center → Store** and check the minimum App version before installing an extension. Under **Installed**, open settings, update or uninstall the extension. Networking options include WireGuard, Tailscale, ZeroTier and NetBird. For [Cloudflare](../network/internet-access/cloudflare-tunnels.md), check the separate requirements for web access and media relay.
+As an administrator, open the **Store** in [App Center](../function/app-center.mdx) and check the minimum App version before installing an extension. Under **Installed**, open settings, update or uninstall the extension. Networking options include WireGuard, Tailscale, ZeroTier and NetBird. For [Cloudflare](../network/internet-access/cloudflare-tunnels.md), check the separate requirements for web access and media relay.
 
 BliKVM Manager requires App 3.1.4-dev.2026122105 or later. Use the new-tab icon in the installed list to open the device directory and check online status.
 

@@ -36,7 +36,7 @@
 | KVM 切换 | 选择或配置外接切换器。 |
 | 远程访问 | 配置 [VNC 服务](../function/vnc.md) 和已安装的组网应用。 |
 | 账号管理 | 管理账号、密码、双重认证和 API 令牌。 |
-| 应用中心 | 安装、更新和卸载扩展应用。 |
+| [应用中心](../function/app-center.mdx) | 安装、更新和卸载扩展应用。 |
 | 设备维护 | 串口设置、系统脚本和故障排查。 |
 | 网页界面偏好 | 调整语言、主题、输入习惯和通知方式。 |
 
@@ -44,7 +44,7 @@
 
 ### 应用中心与多设备管理
 
-管理员在**应用中心 → 商店**中选择扩展，核对最低 App 版本后安装。在**已安装**中打开设置、更新或卸载。可选的组网应用包括 WireGuard、Tailscale、ZeroTier 和 NetBird。使用 [Cloudflare](../network/internet-access/cloudflare-tunnels.md) 前，请分别确认网页入口和视频中继的配置要求。
+管理员在 [应用中心](../function/app-center.mdx) 的 **商店**中选择扩展，核对最低 App 版本后安装。在**已安装**中打开设置、更新或卸载。可选的组网应用包括 WireGuard、Tailscale、ZeroTier 和 NetBird。使用 [Cloudflare](../network/internet-access/cloudflare-tunnels.md) 前，请分别确认网页入口和视频中继的配置要求。
 
 BliKVM Manager 需要 App 3.1.4-dev.2026122105 或更高版本。安装后，在已安装列表中点击新标签页图标，打开设备目录并查看在线状态。
 

@@ -21,6 +21,7 @@ BliKVM 通过 HDMI 采集画面、USB 模拟键鼠和介质，让你在浏览器
 | 调整画面或排查远程黑屏 | [视频模式](/zh-CN/docs/video/video-modes)、[WebRTC](/zh-CN/docs/video/webrtc) |
 | 让键鼠、虚拟网卡或摄像头工作 | [USB 功能](/zh-CN/docs/peripheral-devices/usb) |
 | 装系统或传文件 | [虚拟介质](/zh-CN/docs/peripheral-devices/msd) |
+| 安装和管理扩展应用 | [应用中心](/zh-CN/docs/function/app-center) |
 | 从外网访问 | [选择远程方式](/zh-CN/docs/network/internet-access/overview) |
 | 更新、恢复或排查设备 | [更新](/zh-CN/docs/function/update)、[诊断](/zh-CN/docs/function/diagnostics)、[恢复出厂](/zh-CN/docs/function/factory-reset) |
 | 查看文件位置与接口 | [持久化目录与日志](/zh-CN/docs/development/architecture)、[API](/zh-CN/docs/development/api) |

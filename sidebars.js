@@ -91,6 +91,7 @@ export default {
       "type": "category",
       "label": "Advanced usage",
       "items": [
+        "function/app-center",
         "function/update",
         "function/fan",
         "function/OLED-display",
