@@ -15,7 +15,7 @@ C778 是一款基于 **龙迅半导体（Lontium）LT6911UXE** 的 HDMI 转 MIPI
 
 C778 最高支持 **4K（3840×2160）60 Hz HDMI 输入**，高刷集成以 **1080p240（1920×1080 @ 240 Hz）** 为例，需匹配视频源、固件和主机。两个 MIPI 接口采用**树莓派 22Pin CSI 线序**，提供**默认复制输出**和**左右半幅输出**两种画面组织方式，适合 HDMI 视频采集、嵌入式视觉、视频处理和 KVM 等集成项目。
 
-[产品介绍](/zh-CN/product/c778) · [树莓派 5B 使用指南](/zh-CN/docs/capture/c778-raspberry-pi-5) · [RV1126B 接入指南](/zh-CN/docs/capture/c778-rv1126b)
+[产品介绍](/zh-CN/product/c778) · [树莓派 5B 使用指南](/zh-CN/docs/capture/c778-raspberry-pi-5) · [RV1126B 接入指南](/zh-CN/docs/capture/c778-rv1126b) · [固件与 4K60 实测](#firmware-4k60)
 
 <C778Cases />
 
@@ -101,7 +101,7 @@ LT6911UXE 支持 I²S 数字音频输出，芯片级能力包括双声道、32�
 | 右半幅 CSI 输出 | 960×1080 @ 240 fps |
 | 主机正确配对、拼接后的画面 | 1920×1080 @ 240 fps |
 
-[Pi 5B 测试配置](/zh-CN/docs/capture/c778-raspberry-pi-5)为每路 960×1080 @ 120 fps，更高帧率需单独验证。
+半幅测试示例中，每路输出 960×1080 @ 120 fps。更高帧率需单独验证。
 
 ![C778 左右半幅模式：一幅 1920×1080 图像拆为两路 960×1080，由主机采集并拼接](/assets/images/c778/output-split-zh.svg)
 
@@ -118,6 +118,32 @@ LT6911UXE 支持 I²S 数字音频输出，芯片级能力包括双声道、32�
 | 典型用途 | 单路采集、相同内容的两路接入 | 分散单路传输负载、双路并行采集 |
 
 选择模式时应同时匹配**芯片固件、主机驱动、设备树和采集程序**。当前默认复制模式不能通过“只接一条线”变为半幅模式；半幅模式也不能通过增大单个采集节点的宽度自动恢复完整画面。
+
+## 固件与单路 4K60 实测 {#firmware-4k60}
+
+树莓派 5B 只连接一条四通道 CSI-2 排线到 CAM/DISP 0，即可在以下测试配置中采集完整的 **3840×2160 UYVY** 画面，无需拼接左右半幅。
+
+| 采集项目 | 树莓派 5B 实测结果 |
+| --- | --- |
+| 系统与内核 | Debian 13.7，`6.18.50+rpt-rpi-2712` |
+| 视频格式 | 3840×2160，8 位 UYVY（YUV 4:2:2） |
+| 帧率 | 按时间戳计算为 **59.9992 fps** |
+| 采集时长 | 10.03 秒，共 600 帧 |
+| 数据完整性 | 帧序号连续，每帧均为 16,588,800 字节 |
+
+[原始采集报告（JSON）](https://github.com/blikvm/c778-lt6911uxe/blob/main/evidence/pi5-2026-10-29-summary.json) · [测试环境与驱动来源](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/provenance.md)
+
+:::caution[测试范围]
+内核报告了 `DPHY: Datarate 2495 Mbps out of range`。本次短测未记录固件版本哈希，也未验证长时间采集、59.94 Hz 输入或 RK3588 平台。
+:::
+
+### 量产固件 26120801
+
+另一次树莓派 5B CSI0 测试中，固件 `26120801`（Flash CRC `0xB1`）通过了 32 KiB 全量回读校验。C778 断电重启后，4K60 视频预览和 I²S 双声道回环测试均通过。
+
+仓库提供升级工具，未附带固件镜像。更新前请确认 HEX 文件与板卡版本、接线和输出模式匹配，并保留原固件备份。
+
+[固件检查、备份与升级指南](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/firmware-update.zh-CN.md)
 
 ## 接口与供电
 
@@ -215,10 +241,16 @@ I²S 接头为 5Pin、4 根线；按图中接头从上到下的方向，排列�
 
 接入主机不仅需要连接排线，还需要匹配的 LT6911UXE 媒体驱动、主机 CSI 接收驱动和设备树。
 
-- [树莓派 5B](/zh-CN/docs/capture/c778-raspberry-pi-5)：双 CSI 接入、环境检查、取流与双路画面验证。
+- [树莓派 5B](/zh-CN/docs/capture/c778-raspberry-pi-5)：单路 CSI0 采集、视频预览与 I²S 音频。
 - [RV1126B](/zh-CN/docs/capture/c778-rv1126b)：以 Luckfox Aura 为例说明 CSI、I²C、I²S 和 BSP 集成。
 
-正式驱动源码、安装包和芯片固件下载正在整理。固件需要与板卡版本及输出模式对应；不要混用复制／半幅、RGB／YUV 等不同配置的固件。下载入口准备好后将在对应平台指南中提供。
+[Linux 驱动源码](https://github.com/blikvm/c778-lt6911uxe/blob/main/c778_lt6911uxe.c) · [树莓派 5B 设备树覆盖层](https://github.com/blikvm/c778-lt6911uxe/tree/main/overlays) · [编译与采集步骤](https://github.com/blikvm/c778-lt6911uxe#readme)
+
+### 通过 CSI 排线热更新固件
+
+C778 支持通过 CSI 排线内的 I²C 控制线在线更新固件。此流程已在树莓派 5B CAM/DISP 0 验证。开始前停止采集，保持 C778 排线连接和供电，等待工具完成备份、写入和回读校验。随后复位 C778 模块，确认新固件已运行后恢复采集。树莓派可以保持运行。
+
+请按板卡版本和输出模式选择固件，并参照 [Pi 5B 固件更新步骤](/zh-CN/docs/capture/c778-raspberry-pi-5#csi-firmware-update) 操作。
 
 ## 常见问题
 

@@ -15,7 +15,7 @@ C778 is an HDMI-to-MIPI CSI-2 module based on the **Lontium LT6911UXE**. It rece
 
 C778 supports HDMI input up to **4K (3840×2160) at 60 Hz**, with **1080p240 (1920×1080 at 240 Hz)** as a high-refresh integration example that requires a compatible source, firmware, and host. Both MIPI connectors follow the **Raspberry Pi 22-pin CSI pinout**. The module offers **duplicate output by default** and an optional **left/right split output** profile for video capture, embedded vision, video processing and KVM integration.
 
-[Product overview](/product/c778) · [Raspberry Pi 5B guide](/docs/capture/c778-raspberry-pi-5) · [RV1126B guide](/docs/capture/c778-rv1126b)
+[Product overview](/product/c778) · [Raspberry Pi 5B guide](/docs/capture/c778-raspberry-pi-5) · [RV1126B guide](/docs/capture/c778-rv1126b) · [Firmware and 4K60 results](#firmware-4k60)
 
 <C778Cases />
 
@@ -101,7 +101,7 @@ For a **1920×1080 @ 240 Hz** integration target, the nominal split is:
 | Right CSI half | 960×1080 @ 240 fps |
 | Correctly paired and stitched host image | 1920×1080 @ 240 fps |
 
-The [Pi 5B test configuration](/docs/capture/c778-raspberry-pi-5) uses 960×1080 at 120 fps per path. Validate higher rates separately.
+The split-profile example uses 960×1080 at 120 fps per path. Validate higher rates separately.
 
 ![Split profile: two 960×1080 halves form one 1920×1080 image](/assets/images/c778/output-split-en.svg)
 
@@ -118,6 +118,32 @@ The host must receive both paths concurrently. Verify left/right order, colors, 
 | Typical use | Single-path capture or two copies | Distribute transport load across parallel paths |
 
 Match the **chip firmware, host drivers, device tree and capture application**. Connecting only one cable does not change duplicate output into split output. Increasing one capture node's width cannot restore the missing half of a split stream.
+
+## Firmware and single-port 4K60 test {#firmware-4k60}
+
+A Raspberry Pi 5B captured full **3840×2160 UYVY** frames over one four-lane CSI-2 cable connected to CAM/DISP 0. This setup required no stitching.
+
+| Capture parameter | Raspberry Pi 5B result |
+| --- | --- |
+| OS and kernel | Debian 13.7, `6.18.50+rpt-rpi-2712` |
+| Video format | 3840×2160, 8-bit UYVY (YUV 4:2:2) |
+| Frame rate | **59.9992 fps** from frame timestamps |
+| Duration | 600 frames in 10.03 seconds |
+| Buffer checks | Continuous sequence, 16,588,800 bytes in every frame |
+
+[Raw capture report (JSON)](https://github.com/blikvm/c778-lt6911uxe/blob/main/evidence/pi5-2026-10-29-summary.json) · [Test environment and driver sources](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/provenance.md)
+
+:::caution[Test scope]
+The kernel reported `DPHY: Datarate 2495 Mbps out of range`. This short run did not record a firmware hash or validate sustained capture, 59.94 Hz input, or RK3588 operation.
+:::
+
+### Production firmware 26120801
+
+In a separate Pi 5B CSI0 test, firmware `26120801` (Flash CRC `0xB1`) passed a full 32 KiB readback check. After a C778 power cycle, the board passed a 4K60 video preview and an I²S stereo loopback test.
+
+The repository provides the tool only. Obtain a HEX image matching your board revision, wiring and output profile, and keep a backup of the original firmware.
+
+[Firmware checks, backup and update instructions](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/firmware-update.md)
 
 ## Connectors and power
 
@@ -213,10 +239,16 @@ Cable appearance is illustrative. Use the connection tables to verify signals ra
 
 The host needs a matching LT6911UXE media driver, CSI receiver driver and device tree.
 
-- [Raspberry Pi 5B](/docs/capture/c778-raspberry-pi-5): dual-CSI integration, environment checks, capture and image validation.
+- [Raspberry Pi 5B](/docs/capture/c778-raspberry-pi-5): single-port CSI0 capture, image preview and I²S audio.
 - [RV1126B](/docs/capture/c778-rv1126b): CSI, I²C, I²S and BSP integration using Luckfox Aura as a reference.
 
-Driver source, installer packages and chip firmware downloads are being organized. Firmware must match the board revision and output profile; do not mix duplicate/split or RGB/YUV configurations. Download links will be added to the platform guides when ready.
+[Linux driver source](https://github.com/blikvm/c778-lt6911uxe/blob/main/c778_lt6911uxe.c) · [Pi 5B device-tree overlay](https://github.com/blikvm/c778-lt6911uxe/tree/main/overlays) · [Build and capture instructions](https://github.com/blikvm/c778-lt6911uxe#readme)
+
+### Firmware update through the CSI cable
+
+C778 supports in-system firmware updates over the I²C control lines in its CSI cable. On the validated Raspberry Pi 5B CAM/DISP 0 setup, stop capture and keep C778 powered and connected while the tool backs up, writes and verifies the Flash. Reset the C778 itself to load the new image, then resume capture. The Pi can stay running.
+
+Use [the Pi 5B firmware update procedure](/docs/capture/c778-raspberry-pi-5#csi-firmware-update) with a firmware file matched to your board revision and output profile.
 
 ## Frequently asked questions
 

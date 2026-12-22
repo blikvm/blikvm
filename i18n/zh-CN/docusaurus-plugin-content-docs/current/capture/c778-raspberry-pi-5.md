@@ -6,6 +6,8 @@ title: C778 · 树莓派 5B 使用指南
 
 本指南使用 [C778 Linux 驱动仓库](https://github.com/blikvm/c778-lt6911uxe)，通过树莓派 5B 的 CSI 接口采集 HDMI 图像，通过 I²S 接口采集 HDMI 音频。
 
+[单路 4K60 实测与固件版本](/zh-CN/docs/device-guides/C778#firmware-4k60) · [原始采集报告](https://github.com/blikvm/c778-lt6911uxe/blob/main/evidence/pi5-2026-10-29-summary.json) · [固件升级](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/firmware-update.zh-CN.md)
+
 ## 准备设备
 
 - Raspberry Pi 5B，64 位系统（aarch64），内核 `6.18.50+rpt-rpi-2712`。
@@ -56,6 +58,12 @@ bash scripts/load.sh
 ```
 
 看到 `C778 development driver is bound on CSI0` 表示视频驱动已绑定。
+
+## 通过 CSI 排线热更新固件 {#csi-firmware-update}
+
+在 Pi 5B 的 CAM/DISP 0 上，烧录工具通过原 CSI 排线内的 I²C 控制线访问 LT6911UXE。退出采集程序后保持模块供电。工具会检查芯片、备份原 Flash、写入配套固件，再逐字节校验 32 KiB 固件区。校验通过后，用 RSTN 或给 C778 的 5 V 供电断电再上电，确认运行版本后再开始采集。
+
+参见 [C778 烧录工具与操作说明](https://github.com/blikvm/c778-lt6911uxe/blob/main/docs/firmware-update.zh-CN.md)。
 
 ## 获取图像
 

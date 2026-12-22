@@ -410,6 +410,20 @@ export default function C778() {
             )}
           </p>
         </section>
+        {!shop && (
+          <section className={s.block}>
+            <h2>{t('通过 CSI 排线更新固件', 'Firmware updates over CSI')}</h2>
+            <p className={s.note}>
+              {t(
+                '树莓派 5B 的 CAM/DISP 0 已验证可通过 CSI 排线上的 I²C 更新固件。烧录前暂停采集，回读校验通过后复位 C778。',
+                'On Raspberry Pi 5B CAM/DISP 0, the updater uses the I²C lines in the CSI cable. Stop capture before programming and reset C778 after readback verification.',
+              )}
+            </p>
+            <Link to={base + '/docs/capture/c778-raspberry-pi-5#csi-firmware-update'}>
+              {t('查看固件更新步骤 →', 'Read the firmware update procedure →')}
+            </Link>
+          </section>
+        )}
         <section className={s.block} id="size">
           <h2>{t('接口与安装尺寸', 'Connectors and mounting dimensions')}</h2>
           <div className={s.grid}>
