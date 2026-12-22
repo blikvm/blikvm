@@ -1,0 +1,50 @@
+---
+sidebar_label: 应用中心
+description: 从 BliKVM 应用中心安装、打开和配置应用，或上传自己开发的应用包。
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# 应用中心（App Center）
+
+应用中心可以给 BliKVM 增加新功能。例如，你可以安装 WireGuard 接入已有的 VPN，也可以安装 Cloudflare，通过域名访问控制台。应用运行在 BliKVM 上，被控电脑无需安装这些软件。
+
+用管理员账号登录 BliKVM 网页，点击右上角的齿轮，进入 **设置 → 应用中心**。在 **商店** 里查找新应用，在 **已安装** 里查看和打开已有应用。
+
+## 从商店安装应用
+
+以 WireGuard 为例，先准备好 VPN 管理员提供的 `wg0.conf` 配置文件。
+
+1. 在 **商店** 搜索 **WireGuard**，确认设备的 App 版本满足要求后，点击 **安装**。
+2. 按钮变为 **打开** 后，点击它进入 WireGuard 配置页。
+3. 选择配置文件，点击 **上传并启用**。确认页面显示隧道 IP 后，用接入同一 VPN 的电脑访问 BliKVM，测试画面和键鼠操作。
+
+<video controls playsInline preload="metadata" style={{width:'100%',borderRadius:'8px'}} poster={useBaseUrl('/videos/app-center-zh.jpg')} src={useBaseUrl('/videos/app-center-zh.mp4')} aria-label="BliKVM 应用中心商店演示" />
+
+*商店演示（17 秒）。可安装的应用以设备上的列表为准。*
+
+## 安装后怎么配置？
+
+安装完成后，还需要按应用的要求配置并启用服务。下次修改设置时，可以从 **应用中心 → 已安装** 打开应用。
+
+| 想完成的任务 | 配置指南 |
+| --- | --- |
+| 使用已有的 VPN 配置文件连接内网 | [WireGuard](../network/internet-access/wireguard.md) |
+| 让 BliKVM 加入自己的 Tailscale 网络 | [Tailscale](../network/internet-access/tailscale.md) |
+| 通过域名访问控制台，或为视频配置 TURN 中继 | [Cloudflare](../network/internet-access/cloudflare-tunnels.md) |
+
+## 更新或卸载应用
+
+进入 **设置 → 应用中心 → 已安装**，找到要管理的应用，选择 **更新** 或 **卸载**。更新后，重新打开应用，检查服务状态。
+
+如果你正通过这个应用远程连接 BliKVM，更新或卸载可能会中断连接。请先确认能通过局域网或另一条远程连接登录设备。
+
+## 安装自己开发的应用
+
+如果固件支持本地应用，可以参考 [BliKVM Apps 中文指南](https://github.com/blikvm/blikvm-apps/blob/HEAD/README.zh-CN.md) 中的示例，在开发电脑上构建并签名应用包。
+
+打开 **应用中心 → 已安装 → 上传安装包**，选择打包生成的文件。核对页面显示的公钥指纹与打包时的输出，确认一致后再安装。安装完成后，打开应用并启用。
+
+:::caution 完整权限
+获得完整权限的应用会以 root 身份运行，并能访问设备所在的局域网。只给你信任且确实需要这些权限的应用授权。
+:::
