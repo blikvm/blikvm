@@ -17,16 +17,14 @@
   text-decoration: underline;
 }
 .page nav,
-.page section,
-.page .hero {
+.page section {
   width: min(1080px, 90%);
   margin: auto;
 }
 .page nav,
 .page nav div,
 .page .features,
-.page article,
-.page .hero {
+.page article {
   display: flex;
   align-items: center;
 }
@@ -42,73 +40,15 @@
   font-size: 15px;
   font-weight: 600;
 }
-.page h1 span {
-  color: var(--detail-mint);
-}
 .page .manual {
   background: var(--detail-accent);
   color: white;
   padding: 8px 18px;
   border-radius: 6px;
 }
-.page .banner {
-  background: var(--detail-hero);
-  color: white;
-  overflow: hidden;
-}
-.page .hero {
-  min-height: 465px;
-  justify-content: space-between;
-}
-.page .intro {
-  width: 55%;
-  padding: 45px 0;
-  z-index: 1;
-}
-.page h1 {
-  font-size: clamp(31px, 3.2vw, 47px);
-  line-height: 1.23;
-  margin: 0;
-  letter-spacing: -1px;
-}
-.page h1 span {
-  display: block;
-  font-size: 1.85em;
-  letter-spacing: -0.045em;
-}
-.page h1 small {
-  display: block;
-  font-size: 0.63em;
-  margin-top: 8px;
-}
 .page p {
   color: #395368;
   margin: 12px 0;
-}
-.page .intro p {
-  color: #d0e3ed;
-  font-size: 18px;
-  max-width: 490px;
-  margin: 22px 0 0;
-}
-.page .photo {
-  position: relative;
-  width: 45%;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-.page .photo:before {
-  content: '';
-  position: absolute;
-  inset: -30%;
-  background: radial-gradient(#6de7da 1px, transparent 1.3px) 0 0/18px 18px;
-  mask-image: radial-gradient(ellipse, #0009, transparent 68%);
-  z-index: -1;
-}
-.page .photo img {
-  width: 71%;
-  filter: drop-shadow(0 16px 14px #00255238);
 }
 .page img {
   display: block;
@@ -327,17 +267,6 @@
 .shop figure img {
   height: auto;
 }
-.shop .hero {
-  flex-direction: column;
-  text-align: center;
-  padding-bottom: 50px;
-}
-.shop .intro {
-  width: 100%;
-}
-.shop .intro p {
-  margin: 20px auto 0;
-}
 .shop .features {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -346,22 +275,6 @@
 @media (max-width: 820px) {
   .page nav div:first-of-type {
     display: none;
-  }
-  .page .hero {
-    flex-direction: column;
-    text-align: center;
-    padding-bottom: 45px;
-  }
-  .page .intro {
-    width: 100%;
-    padding: 32px 0 24px;
-  }
-  .page .intro p {
-    font-size: 16px;
-    margin: 16px auto 0;
-  }
-  .page .photo {
-    width: min(80%, 380px);
   }
   .page .grid {
     grid-template-columns: 1fr;
@@ -427,9 +340,6 @@
   }
   .page nav a {
     font-size: 14px;
-  }
-  .page h1 {
-    font-size: clamp(24px, 7.6vw, 35px);
   }
 }
 .page [id='overview'] h2 {
@@ -679,12 +589,6 @@
   width: 100%;
   cursor: zoom-in;
 }
-.page .photo .zoom img {
-  width: 100%;
-}
-.page .photo .zoom {
-  width: 71%;
-}
 .page .board .zoom {
   height: 100%;
 }
@@ -719,9 +623,6 @@
   }
 }
 @media (max-width: 480px) {
-  .page.english h1 {
-    font-size: 6.9vw;
-  }
   .page article {
     min-width: 0;
   }
@@ -743,10 +644,6 @@
   .page.shop {
     font-size: 20px;
   }
-  .page.shop .intro p {
-    font-size: 21px;
-    max-width: 620px;
-  }
   .page.shop .features strong {
     font-size: 21px;
   }
@@ -754,10 +651,187 @@
   .page.shop .note {
     font-size: 17px;
   }
-  .page.shop .photo {
-    width: 380px;
+}
+
+.page .banner {
+  overflow: hidden;
+  color: #f6fbff;
+  background: radial-gradient(ellipse 49% 115% at 76% 44%, #086487, transparent 89%), #050f22;
+}
+.hero {
+  margin: auto;
+  width: min(100%, 1120px);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  aspect-ratio: 16 / 9;
+}
+.intro {
+  padding-left: 4.8cqw;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: 'Avenir Next', Arial, 'PingFang SC', sans-serif;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  color: #4ff5dd;
+  font-size: 1.84cqw;
+  font-weight: 750;
+}
+.brand b {
+  color: #f6fbff;
+  font-size: 2.32cqw;
+  padding-right: 1.5cqw;
+  margin-right: 1.5cqw;
+  border-right: 1px solid #52748b;
+}
+.page .intro h1 {
+  font-size: 6.6cqw;
+  margin: 3.6cqw 0 3.7cqw;
+  line-height: 1.1;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+.english .intro h1 {
+  font-size: 4.45cqw;
+}
+.intro h1 span {
+  display: block;
+  font:
+    1000 9.6cqw/1 'Avenir Next',
+    'Arial Black',
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin-left: -0.28cqw;
+}
+.intro h1 span + span {
+  font-size: 11.8cqw;
+  color: #4ff5dd;
+  margin: 0 0 1.85cqw -0.25cqw;
+}
+.coverSignal {
+  color: #4ff5dd;
+  font-size: 2.95cqw;
+}
+.profiles {
+  margin-top: 2.7cqw;
+  color: #c1e0f3;
+  font-size: 1.85cqw;
+  display: flex;
+  gap: 1.1cqw;
+  align-items: center;
+}
+.profiles::before {
+  content: '';
+  width: 2.2cqw;
+  height: 0.48cqw;
+  background: #ffc56b;
+  border-radius: 1em;
+}
+.photo {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translateY(-0.6cqw);
+}
+.photo::before,
+.photo::after {
+  position: absolute;
+  content: '';
+  z-index: -1;
+}
+.photo::before {
+  inset: -1%;
+  background: repeating-radial-gradient(
+    circle closest-side,
+    transparent 0 calc(12.5% - 1px),
+    #3688a988 calc(12.5% - 1px) 12.5%
+  );
+  mask-image: radial-gradient(
+    circle closest-side,
+    transparent 60%,
+    black 62% 100%,
+    transparent 100%
+  );
+}
+.photo::after {
+  width: 9cqw;
+  height: 1.8cqw;
+  right: 3.6cqw;
+  top: 2.9cqw;
+  background: radial-gradient(circle, #83bcce 16%, transparent 22%) 0 0 / 0.45cqw 0.45cqw;
+}
+.page .photo .zoom,
+.page .photo > img {
+  width: 95%;
+}
+.photo img {
+  filter: drop-shadow(0 1cqw 1.5cqw #00112344);
+}
+@container (max-width: 650px) {
+  .hero .intro,
+  .hero .photo {
+    grid-column: 1 / -1;
   }
-  .page.shop .photo img {
-    width: 88%;
+  .intro {
+    padding: 7cqw 0 0;
+    text-align: center;
   }
+  .brand,
+  .profiles {
+    justify-content: center;
+  }
+  .brand {
+    font-size: 3.8cqw;
+  }
+  .brand b {
+    font-size: 4.9cqw;
+    margin-right: 3cqw;
+    padding-right: 3cqw;
+  }
+  .page .intro h1 {
+    font-size: 9.5cqw;
+    margin: 5cqw 0 3cqw;
+  }
+  .page.english .intro h1 {
+    font-size: 7.8cqw;
+  }
+  .intro h1 span,
+  .intro h1 span + span {
+    display: inline-block;
+    font-size: 14cqw;
+    margin: 0 1.4cqw 2cqw;
+  }
+  .intro h1 {
+    white-space: normal;
+  }
+  .coverSignal {
+    font-size: 5.1cqw;
+  }
+  .profiles {
+    font-size: 3.55cqw;
+    gap: 2cqw;
+  }
+  .profiles::before {
+    width: 4cqw;
+    height: 1cqw;
+  }
+  .photo {
+    width: 80%;
+    margin: 5cqw auto;
+    transform: none;
+  }
+  .photo::after {
+    display: none;
+  }
+}
+.page .intro h1 strong {
+  display: block;
+  font: inherit;
 }
