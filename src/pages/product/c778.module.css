@@ -1,15 +1,17 @@
 .page {
   margin: 0;
-  color: #102f5c;
+  color: var(--detail-ink);
   font:
-    16px/1.75 Arial,
+    16px/1.75 -apple-system,
+    BlinkMacSystemFont,
+    Arial,
     'PingFang SC',
     'Microsoft YaHei',
     sans-serif;
 }
 .page a {
   text-decoration: none;
-  color: #0864d8;
+  color: var(--detail-accent);
 }
 .page a:hover {
   text-decoration: underline;
@@ -41,16 +43,17 @@
   font-weight: 600;
 }
 .page h1 span {
-  color: #0968dc;
+  color: var(--detail-mint);
 }
 .page .manual {
-  background: #0968dc;
+  background: var(--detail-accent);
   color: white;
   padding: 8px 18px;
   border-radius: 6px;
 }
 .page .banner {
-  background: linear-gradient(114deg, #f6faff 15%, #e4f1ff);
+  background: var(--detail-hero);
+  color: white;
   overflow: hidden;
 }
 .page .hero {
@@ -79,10 +82,11 @@
   margin-top: 8px;
 }
 .page p {
-  color: #405675;
+  color: #395368;
   margin: 12px 0;
 }
 .page .intro p {
+  color: #d0e3ed;
   font-size: 18px;
   max-width: 490px;
   margin: 22px 0 0;
@@ -98,7 +102,7 @@
   content: '';
   position: absolute;
   inset: -30%;
-  background: radial-gradient(#90b6e5 1px, transparent 1.3px) 0 0/18px 18px;
+  background: radial-gradient(#6de7da 1px, transparent 1.3px) 0 0/18px 18px;
   mask-image: radial-gradient(ellipse, #0009, transparent 68%);
   z-index: -1;
 }
@@ -125,7 +129,7 @@
 }
 .page svg {
   width: 38px;
-  stroke: #0869e2;
+  stroke: #007c80;
   fill: none;
   stroke-width: 1.65;
   stroke-linecap: round;
@@ -138,7 +142,7 @@
 }
 .page article span,
 .page .note {
-  color: #566e8e;
+  color: #486274;
   font-size: 14px;
 }
 .page section.block {
@@ -156,7 +160,7 @@
   content: '';
   width: 5px;
   height: 1em;
-  background: #1478ed;
+  background: #008581;
 }
 .page .grid {
   display: grid;
@@ -164,7 +168,7 @@
   gap: 28px;
 }
 .page .mode {
-  background: #f2f7fe;
+  background: var(--detail-soft);
   border-radius: 14px;
   padding: 26px 30px;
 }
@@ -173,7 +177,7 @@
   margin: 0;
 }
 .page .mode h3 span {
-  color: #0968dc;
+  color: var(--detail-accent);
   font-size: 15px;
   margin-right: 12px;
   vertical-align: 2px;
@@ -185,7 +189,7 @@
 .page .flow {
   text-align: center;
   font-size: 14px;
-  color: #1858a6;
+  color: #15575e;
   font-weight: bold;
 }
 .page .screen {
@@ -193,8 +197,8 @@
   width: 122px;
   height: 66px;
   margin: 6px auto;
-  background: #e1efff;
-  border: 1px solid #70affc;
+  background: #dbefef;
+  border: 1px solid #58c7bc;
   border-radius: 5px;
   align-items: stretch;
 }
@@ -204,11 +208,11 @@
   place-items: center;
 }
 .page .screen b + b {
-  border-left: 1px dashed #70affc;
-  background: #cfe5ff;
+  border-left: 1px dashed #58c7bc;
+  background: #b5e2e1;
 }
 .page .chip {
-  background: #103468;
+  background: #0c3547;
   color: white;
   margin: 30px auto;
   width: 132px;
@@ -223,7 +227,7 @@
   left: 0;
   width: 100%;
   font-size: 23px;
-  color: #1379ee;
+  color: #007c80;
   line-height: 30px;
 }
 .page .chip:before {
@@ -240,7 +244,7 @@
   width: 61px;
 }
 .page .half .out div + div .screen {
-  background: #cfe5ff;
+  background: #b5e2e1;
 }
 .page .flow small {
   font: 14px Arial;
@@ -272,11 +276,11 @@
   padding: 11px 22px;
 }
 .page thead {
-  background: #103364;
+  background: #081b30;
   color: white;
 }
 .page tbody tr:nth-child(odd) {
-  background: #e9f3ff;
+  background: #eff6f8;
 }
 .page tbody th {
   width: 30%;
@@ -304,7 +308,7 @@
   position: fixed;
   right: 15px;
   top: 15px;
-  background: #103364;
+  background: #081b30;
   color: white;
   border: none;
   border-radius: 50%;
@@ -436,7 +440,7 @@
   text-wrap: pretty;
 }
 .page [id='overview'] p b {
-  color: #102f5c;
+  color: var(--detail-ink);
 }
 .signal {
   display: grid;
@@ -444,7 +448,7 @@
   align-items: center;
   gap: 18px;
   text-align: center;
-  background: #f2f7fe;
+  background: var(--detail-soft);
   padding: 32px;
   border-radius: 14px;
   margin-top: 24px;
@@ -455,7 +459,7 @@
   display: block;
   margin: 0 auto 7px;
   width: 48px;
-  color: #0869e2;
+  color: #007c80;
 }
 .source,
 .outputs {
@@ -484,7 +488,7 @@
   text-wrap: balance;
 }
 .wire {
-  color: #0864c9;
+  color: #006b71;
   line-height: 1.45;
 }
 .signal .wire b {
@@ -709,10 +713,6 @@
 .page.shop img {
   cursor: auto;
 }
-:global(body):has(.shop) :global(.navbar),
-:global(body):has(.shop) :global(.footer) {
-  display: none;
-}
 @media (max-width: 960px) {
   .page nav div {
     display: none;
@@ -737,5 +737,27 @@
   }
   .page h3 {
     font-size: 19px;
+  }
+}
+@media (min-width: 680px) {
+  .page.shop {
+    font-size: 20px;
+  }
+  .page.shop .intro p {
+    font-size: 21px;
+    max-width: 620px;
+  }
+  .page.shop .features strong {
+    font-size: 21px;
+  }
+  .page.shop .features article span,
+  .page.shop .note {
+    font-size: 17px;
+  }
+  .page.shop .photo {
+    width: 380px;
+  }
+  .page.shop .photo img {
+    width: 88%;
   }
 }

@@ -1,3 +1,4 @@
+import ProductMedia, { useShopMode } from '@site/src/components/ProductMedia';
 import React from 'react';
 import Layout from '@theme/Layout';
 import useSiteLanguage from '../../components/useSiteLanguage';
@@ -5,20 +6,31 @@ import { getProducts } from '../../components/ChineseProductCatalog/data';
 import './blikvm-v4.css';
 
 function V4({ zh, buy }) {
+  const shop = useShopMode();
   const t = (a, b) => (zh ? a : b);
   const lang = zh ? 'zh' : 'en',
     base = zh ? '/zh-CN' : '';
-  const img = (path, alt) => (
-    <img loading="lazy" src={path.startsWith('/') ? path : '/assets/images/' + path} alt={alt} />
+  const img = (path, alt, hero = false) => (
+    <ProductMedia
+      shop={shop}
+      hero={hero}
+      width={hero ? 960 : undefined}
+      height={hero ? 720 : undefined}
+      src={path.startsWith('/') ? path : '/assets/images/' + path}
+      alt={alt}
+    />
   );
   const sw = (name, alt) => img('software-current/' + name.replace('@', lang) + '.png', alt);
-  const actions = () => (
-    <nav>
-      <a href={buy}>{t('查看淘宝套餐', 'Shop on AliExpress')} ↗</a>
-      <a href="/demo/">{t('试用网页控制台', 'Try the web demo')}</a>
-      <a href={base + '/docs/device-guides/BliKVM-v4-guide/'}>{t('查看接线手册', 'Wiring guide')}</a>
-    </nav>
-  );
+  const actions = () =>
+    !shop && (
+      <nav>
+        <a href={buy}>{t('查看淘宝套餐', 'Shop on AliExpress')} ↗</a>
+        <a href="/demo/">{t('试用网页控制台', 'Try the web demo')}</a>
+        <a href={base + '/docs/device-guides/BliKVM-v4-guide/'}>
+          {t('查看接线手册', 'Wiring guide')}
+        </a>
+      </nav>
+    );
   const unit = (n, k, h, p, visual, note) => (
     <section key={n} className={'u' + n}>
       <div>
@@ -61,7 +73,7 @@ function V4({ zh, buy }) {
     [t('机身', 'Enclosure'), '100 × 134 × 44.4 mm · 0.45 kg'],
   ];
   return (
-    <article className="bliv4">
+    <article className="bliv4 productDetail" data-shop={shop || undefined}>
       <section className="intro">
         <div>
           <small>BliKVM v4　 /　 KVM OVER IP</small>
@@ -78,7 +90,7 @@ function V4({ zh, buy }) {
           </p>
           {actions()}
         </div>
-        <figure>{img('/img/product/blikvm-v4-transp.webp', 'BliKVM v4')}</figure>
+        <figure>{img('/img/product/blikvm-v4-transp.webp', 'BliKVM v4', true)}</figure>
         <footer>
           {[
             '4K@30Hz HDMI ' + t('输入', 'in'),
@@ -140,7 +152,10 @@ function V4({ zh, buy }) {
           '将 ATX 转接板接到兼容主板的前面板排针，再连到 v4 的 ATX 口。按接线情况，可在网页里查看电源指示、模拟短按电源键或按下复位键。适合没有独立管理接口的台式机。',
           'Wire the ATX adapter to compatible front-panel headers and connect it to the ATX port on v4. Read the power indicator, tap the power button or reset the PC, depending on wiring. Useful for desktops without a management controller.',
         ),
-        img('atx/ATXA_B.png', t('ATX 主板端转接板示意', 'Motherboard-side ATX adapter illustration')),
+        img(
+          'atx/ATXA_B.png',
+          t('ATX 主板端转接板示意', 'Motherboard-side ATX adapter illustration'),
+        ),
         t(
           '主机需有待机电源，v4 需保持供电。笔记本通常没有此排针。强制关机或复位可能丢失数据。',
           'Keep v4 powered and the PC on standby power. Most laptops lack these headers. Forced shutdown or reset can lose data.',
@@ -321,7 +336,9 @@ function V4({ zh, buy }) {
             '设备自带交互文档 /docs 和接口定义 /openapi.yaml。接口以运行版本、设备能力与账号权限为准。',
             'Use the device’s /docs and /openapi.yaml. Operations vary by release, capabilities and permissions.',
           )}
-          {<a href={base + '/api-reference/'}>{t(' 浏览 OpenAPI →', ' Explore OpenAPI →')}</a>}
+          {!shop && (
+            <a href={base + '/api-reference/'}>{t(' 浏览 OpenAPI →', ' Explore OpenAPI →')}</a>
+          )}
         </>,
       )}
       {unit(
@@ -348,7 +365,9 @@ function V4({ zh, buy }) {
         ),
         <>
           <img
-            loading="lazy"
+            loading={shop ? 'eager' : 'lazy'}
+            width="1500"
+            height="875"
             className="assembly"
             src={zh ? '/assets/images/v4/assembly.svg' : '/assets/images/v4/assembly-en.svg'}
             alt={t(
@@ -389,8 +408,8 @@ function V4({ zh, buy }) {
                   <h3>{h}</h3>
                   <p>{p}</p>
                 </div>
-                <img
-                  loading="lazy"
+                <ProductMedia
+                  shop={shop}
                   src={'/assets/images/v4/' + id + (zh ? '' : '-en') + '.png'}
                   alt={h}
                 />
@@ -417,7 +436,10 @@ function V4({ zh, buy }) {
           '① 主机 HDMI 输出接 v4 的 HDMI IN。② 用 USB 数据线连接主机和 USB-PC。③ 接入网络并为 v4 供电。在同一局域网的浏览器中打开彩屏显示的地址，登录后修改默认密码。',
           '1. Connect PC video to HDMI IN. 2. Connect a USB data cable from the PC to USB-PC. 3. Connect the network and supply power. Open the LCD address from a browser on the same LAN and change the default password.',
         ),
-        img('v4/v4-Connection-Diagram.png', t('含选配连接的接线图', 'Wiring with optional connections')),
+        img(
+          'v4/v4-Connection-Diagram.png',
+          t('含选配连接的接线图', 'Wiring with optional connections'),
+        ),
         t(
           '本地显示器及 ATX 按需接入。请勿将 ATX 口接入交换机。',
           'Local monitor and ATX wiring are optional. Keep the ATX jack separate from Ethernet.',
@@ -478,21 +500,35 @@ function V4({ zh, buy }) {
           '首次安装可以对照中文图解接线，跟着视频设置虚拟光驱。遇到 HDMI 无画面、USB 识别或网络问题，可先查故障指南，再带上设备型号、系统版本和脱敏截图联系技术支持。后续升级可查阅固件下载与版本说明。',
           'Use illustrated setup guides and video tutorials. For help with HDMI, USB or connectivity, share your model, version and redacted screenshots with support. Firmware downloads and release notes are available online.',
         ),
-        <div className="help">
-          {[
-            [base + '/docs/getting-started/faq/', t('常见问题与故障排查', 'Troubleshooting')],
-            [base + '/download/', t('固件下载', 'Downloads')],
-            ['https://qm.qq.com/q/V0qWcbNoIi', t('加入 QQ 交流群', 'QQ group')],
-            ['https://discord.com/invite/ffTDcauqyZ', 'Discord'],
-            ['mailto:info@blicube.com', 'info@blicube.com'],
-          ].map(([url, label]) => (
-            <a key={url} href={url}>
-              {label} ↗
-            </a>
-          ))}
-        </div>,
+        shop ? (
+          rows([
+            [t('安装指导', 'Setup'), t('接线图与视频教程', 'Wiring diagrams and tutorials')],
+            [
+              t('售后咨询', 'Support'),
+              t('通过订单联系店铺客服', 'Contact the seller through your order'),
+            ],
+            [
+              t('持续维护', 'Maintenance'),
+              t('固件更新与版本说明', 'Firmware updates and release notes'),
+            ],
+          ])
+        ) : (
+          <div className="help">
+            {[
+              [base + '/docs/getting-started/faq/', t('常见问题与故障排查', 'Troubleshooting')],
+              [base + '/download/', t('固件下载', 'Downloads')],
+              ['https://qm.qq.com/q/V0qWcbNoIi', t('加入 QQ 交流群', 'QQ group')],
+              ['https://discord.com/invite/ffTDcauqyZ', 'Discord'],
+              ['mailto:info@blicube.com', 'info@blicube.com'],
+            ].map(([url, label]) => (
+              <a key={url} href={url}>
+                {label} ↗
+              </a>
+            ))}
+          </div>
+        ),
       )}
-      {
+      {!shop && (
         <section className="end">
           <div>
             <h2>{t('先试试控制台，再选套餐', 'Explore the console before you buy')}</h2>
@@ -500,7 +536,7 @@ function V4({ zh, buy }) {
             {actions()}
           </div>
         </section>
-      }
+      )}
     </article>
   );
 }
