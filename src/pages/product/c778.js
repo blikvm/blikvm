@@ -254,17 +254,20 @@ export default function C778() {
         <div className={s.banner}>
           <div className={s.hero}>
             <div className={s.intro}>
+              <div className={s.brand}>
+                <b>blicube</b> LT6911UXE
+              </div>
               <h1>
                 <span>C778</span>
-                {t('4K60 HDMI 转 MIPI CSI-2', '4K60 HDMI to MIPI CSI-2')}
-                <small>{t('双路视频采集模块', 'Dual-output video capture module')}</small>
+                <span>4K60</span>
+                <strong>{t('视频采集卡', 'Video Capture Card')}</strong>
               </h1>
-              <p>
-                {t(
-                  '龙迅 LT6911UXE 将一路 HDMI 输入转换为双路 MIPI CSI-2 输出，可复制完整画面，也可分左右半幅传输。',
-                  'The Lontium LT6911UXE converts one HDMI input into two MIPI CSI-2 outputs. Send a full frame to each port or split it into left and right halves.',
-                )}
-              </p>
+              <div className={s.coverSignal}>
+                {t('HDMI 转双路 MIPI CSI-2', 'HDMI to Dual MIPI CSI-2')}
+              </div>
+              <div className={s.profiles}>
+                {t('复制输出　/　左右分割　/　I²S 音频', 'Duplicate　/　Split　/　I²S Audio')}
+              </div>
             </div>
             <div className={s.photo}>
               {photo('c778-front-cutout-v1.png', t('C778 模块正面', 'C778 front view'), true)}
