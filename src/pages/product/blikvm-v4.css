@@ -371,3 +371,116 @@
     row-gap: 12px;
   }
 }
+
+.bliv4.productDetail section.kit {
+  background: #eff6f8;
+  grid-template-columns: 100%;
+  gap: 24px;
+  scroll-margin-top: 64px;
+  container-type: inline-size;
+}
+.bliv4 .kit h2 {
+  margin-bottom: 0;
+}
+.bliv4 .kitItems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1.65fr repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.bliv4 .kitItems li {
+  margin: 0;
+  background: white;
+  padding: 12px 8px 20px;
+  border-radius: 14px;
+  text-align: center;
+  min-width: 0;
+}
+.bliv4 .kitItems .kitMain {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(ellipse at 60% 40%, #15556c, transparent 70%), #081b30;
+  color: white;
+  --a: var(--detail-mint);
+}
+.bliv4 .kitMain img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.bliv4 .kitPhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  width: min(88%, 180px);
+  margin: 0 auto;
+}
+.bliv4 .kitPhoto img {
+  position: absolute;
+  width: 300%;
+  height: 200%;
+  max-height: none;
+  max-width: none;
+}
+.bliv4 .kitItems h3 {
+  margin: 6px 0 0;
+  font-size: clamp(17px, 1.66cqw, 21px);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.bliv4 .kitMain h3 {
+  font-size: clamp(21px, 2.1cqw, 28px);
+}
+.bliv4 .kitItems h3 span {
+  color: var(--a);
+  white-space: nowrap;
+}
+.bliv4 .kitItems p {
+  color: #425d70;
+  font-size: clamp(14px, 1.28cqw, 16px);
+  line-height: 1.45;
+  margin-top: 4px;
+  text-wrap: balance;
+}
+@container (max-width: 900px) {
+  .bliv4 .kitItems {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bliv4 .kitItems .kitMain {
+    grid-column: 1/-1;
+    grid-row: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 4%;
+  }
+  .bliv4 .kitMain img {
+    width: 46%;
+    max-width: 300px;
+  }
+  .bliv4 .kitMain h3 {
+    max-width: 46%;
+    font-size: 4cqw;
+  }
+  .bliv4 .kitItems h3 {
+    font-size: clamp(16px, 3cqw, 22px);
+  }
+  .bliv4 .kitItems p {
+    font-size: clamp(13px, 2.4cqw, 17px);
+  }
+}
+@container (max-width: 560px) {
+  .bliv4 .kitItems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .bliv4 .kitItems li {
+    padding: 8px 5px 14px;
+  }
+  .bliv4 .kitMain h3 {
+    font-size: 5cqw;
+  }
+}

@@ -465,32 +465,56 @@ function V4({ zh, buy }) {
           ))}
         </dl>
       </section>
-      <section className="kit">
+      <section className="kit" id="package">
         <div>
-          <small>17　/　{t('购买清单', 'BEFORE YOU BUY')}</small>
-          <h2>{t('哪些随套件提供？', 'What comes in the kit?')}</h2>
-          <p>
-            {t(
-              '标准套件含 v4 主机、Wi-Fi 天线、ATX 转接板各 1 件，60 cm 八针杜邦线 2 条（公对母、公对公各 1 条），1U 安装耳 2 个、螺丝 8 颗及防滑脚垫 1 组。',
-              'The standard kit includes one v4, one Wi-Fi antenna, one ATX adapter, two 60 cm 8-pin leads (M–F and M–M), two 1U rack ears, eight screws and a set of feet.',
-            )}
-          </p>
+          <small>17　/　{t('标准套件', 'STANDARD KIT')}</small>
+          <h2>{t('BliKVM v4 产品清单', 'BliKVM v4 · In the box')}</h2>
         </div>
-        <div>
-          <h3>{t('按所选套餐核对', 'Check the selected bundle')}</h3>
-          <p>
-            {t(
-              '确认 microSD 系统卡、适配器及线材是否随附。基本连接需要 HDMI 线、USB 数据线、网络和供电。使用环出再备一条 HDMI 线，ATX 另需一条连接线。',
-              'Confirm whether a prepared microSD card, power adapter and cables are included. Plan for HDMI, USB data, network and power. Add a second HDMI cable for loop-out and a separate cable for ATX.',
-            )}
-          </p>
-          <aside>
-            {t(
-              '具体配件以所选套餐为准。软件菜单随硬件与系统版本变化。',
-              'Contents vary by bundle. Software options depend on hardware and system version.',
-            )}
-          </aside>
-        </div>
+        <ul className="kitItems">
+          <li className="kitMain">
+            <img
+              src="/img/product/blikvm-v4-transp.webp"
+              alt=""
+              loading={shop ? 'eager' : 'lazy'}
+              width="960"
+              height="720"
+            />
+            <h3>
+              {t('BliKVM v4 主机', 'BliKVM v4')} <span>× 1</span>
+            </h3>
+          </li>
+          {[
+            [t('Wi-Fi 天线', 'Wi-Fi antenna'), 1],
+            [t('ATX 适配器', 'ATX adapter'), 1],
+            [t('1U 安装挂耳', '1U rack ears'), 2],
+            [
+              t('ATX 杜邦线', 'ATX leads'),
+              2,
+              t('8 针 · 60 cm', '8-pin · 60 cm'),
+              t('母对母、母对公各 1 条', '1 female–female, 1 female–male'),
+            ],
+            [t('安装螺丝', 'Mounting screws'), 8, 'M2.5 × 5 mm'],
+            [t('硅胶防撞粒', 'Silicone feet'), t('1 组', '1 set')],
+          ].map(([name, count, size, ends], i) => (
+            <li key={name}>
+              <div className="kitPhoto">
+                <img
+                  src="/assets/images/v4/kit-accessories.webp"
+                  alt=""
+                  loading={shop ? 'eager' : 'lazy'}
+                  width="1536"
+                  height="1024"
+                  style={{ left: '-' + (i % 3) * 100 + '%', top: i < 3 ? 0 : '-100%' }}
+                />
+              </div>
+              <h3>
+                {name} <span>× {count}</span>
+              </h3>
+              {size && <p>{size}</p>}
+              {ends && <p>{ends}</p>}
+            </li>
+          ))}
+        </ul>
       </section>
       {unit(
         '18',
