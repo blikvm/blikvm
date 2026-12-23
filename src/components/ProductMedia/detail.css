@@ -1,0 +1,18 @@
+.productDetail {
+  --detail-ink: #102b40;
+  --detail-accent: #006b71;
+  --detail-mint: #62ebd0;
+  --detail-soft: #eff6f8;
+  --detail-hero: radial-gradient(ellipse at 80% 42%, #154e62, transparent 58%), #081b30;
+  color-scheme: light;
+}
+:where(.productDetail) img[width] {
+  height: auto;
+}
+body:has(.productDetail[data-shop]) :is(.navbar, .footer, .theme-back-to-top-button) {
+  display: none;
+}
+.productDetail[data-shop] {
+  max-width: 750px;
+  margin: 0 auto;
+}

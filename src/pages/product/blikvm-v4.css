@@ -5,9 +5,9 @@
     'PingFang SC',
     Arial,
     sans-serif;
-  color: #14283c;
+  color: var(--detail-ink);
   background: white;
-  --a: #006b71;
+  --a: var(--detail-accent);
   overflow-wrap: break-word;
 }
 .bliv4 * {
@@ -23,15 +23,19 @@
   background: white;
 }
 .bliv4 section:nth-child(even) {
-  background: #eff6f8;
+  background: var(--detail-soft);
 }
 .bliv4 section:nth-child(odd) figure {
   order: -1;
 }
 .bliv4 section:is(.intro, .u05, .u09, .u12, .u18, .end) {
-  background: radial-gradient(ellipse at 85% 36%, #154e62, transparent 60%), #081b30;
+  background: var(--detail-hero);
   color: white;
-  --a: #62ebd0;
+  --a: var(--detail-mint);
+}
+.bliv4 .intro small {
+  display: block;
+  font-size: 1.05em;
 }
 .bliv4 .intro figure {
   order: 0 !important;
@@ -98,7 +102,7 @@
   font-size: 0.9em;
 }
 .bliv4 nav a:first-child {
-  background: #62ebd0;
+  background: var(--detail-mint);
   color: #071f2f;
   padding: 12px 18px;
   border-radius: 7px;
@@ -241,7 +245,7 @@
 }
 .bliv4 .terminal em,
 .bliv4 .power strong {
-  color: #62ebd0;
+  color: var(--detail-mint);
 }
 .bliv4 .help a {
   text-decoration: none;
@@ -334,5 +338,36 @@
   }
   .bliv4 .switchPanel img {
     margin-top: 22px;
+  }
+}
+
+.bliv4[data-shop] {
+  font-size: clamp(17px, 3.55vw, 25px);
+}
+.bliv4[data-shop] section {
+  grid-template-columns: 100%;
+  gap: 1.2em;
+  padding: 2em 6%;
+}
+.bliv4[data-shop] section figure {
+  order: 0;
+}
+.bliv4[data-shop] .switchPanels {
+  display: block;
+}
+.bliv4[data-shop] .switchPanel {
+  display: block;
+  margin-top: 22px;
+}
+.bliv4[data-shop] .switchPanel img {
+  margin-top: 22px;
+}
+@media (max-width: 480px) {
+  .bliv4 .intro h1:lang(zh) {
+    font-size: 8.45vw;
+  }
+  .bliv4 .intro nav {
+    column-gap: 14px;
+    row-gap: 12px;
   }
 }

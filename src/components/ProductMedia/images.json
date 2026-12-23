@@ -1,0 +1,202 @@
+{
+  "c778-front-cutout-v1.png": {
+    "width": 1214,
+    "height": 1295,
+    "variants": [
+      640,
+      1200
+    ]
+  },
+  "c778-pi5-case-v1.png": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      640,
+      1200
+    ]
+  },
+  "c778-rv1126b-case-v1.png": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      640,
+      1200
+    ]
+  },
+  "c778-package-contents-v3.png": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      640,
+      1200
+    ]
+  },
+  "c778-package-contents-en-v2.png": {
+    "width": 1448,
+    "height": 1086,
+    "variants": [
+      640,
+      1200
+    ]
+  },
+  "interfaces-zh.png": {
+    "width": 697,
+    "height": 613,
+    "variants": [
+      640,
+      697
+    ]
+  },
+  "dimensions.png": {
+    "width": 774,
+    "height": 640,
+    "variants": [
+      640,
+      774
+    ]
+  },
+  "pin.png": {
+    "width": 1440,
+    "height": 1065,
+    "variants": [
+      640,
+      1440
+    ]
+  },
+  "schematic.png": {
+    "width": 1440,
+    "height": 1090,
+    "variants": [
+      640,
+      1440
+    ]
+  },
+  "BliKVM-v4-front.png": {
+    "width": 695,
+    "height": 395,
+    "variants": [
+      640,
+      695
+    ]
+  },
+  "BliKVM-v4-back.png": {
+    "width": 579,
+    "height": 375,
+    "variants": [
+      579
+    ]
+  },
+  "v4-Connection-Diagram.png": {
+    "width": 3597,
+    "height": 2056,
+    "variants": [
+      640,
+      1600
+    ]
+  },
+  "ATXA_B.png": {
+    "width": 656,
+    "height": 885,
+    "variants": [
+      640,
+      656
+    ]
+  },
+  "camera-zh-detail.png": {
+    "width": 440,
+    "height": 836,
+    "variants": [
+      440
+    ]
+  },
+  "console-zh.png": {
+    "width": 1440,
+    "height": 960,
+    "variants": [
+      640,
+      1440
+    ]
+  },
+  "accounts-zh-detail.png": {
+    "width": 440,
+    "height": 191,
+    "variants": [
+      440
+    ]
+  },
+  "virtual-media-zh-detail.png": {
+    "width": 540,
+    "height": 530,
+    "variants": [
+      540
+    ]
+  },
+  "quick.png": {
+    "width": 512,
+    "height": 802,
+    "variants": [
+      512
+    ]
+  },
+  "model.png": {
+    "width": 786,
+    "height": 1278,
+    "variants": [
+      640,
+      786
+    ]
+  },
+  "switch-v2.png": {
+    "width": 786,
+    "height": 1028,
+    "variants": [
+      640,
+      786
+    ]
+  },
+  "console-en.png": {
+    "width": 1440,
+    "height": 960,
+    "variants": [
+      640,
+      1440
+    ]
+  },
+  "accounts-en-detail.png": {
+    "width": 440,
+    "height": 191,
+    "variants": [
+      440
+    ]
+  },
+  "virtual-media-en-detail.png": {
+    "width": 540,
+    "height": 530,
+    "variants": [
+      540
+    ]
+  },
+  "quick-en.png": {
+    "width": 512,
+    "height": 802,
+    "variants": [
+      512
+    ]
+  },
+  "model-en.png": {
+    "width": 786,
+    "height": 1278,
+    "variants": [
+      640,
+      786
+    ]
+  },
+  "switch-v2-en.png": {
+    "width": 786,
+    "height": 1028,
+    "variants": [
+      640,
+      786
+    ]
+  }
+}
