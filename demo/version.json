@@ -1,7 +1,7 @@
 {
   "sourceRepository": "https://github.com/blikvm/web_client_vanilla",
   "sourceCommit": "80ebe5cb36e0d1d435f69f1e3c6000afe4fcf784",
-  "builtAt": "2026-12-23T08:34:42Z",
+  "builtAt": "2026-12-23T10:50:01Z",
   "releases": {
     "bcm2711": {
       "app": {
