@@ -6959,6 +6959,97 @@ paths:
           description: Authentication required
         '403':
           description: Required permission missing
+  /api/v1/setup-wizard:
+    get:
+      x-permission: device.configure
+      operationId: getApiV1SetupWizard
+      summary: Read the answers of the setup wizard and the models that the device can be
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: The saved answers
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [userType, later, models]
+                    properties:
+                      models:
+                        type: array
+                        items: { type: string, enum: [v1, v2, v3, v4, rv1126b] }
+                        description: Codes of the BliKVM models that this device can be. More than one when the hardware cannot tell them apart, and empty when unknown.
+                      userType:
+                        type: string
+                        enum: ['', home, homelab, company, custom]
+                        description: Empty until somebody has chosen one. The device never fills it in.
+                      later:
+                        type: object
+                        additionalProperties: { type: boolean, enum: [true] }
+                        description: Ids of the features that somebody wants to set up later.
+        '401':
+          description: Authentication required
+        '403':
+          description: Required permission missing
+    post:
+      x-permission: device.configure
+      operationId: postApiV1SetupWizard
+      summary: Save answers of the setup wizard
+      description: Changes only the fields that are sent. Changes no other setting of the device.
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              minProperties: 1
+              properties:
+                userType:
+                  type: string
+                  enum: ['', home, homelab, company, custom]
+                later:
+                  type: object
+                  propertyNames: { pattern: '^[a-z][a-z0-9_]{0,31}$' }
+                  additionalProperties: { type: boolean }
+                  description: true puts a feature on the list, false takes it off. Features that are not named stay as they are.
+                seen:
+                  type: boolean
+                  enum: [true]
+                  description: Somebody has seen the wizard, so it does not open by itself again. Saving an answer does the same.
+      responses:
+        '200':
+          description: The saved answers
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [userType, later]
+                    properties:
+                      userType:
+                        type: string
+                        enum: ['', home, homelab, company, custom]
+                        description: Empty until somebody has chosen one. The device never fills it in.
+                      later:
+                        type: object
+                        additionalProperties: { type: boolean, enum: [true] }
+                        description: Ids of the features that somebody wants to set up later.
+        '400':
+          description: Invalid request parameters
+        '401':
+          description: Authentication required
+        '403':
+          description: Required permission missing
   /api/v1/ui/branding:
     get:
       x-permission: public
@@ -7381,7 +7472,7 @@ paths:
                 isActive: { type: boolean }
       responses:
         '200': { description: Updated switch state }
-        '400': { description: Invalid switch action or configuration }
+        '400': { description: 'Invalid switch action or configuration; code switch_port_missing when nothing is connected to the port of the switch' }
         '401': { description: Authentication required }
         '403': { description: Required permission missing }
   /api/v1/switch/{id}/channel:
@@ -7407,7 +7498,7 @@ paths:
                 channel: { type: integer }
       responses:
         '200': { description: Updated switch state }
-        '400': { description: Invalid switch action or configuration }
+        '400': { description: 'Invalid switch action or configuration; code switch_port_missing when nothing is connected to the port of the switch' }
         '401': { description: Authentication required }
         '403': { description: Required permission missing }
         '409': { description: 'The last channel change is not settled yet, input is paused until it is or until its model-specific deadline (code switch_settling)' }
@@ -7805,6 +7896,9 @@ components:
               type: string
             persistent:
               type: boolean
+            generated:
+              type: boolean
+              description: The device made this name from its own id (blikvm- and 4 or 6 hexadecimal characters); nobody chose it. False for the fixed names of older images. Absent on an older server.
 
     BootloaderPrerequisite:
       type: object
@@ -8068,6 +8162,7 @@ components:
             authEnabled: { type: boolean }
             permissions: { type: array, items: { type: string } }
             mustChangePassword: { type: boolean, description: 'The account must change the default password before any other request.' }
+            firstSetup: { type: boolean, description: 'True on a new or reset device until somebody has seen the setup wizard. Always false for an account that may not change the device.' }
             username:
               type: string
             exp:
