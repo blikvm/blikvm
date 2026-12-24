@@ -66,6 +66,8 @@ In the tunnel details, select **Routes → Add route → Published application**
 | URL | `127.0.0.1:443` | The connector and web service run on the same device. If you changed the HTTPS port, check your [web port settings](../https.md). |
 | Origin Server Name | DNS name on the device certificate | If the certificate covers a domain instead of the loopback IP, enter the matching DNS name. The connector must also trust the issuer. |
 
+Use HTTPS for the public address and leave **HTTP Host Header** unset to preserve the public hostname. **Origin Server Name** is used for upstream certificate verification. If the page loads but login or WebSocket upgrades return `403`, check the Access policy and [reverse proxy settings](./reverse-proxy.md).
+
 For a self-signed certificate, review the [certificate settings](../certificates.md) and establish trust at the origin. The browser sees Cloudflare's public certificate. The connector verifies the certificate served by BliKVM.
 
 Check the Cloudflare status panel in BliKVM. It lists exact hostnames routed to local HTTP port 80 or HTTPS port 443. If you use a custom port, test the hostname directly.

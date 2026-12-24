@@ -66,6 +66,8 @@ Cloudflare 支持命令行（CLI）和 API。安装扩展后，如果你的 AI �
 | URL | `127.0.0.1:443` | 连接器和网页服务在同一台 BliKVM 上。若修改过端口，以[网页服务端口](../https.md)为准 |
 | Origin Server Name | 设备证书中的 DNS 名称 | 证书签发给域名而非回环 IP 时，填写证书匹配的名称。连接器还需信任签发机构 |
 
+建议通过 HTTPS 访问外部域名，并将 **HTTP Host Header** 留空，保留浏览器访问的域名。**Origin Server Name** 用于校验回源证书。如果网页能打开但登录或 WebSocket 握手返回 `403`，请检查 Access 策略和[反向代理配置](./reverse-proxy.md)。
+
 使用自签名证书时，先按[证书配置说明](../certificates.md)处理源站信任。外部浏览器看到的 Cloudflare 证书和 BliKVM 的源站证书是两张不同的证书。
 
 在 BliKVM 的 Cloudflare 状态面板核对域名。该面板列出指向本机 HTTP 80 或 HTTPS 443 的精确主机名。使用自定义端口时，以实际访问结果为准。
