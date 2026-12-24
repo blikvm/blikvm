@@ -2154,6 +2154,46 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+  /api/v1/msd/usb-link:
+    get:
+      x-permission: media.use
+      tags: [msd]
+      summary: USB link counters for virtual media
+      description: The USB link to the computer as virtual media sees it. usbState and usbSpeed follow the HID connection status. host counts the bytes the kernel's mass-storage thread read from and wrote to the virtual-media backing file for the computer (reads, writes and verifies) since the thread started (gadget bind); it is absent when no such thread runs (virtual media off) or its counters cannot be read. threads lists that thread's process ids, so a change between two samples marks a restart. dma holds the USB controller's DMA mode (storage_dma) and counters only where the kernel publishes them. Nothing is computed on the device; a rate needs two samples with the same threads, divided by the uptimeMs difference (monotonic). sampledAt is the wall clock in unix milliseconds, for display only, because a board without a clock battery steps it when the network time arrives.
+      operationId: getMsdUsbLink
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: USB link counters
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    required: [usbState, usbSpeed, sampledAt, uptimeMs]
+                    properties:
+                      usbState: { type: string }
+                      usbSpeed: { type: string, enum: ['', low-speed, full-speed, high-speed, super-speed, super-speed-plus, unknown] }
+                      host:
+                        type: object
+                        required: [readBytes, writtenBytes, threads]
+                        properties:
+                          readBytes: { type: integer, format: int64 }
+                          writtenBytes: { type: integer, format: int64 }
+                          threads: { type: array, items: { type: integer } }
+                      dma:
+                        type: object
+                        additionalProperties: { type: integer, format: int64 }
+                      sampledAt: { type: integer, format: int64 }
+                      uptimeMs: { type: integer, format: int64, description: 'Milliseconds since the server started, monotonic clock' }
+        '401': { description: Not authenticated }
+        '403': { description: Missing action permission }
+        '405': { description: Method not allowed }
   /api/v1/msd/drives:
     get:
       x-permission: media.use
@@ -2192,6 +2232,7 @@ paths:
                             label: { type: string }
                             vendor: { type: string }
                             model: { type: string }
+                            usbSpeed: { type: string, enum: [low-speed, full-speed, high-speed, super-speed, super-speed-plus, unknown], description: 'USB link speed of the drive; full-speed (12 Mbit/s) makes images on it very slow. Absent when not known.' }
                             supported: { type: boolean }
                             readOnly: { type: boolean }
                             sharedId: { type: boolean }
@@ -8670,11 +8711,20 @@ components:
         with no recorded last-write error. It does not prove host OS input delivery.
         Dual mouse mode is partial if exactly one required mouse endpoint is ready.
         Reading this status never sends keyboard or mouse reports.
-      required: [usbState, keyboard, mouse]
+      required: [usbState, usbSpeed, keyboard, mouse]
       properties:
         usbState:
           type: string
           description: Linux UDC state, unbound, or unknown if state cannot be read.
+        usbSpeed:
+          type: string
+          enum: ['', low-speed, full-speed, high-speed, super-speed, super-speed-plus, unknown]
+          description: >-
+            Negotiated USB link speed to the computer while usbState is configured;
+            empty otherwise or when it cannot be read. Always sent, so a client that
+            merges status updates clears the speed of an earlier link. full-speed
+            (12 Mbit/s) on a high-speed capable device usually means a cable, hub or
+            port problem and makes virtual media very slow.
         keyboard:
           $ref: '#/components/schemas/HidFunctionConnection'
         mouse:

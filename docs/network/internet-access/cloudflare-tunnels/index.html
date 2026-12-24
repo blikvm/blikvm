@@ -10,7 +10,7 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="BliKVM" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.42d49c1c.css">
-<script src="/assets/js/runtime~main.0263385b.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1cd6b67b.js" defer="defer"></script>
 <script src="/assets/js/main.bbd6499e.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -41,6 +41,7 @@
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Protect the hostname before publishing it</div><div class="admonitionContent_BuS1"><p>In Cloudflare Zero Trust, open <strong>Access → Applications</strong> and add a self-hosted application for <code>kvm.example.com</code>. Create an Allow policy limited to trusted users or groups. Keep BliKVM authentication enabled and exclude tokens from screenshots and shared logs.</p></div></div>
 <p>In the tunnel details, select <strong>Routes → Add route → Published application</strong>. Configure the service and save the route.</p>
 <table><thead><tr><th>Setting</th><th>Example</th><th>Notes</th></tr></thead><tbody><tr><td>Hostname</td><td><code>kvm.example.com</code></td><td>Use the hostname protected by your Access policy.</td></tr><tr><td>Service type</td><td><code>HTTPS</code></td><td>By default, BliKVM uses HTTP for redirects.</td></tr><tr><td>URL</td><td><code>127.0.0.1:443</code></td><td>The connector and web service run on the same device. If you changed the HTTPS port, check your <a href="/docs/network/https">web port settings</a>.</td></tr><tr><td>Origin Server Name</td><td>DNS name on the device certificate</td><td>If the certificate covers a domain instead of the loopback IP, enter the matching DNS name. The connector must also trust the issuer.</td></tr></tbody></table>
+<p>Use HTTPS for the public address and leave <strong>HTTP Host Header</strong> unset to preserve the public hostname. <strong>Origin Server Name</strong> is used for upstream certificate verification. If the page loads but login or WebSocket upgrades return <code>403</code>, check the Access policy and <a href="/docs/network/internet-access/reverse-proxy">reverse proxy settings</a>.</p>
 <p>For a self-signed certificate, review the <a href="/docs/network/certificates">certificate settings</a> and establish trust at the origin. The browser sees Cloudflare&#x27;s public certificate. The connector verifies the certificate served by BliKVM.</p>
 <p>Check the Cloudflare status panel in BliKVM. It lists exact hostnames routed to local HTTP port 80 or HTTPS port 443. If you use a custom port, test the hostname directly.</p>
 <p>Turn off Wi-Fi on your phone and open <code>https://kvm.example.com</code> over cellular data. Authenticate with Cloudflare Access, sign in to BliKVM and test video, keyboard and mouse control. <strong>If video works, you can skip TURN.</strong></p>

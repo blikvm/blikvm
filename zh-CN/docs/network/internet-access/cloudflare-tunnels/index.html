@@ -10,7 +10,7 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="BliKVM" href="/zh-CN/opensearch.xml"><link rel="stylesheet" href="/zh-CN/assets/css/styles.4b548674.css">
-<script src="/zh-CN/assets/js/runtime~main.832fac8d.js" defer="defer"></script>
+<script src="/zh-CN/assets/js/runtime~main.5f69b0d1.js" defer="defer"></script>
 <script src="/zh-CN/assets/js/main.3111ba01.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -41,6 +41,7 @@
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>先限制访问，再发布域名</div><div class="admonitionContent_BuS1"><p>在 Cloudflare Zero Trust 的 <strong>Access → Applications</strong> 中添加自托管应用，填写 <code>kvm.example.com</code>，用允许策略限定可信用户或用户组。保留 BliKVM 自身的登录认证。请勿将令牌放进截图或共享日志。</p></div></div>
 <p>进入该隧道的 <strong>Routes → Add route → Published application</strong>，按下表配置并保存。</p>
 <table><thead><tr><th>配置项</th><th>示例</th><th>说明</th></tr></thead><tbody><tr><td>Hostname</td><td><code>kvm.example.com</code></td><td>与 Access 策略保护的域名一致</td></tr><tr><td>Service type</td><td><code>HTTPS</code></td><td>BliKVM 默认的 HTTP 端口用于跳转</td></tr><tr><td>URL</td><td><code>127.0.0.1:443</code></td><td>连接器和网页服务在同一台 BliKVM 上。若修改过端口，以<a href="/zh-CN/docs/network/https">网页服务端口</a>为准</td></tr><tr><td>Origin Server Name</td><td>设备证书中的 DNS 名称</td><td>证书签发给域名而非回环 IP 时，填写证书匹配的名称。连接器还需信任签发机构</td></tr></tbody></table>
+<p>建议通过 HTTPS 访问外部域名，并将 <strong>HTTP Host Header</strong> 留空，保留浏览器访问的域名。<strong>Origin Server Name</strong> 用于校验回源证书。如果网页能打开但登录或 WebSocket 握手返回 <code>403</code>，请检查 Access 策略和<a href="/zh-CN/docs/network/internet-access/reverse-proxy">反向代理配置</a>。</p>
 <p>使用自签名证书时，先按<a href="/zh-CN/docs/network/certificates">证书配置说明</a>处理源站信任。外部浏览器看到的 Cloudflare 证书和 BliKVM 的源站证书是两张不同的证书。</p>
 <p>在 BliKVM 的 Cloudflare 状态面板核对域名。该面板列出指向本机 HTTP 80 或 HTTPS 443 的精确主机名。使用自定义端口时，以实际访问结果为准。</p>
 <p>用手机关闭 Wi-Fi，通过移动网络打开 <code>https://kvm.example.com</code>。通过 Cloudflare Access 验证后，登录 BliKVM，检查视频和键鼠操作。<strong>如果视频正常，可以跳过 TURN 配置。</strong></p>
