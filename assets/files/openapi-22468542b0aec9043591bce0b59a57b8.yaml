@@ -1008,7 +1008,14 @@ paths:
           required: false
           schema:
             type: boolean
-          description: When true, downloads the current wg0.conf file instead of returning JSON status.
+          description: When true, downloads the current wg0.conf file instead of returning JSON status. The file is complete, private key and preshared keys included, so it restores on any device; each such download writes an audit entry (vpn.wireguard.export_full). Sent with Cache-Control no-store.
+        - in: query
+          name: keys
+          required: false
+          schema:
+            type: string
+            enum: [omit]
+          description: With download, omit returns wg0-without-keys.conf, where the private key and every preshared key read "(saved on the device)". Uploading that file puts the keys saved on this device back, so it restores only on this device. Any other value is refused with 400.
       security:
         - bearerAuth: []
       responses:
@@ -1021,6 +1028,8 @@ paths:
             text/plain:
               schema:
                 type: string
+        '400':
+          description: keys has a value other than omit
         '401':
           description: Missing or invalid token
           content:
@@ -1031,6 +1040,7 @@ paths:
       x-permission: device.configure
       tags: [vpn]
       summary: Upload WireGuard wg0 config
+      description: A key that reads "(saved on the device)" is replaced with the key this device has saved (the interface private key, or the preshared key of the peer with the same public key). When the device has no such key the upload is refused with 400 and nothing is written.
       operationId: postWireguardConfig
       security:
         - bearerAuth: []
@@ -2377,11 +2387,87 @@ paths:
           description: Entry no longer exists
         '409':
           description: Entry type changed or the virtual drive is locked
+    post:
+      x-permission: device.configure
+      tags: [msd]
+      summary: Create a folder, rename or move an entry on the virtual USB drive
+      operationId: editMsdFlashEntry
+      description: action=mkdir creates the folder named by path (its parent must exist). action=rename gives the file or folder at path the new name in to, in the same folder; a change of letter case only is allowed. action=move moves the file or folder at path into the folder named by to (empty or absent for the top folder), keeping its name; moving into the folder that already holds it changes nothing. A name already taken in the destination (compared without regard to letter case, as FAT does) is handled as conflict says. The drive must be disconnected from the PC. Names follow FAT rules; names starting with .blikvm- are refused.
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: action
+          required: true
+          schema:
+            type: string
+            enum: [mkdir, rename, move]
+        - in: query
+          name: to
+          required: false
+          description: For action=rename, the new name (one name, not a path). For action=move, the destination folder as a path on the drive; empty or absent for the top folder.
+          schema:
+            type: string
+        - in: query
+          name: conflict
+          required: false
+          description: 'For action=move, what to do when the name is taken in the destination. Absent: refuse (409, code exists). replace: put the file over the file of that name (only a file over a file; anything else is refused with 409, code exists). skip: change nothing and answer data.skipped true. keep: move under the first free name, "stem (n).ext" for a file and "name (n)" for a folder, n from 1 (409, code exists, when that name would be too long).'
+          schema:
+            type: string
+            enum: [replace, skip, keep]
+      responses:
+        '200':
+          description: Done; data.path is the new path of the entry (for a skipped move, its old path, with data.skipped true)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok:
+                    type: boolean
+                    enum: [true]
+                  data:
+                    type: object
+                    required: [path]
+                    properties:
+                      path:
+                        type: string
+                      skipped:
+                        type: boolean
+                        description: Present and true when conflict=skip left the entry where it was
+        '400':
+          description: Invalid action, path, new name, destination folder or conflict value; a name Windows keeps for a device (CON, PRN, AUX, NUL, COM1-COM9, LPT1-LPT9, also with an extension); or a folder moved into itself or one of its own folders ("a folder cannot be moved into itself"); or a rename or move that would make the path of the entry, or of anything inside a folder, longer than 4095 bytes ("the new path is too long for the virtual USB drive")
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The entry to rename or move, the parent folder, or the destination folder no longer exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: A file or folder with that name already exists (code exists; for conflict=replace onto or with a folder, "a folder with this name already exists; choose Keep both or Skip", also code exists), a new name that the drive already answers to as the short (8.3) name of another entry, which the listing does not show (code alias, "this name matches the short name of another entry on the virtual USB drive; choose another name"; no conflict choice helps, another name does), the move destination is not a folder, the virtual drive is connected to the PC, it is a legacy read-only drive, or another media operation is running (code media_busy)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /api/v1/msd/flash/download:
     get:
       x-permission: device.configure
       tags: [msd]
-      summary: Download a file from the disconnected virtual USB drive
+      summary: Download a file, or several files and folders as one zip, from the disconnected virtual USB drive
+      description: >-
+        Without format, the single file at path. With format=zip, the files and folders named by path (1 to 500,
+        all in the same folder, no two with the same name in any case) as one zip: a folder with everything below
+        it, entry names relative to that folder and spelled as the drive lists them, hidden working files left
+        out; a name the listing does not show (the short 8.3 name of another entry) is not found. The zip is named
+        after the one chosen entry, else after the folder, else virtual-usb-drive.zip. Every entry is checked
+        before the first byte; the drive stays locked and mounted read-only while the zip streams. If the drive
+        fails before any byte is sent the answer is an error; after that the connection is cut, so the download
+        ends incomplete. Devices that offer it report zipDownload in the state's disk object.
       operationId: downloadMsdFlashFile
       security:
         - bearerAuth: []
@@ -2389,22 +2475,39 @@ paths:
         - in: query
           name: path
           required: true
+          description: The file to download; with format=zip, repeat it once per chosen file or folder.
+          schema:
+            type: array
+            items:
+              type: string
+            maxItems: 500
+          style: form
+          explode: true
+        - in: query
+          name: format
+          required: false
+          description: zip downloads every path as one zip archive; any other value, an empty one or more than one format is refused.
           schema:
             type: string
+            enum: [zip]
       responses:
         '200':
-          description: File contents
+          description: File contents, or the zip archive with format=zip
           content:
             application/octet-stream:
               schema:
                 type: string
                 format: binary
+            application/zip:
+              schema:
+                type: string
+                format: binary
         '400':
-          description: Invalid path
+          description: Invalid path; with format also no path, more than 500, paths of different folders, the same name twice, or a format that is not exactly one zip ("invalid virtual USB request")
         '404':
           description: Entry no longer exists
         '409':
-          description: Entry is a directory or the virtual drive is locked
+          description: Entry is a directory (single download), the drive could not be read before the zip started, the virtual drive is connected to the PC, or another media operation is running (code media_busy)
   /api/v1/msd/images/{name}:
     get:
       x-permission: device.configure
@@ -2705,13 +2808,26 @@ paths:
       tags: [msd]
       summary: Upload MSD images (multipart)
       operationId: postMsdUpload
-      description: kind=file streams files directly into the disconnected FAT32 image, staging replacements inside that image. No external mirror is created. Legacy images are read-only; FAT32 files must be smaller than 4 GiB. Shared KVM storage retains the system reserve for image uploads.
+      description: kind=file streams files directly into the disconnected FAT32 image, staging replacements inside that image. A file for the drive keeps its name except for what FAT cannot store (control characters, bytes that are not UTF-8, double quote, asterisk, slash, colon, less-than, greater-than, question mark, backslash and vertical bar become an underscore; trailing spaces and dots are removed), and that cleaned name is the one compared for conflict and answered in uploaded[].name and skipped. Images keep their own name cleaning. No external mirror is created. Legacy images are read-only; FAT32 files must be smaller than 4 GiB. Shared KVM storage retains the system reserve for image uploads.
       parameters:
         - in: query
           name: kind
           schema:
             type: string
-            enum: [image, file]
+            enum: [image, file, folder]
+        - in: query
+          name: path
+          required: false
+          description: For kind=file and kind=folder, an existing folder on the virtual USB drive to upload into (default the top folder). 404 when it does not exist, 409 when it is not a folder.
+          schema:
+            type: string
+        - in: query
+          name: conflict
+          required: false
+          description: 'For kind=file (per file) and kind=folder (for the top folder), what to do when the name is taken in the upload folder, compared without regard to letter case as FAT does. Absent: as before this choice existed (kind=file replaces a file of the same name; kind=folder is refused with 409, code exists). replace: a file over a file only; anything else is refused with 409, code exists. skip: nothing is written for that entry; kind=file lists it in data.skipped, kind=folder answers data.skipped true. keep: write under the first free name, "stem (n).ext" for a file and "name (n)" for a folder, n from 1; uploaded[].name or data.folder is that name (409, code exists, when it would be too long). Any other value, or conflict for an image upload, is refused with 400.'
+          schema:
+            type: string
+            enum: [replace, skip, keep]
       security:
         - bearerAuth: []
       requestBody:
@@ -2738,10 +2854,11 @@ paths:
                     enum: [true]
                   data:
                     type: object
-                    required: [uploaded]
+                    description: uploaded for kind=image and kind=file; folder for kind=folder
                     properties:
                       uploaded:
                         type: array
+                        description: Always an array for kind=image and kind=file; empty when every file was skipped
                         items:
                           type: object
                           required: [name, size]
@@ -2751,14 +2868,30 @@ paths:
                             size:
                               type: integer
                               format: int64
+                      folder:
+                        type: string
+                        description: Name of the uploaded folder (kind=folder); with conflict=keep, the name it got
+                      skipped:
+                        description: With conflict=skip, the names not written (kind=file, an array, present only when a name was skipped) or true when the folder was not written (kind=folder)
+                        oneOf:
+                          - type: array
+                            items:
+                              type: string
+                          - type: boolean
         '400':
-          description: Invalid request
+          description: Invalid request, including a path or a conflict value for an image upload (path and conflict are only for kind=file and kind=folder) and an unknown conflict value. A file for the virtual USB drive whose cleaned name the drive still cannot take is refused with the rename rule's answer before the drive is touched - "invalid virtual USB request" (empty, longer than 255 bytes, or starting with .blikvm- in any letter case) or "this name is reserved by Windows" (CON, PRN, AUX, NUL, COM1-COM9, LPT1-LPT9, also with an extension)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: The folder named by path no longer exists on the virtual USB drive
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: For an image (a file name of an image type, without kind=file or kind=folder), a USB drive is the image storage, a drive is connecting, the image storage is being switched, or an image is downloading from a URL (code import_running). Images go to the device's own images; files and folders go into the virtual USB drive and are not refused for these reasons
+          description: A name already taken on the virtual USB drive (code exists; see conflict); a name the drive answers to as the short (8.3) name of another entry that the listing does not show (code alias; choose another name); a file larger than 4 GiB - 1 byte, the largest file FAT32 holds (code too_large); not enough free space on the virtual USB drive (code no_space); for an image (a file name of an image type, without kind=file or kind=folder), a USB drive is the image storage, a drive is connecting, the image storage is being switched, or an image is downloading from a URL (code import_running) (images go to the device's own images; files and folders go into the virtual USB drive, which stays available)
           content:
             application/json:
               schema:
@@ -8082,7 +8215,7 @@ components:
           type: string
         code:
           type: string
-          description: Machine-readable reason, when the route documents one (for example media_busy, import_running, import_canceled)
+          description: Machine-readable reason where an answer gives one (for example media_busy, import_running, import_canceled, exists, alias, too_large, no_space)
     SystemUpdateBundle:
       type: object
       required: [name, sizeBytes, uploadedAt]
@@ -9130,6 +9263,12 @@ components:
                 localBusy: {type: boolean}
                 usbFunctionEnabled: {type: boolean}
                 fileAccess: {type: string, enum: [disconnected-only]}
+                folderUpload: {type: boolean}
+                folderManagement: {type: boolean}
+                folderEdit: {type: boolean, description: POST /api/v1/msd/flash takes action=mkdir and action=rename, and uploads take path.}
+                folderMove: {type: boolean, description: POST /api/v1/msd/flash takes action=move.}
+                nameConflict: {type: boolean, description: action=move and uploads of kind=file and kind=folder take conflict=replace|skip|keep.}
+                zipDownload: {type: boolean, description: GET /api/v1/msd/flash/download takes format=zip with several path values.}
             store:
               $ref: '#/components/schemas/MsdStore'
 
