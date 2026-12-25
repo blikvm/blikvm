@@ -2122,7 +2122,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: Another media operation is running (code media_busy)
+          description: Another media operation is running (code media_busy), or, for init, an image is downloading from a URL (code import_running)
           content:
             application/json:
               schema:
@@ -2318,7 +2318,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: A switch is refused when an image is connected (also while USB Mass Storage is off; the virtual USB drive does not count, it stays on the device's own storage), a transfer or another drive change is running, the virtual USB drive is open, two drives share the id, or the filesystem is not supported. Choosing the storage already in use is not refused (200)
+          description: A switch is refused when an image is connected (also while USB Mass Storage is off; the virtual USB drive does not count, it stays on the device's own storage), a transfer (upload, URL download or image download) or another drive change is running, the virtual USB drive is open, two drives share the id, or the filesystem is not supported. Choosing the storage already in use is not refused (200) unless a transfer is running
           content:
             application/json:
               schema:
@@ -2468,7 +2468,7 @@ paths:
             enum: [image, file, legacy]
       responses:
         '200':
-          description: Deleted
+          description: Deleted. For the name of an image that is downloading from a URL, the download is stopped and nothing is kept
           content:
             application/json:
               schema:
@@ -2758,7 +2758,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: For an image (a file name of an image type, without kind=file or kind=folder), a USB drive is the image storage, a drive is connecting, or the image storage is being switched (images go to the device's own images; files and folders go into the virtual USB drive, which stays available)
+          description: For an image (a file name of an image type, without kind=file or kind=folder), a USB drive is the image storage, a drive is connecting, the image storage is being switched, or an image is downloading from a URL (code import_running). Images go to the device's own images; files and folders go into the virtual USB drive and are not refused for these reasons
           content:
             application/json:
               schema:
@@ -6867,7 +6867,7 @@ paths:
         '400':
           description: Invalid request parameters
         '409':
-          description: A USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own storage)
+          description: A USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own storage); another image is downloading from a URL (code import_running); or the download was canceled by DELETE /api/v1/msd/images/{name} (code import_canceled). The download does not block connect, eject or the image list
           content:
             application/json:
               schema:
@@ -8080,6 +8080,9 @@ components:
           enum: [false]
         error:
           type: string
+        code:
+          type: string
+          description: Machine-readable reason, when the route documents one (for example media_busy, import_running, import_canceled)
     SystemUpdateBundle:
       type: object
       required: [name, sizeBytes, uploadedAt]
