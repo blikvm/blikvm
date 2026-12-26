@@ -2133,7 +2133,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: Another media operation is running (code media_busy), or, for init, an image is downloading from a URL (code import_running)
+          description: A USB drive reserves the slot (code usb_passthrough_active), another media operation is running (code media_busy), or, for init, an image is downloading from a URL (code import_running)
           content:
             application/json:
               schema:
@@ -2329,7 +2329,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: A switch is refused when an image is connected (also while USB Mass Storage is off; the virtual USB drive does not count, it stays on the device's own storage), a transfer (upload, URL download or image download) or another drive change is running, the virtual USB drive is open, two drives share the id, or the filesystem is not supported. Choosing the storage already in use is not refused (200) unless a transfer is running
+          description: A switch is refused when an image is connected (also while USB Mass Storage is off; the virtual USB drive does not count, it stays on the device's own storage), a transfer (upload, URL download or image download) or another drive change is running, the virtual USB drive is open, two drives share the id, or the filesystem is not supported. Choosing the storage already in use is not refused (200) unless a transfer is running or a physical USB drive reserves the slot (usb_passthrough_active).
           content:
             application/json:
               schema:
@@ -2665,7 +2665,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: For an image name, a USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own images, and the virtual drive's files with kind=file stay available)
+          description: For an image name, a USB drive is the image storage, a drive is connecting, or the image storage is being switched (this route works on the device's own images, and the virtual drive's files with kind=file stay available). Deleting the saved image during USB passthrough is refused (usb_passthrough_active).
           content:
             application/json:
               schema:
@@ -2854,6 +2854,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Media busy or a physical USB drive reserves the slot (usb_passthrough_active).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token
           content:
@@ -2875,6 +2881,12 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OkResponse'
+        '409':
+          description: Media busy or a physical USB drive reserves the slot (usb_passthrough_active).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token
           content:
@@ -7188,6 +7200,8 @@ paths:
           description: Operation result. Streaming and download endpoints return their native payload.
         '400':
           description: Invalid request parameters
+        '409':
+          description: Media busy or a physical USB drive reserves the slot (usb_passthrough_active).
         '401':
           description: Authentication required
         '403':
@@ -7209,6 +7223,8 @@ paths:
           description: Operation result. Streaming and download endpoints return their native payload.
         '400':
           description: Invalid request parameters
+        '409':
+          description: Media busy or a physical USB drive reserves the slot (usb_passthrough_active).
         '401':
           description: Authentication required
         '403':
@@ -9401,6 +9417,9 @@ components:
           type: object
           required: [imagesDir, service, storage, mounted]
           properties:
+            usbPassthroughActive:
+              type: boolean
+              description: A physical USB drive reserves the disk slot. Mounted describes the saved image. Mount, unmount and storage selection return HTTP 409 with code usb_passthrough_active until release.
             imagesDir:
               type: string
             service:
