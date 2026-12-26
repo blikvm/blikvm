@@ -1,0 +1,12 @@
+﻿File,English,简体中文
+01-uefi-device.jpg,UEFI lists BLIKVM FLASH DISK 1.0 with a capacity of 63.8 GB.,主板 UEFI 识别到 63.8 GB 的 BLIKVM FLASH DISK。
+02-boot-menu.jpg,The F8 menu selects partition 2 for a one-time UEFI boot.,从 F8 一次性启动菜单选择外接盘的第 2 分区。
+03-grub.jpg,GRUB offers Try or Install Ubuntu.,进入 GRUB，选择试用或安装 Ubuntu。
+04-ubuntu-startup.jpg,The Ubuntu live environment starts.,Ubuntu 试用系统开始启动。
+05-welcome.jpg,The graphical installer opens at language selection.,图形安装器显示语言选择页。
+06-accessibility.jpg,A remote click advances to accessibility settings.,通过远程鼠标进入辅助功能页。
+07-keyboard-input.jpg,The installer receives usb306 in its keyboard test field.,通过 KVM 键盘在测试框输入 usb306。
+08-network.jpg,The installer continues offline.,不连接网络，继续安装向导。
+09-installer-options.jpg,The installer offers Install Ubuntu and Try Ubuntu.,安装器显示安装与试用两个选项，尚未执行安装。
+10-try-ubuntu.jpg,Try Ubuntu is selected to leave the installer without installing.,选择试用 Ubuntu，退出安装器，不写入系统盘。
+11-media-removal.jpg,Ubuntu requests removal of the installation medium on exit.,Ubuntu 退出时提示移除安装介质。本次退出需要用 ATX 重启。
