@@ -66,6 +66,8 @@ The product is currently perfectly compatible with BliKVM image and PiKVM image.
 
 ## HDMI loopout on Raspberry Pi 4B {#hdmi-loopout}
 
+These steps apply to 3.1.4 development builds with software loopout. If the switch is missing, check your version and device configuration permission.
+
 To view the target computer locally, connect a monitor to the Raspberry Pi 4B. The HDMI input is on the HAT and the two outputs are on the Pi.
 
 1. **Connect the computer.** Run an HDMI cable from the target computer’s HDMI output to **HDMI IN** on the HAT.
@@ -196,6 +198,10 @@ The board has a standard PCIe I/O bracket and a low profile PCIe I/O bracket.
 ### **USB/PWR splitter**
 
 <img src={useBaseUrl('/assets/images/BLIKVM-HAT/usb-spiltter.png')} alt="pic" width="40%" />
+
+With PoE, you can omit the splitter. You still need a USB data connection between the Pi 4B and the controlled computer.
+
+If you use the splitter, follow these connections.
 
 - Connect the RPI4 port to your Raspberry Pi 4.
 - Connect the USB port to the controlled computer.

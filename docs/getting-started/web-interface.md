@@ -46,7 +46,7 @@ Open the gear menu and search by setting name or keyword. Available controls dep
 
 As an administrator, open the **Store** in [App Center](../function/app-center.mdx) and check the minimum App version before installing an extension. Under **Installed**, open settings, update or uninstall the extension. Networking options include WireGuard, Tailscale, ZeroTier and NetBird. For [Cloudflare](../network/internet-access/cloudflare-tunnels.md), check the separate requirements for web access and media relay.
 
-BliKVM Manager requires App 3.1.4-dev.2026122105 or later. Use the new-tab icon in the installed list to open the device directory and check online status.
+[BliKVM Manager](../function/manager.md) requires App 3.1.4-dev.2026122105 or later. Use the new-tab icon in the installed list to open the device directory and check online status.
 
 ### Home Assistant
 

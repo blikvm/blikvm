@@ -281,6 +281,8 @@ The runtime directory may still contain historical logs and status. Clean it up 
 
 ## Manage NetBird through System Scripts
 
+For standard enrollment, see [NetBird in App Center](../network/internet-access/netbird.md). The following example illustrates script management. Check for an existing NetBird instance first.
+
 NetBird can run as independent third-party software. The following example uses NetBird `0.81.5` for basic IPv4 peer access on V4; the script-management feature does not install it by default. Prepare its directories, then place the compatible official binary in the version directory:
 
 ```sh

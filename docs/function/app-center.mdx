@@ -29,9 +29,15 @@ After installation, configure and enable the service. To change its settings lat
 
 | Task | Setup guide |
 | --- | --- |
-| Connect to a private network using an existing VPN configuration | [WireGuard](../network/internet-access/wireguard.md) |
-| Add BliKVM to your Tailscale network | [Tailscale](../network/internet-access/tailscale.md) |
-| Access the console through your domain or configure a TURN relay for video | [Cloudflare](../network/internet-access/cloudflare-tunnels.md) |
+| Connect to an existing VPN with a configuration file | [WireGuard](../network/internet-access/wireguard.md) |
+| Use an auth key to join an existing tailnet | [Tailscale](../network/internet-access/tailscale.md) |
+| Join a virtual network by ID and authorize a node | [ZeroTier](../network/internet-access/zerotier.md) |
+| Enroll with a setup key on a cloud or self-hosted network | [NetBird](../network/internet-access/netbird.md) |
+| Publish the web console or configure TURN for WebRTC | [Cloudflare](../network/internet-access/cloudflare-tunnels.md) |
+| Update DNS when the public IP changes | [DDNS-Go](./ddns-go.mdx) |
+| Group BliKVM devices and check service availability | [BliKVM Manager](./manager.md) |
+
+Cloudflare and Manager both require System 3.1.3 or later. The minimum core App versions are **3.1.4-dev.2026121981** and **3.1.4-dev.2026122105** respectively. Check both versions before installing. The online demo simulates a store. Check your device for available apps.
 
 ## Update or uninstall an app
 

@@ -11,6 +11,12 @@ Wi-Fi requires supported hardware and a current system driver. Use the real devi
 
 Client isolation, guest networks and VLANs can block management access even when Wi-Fi is connected. For drops, check signal, band, power and network rules rather than changing global configuration-directory permissions.
 
+### Trying a new password on newer builds
+
+On development builds with connection testing, BliKVM tries a new password before saving it. A wrong password is discarded. If the device reports that it reconnected to the previous network, check the active SSID and address before unplugging Ethernet.
+
+When editing a saved profile, leave the password empty only if the field says **Saved. Leave empty to keep.** Enter the password again after changing the SSID.
+
 ## v4: front-panel Wi-Fi setup
 
 Images containing the newer v4 display provisioning service and matching driver support holding **BUTTON 1 + BUTTON 2 together for about 3 seconds** without Ethernet. Join the temporary hotspot shown on the display and open `http://192.168.4.1`. Choose your network; the hotspot stops during connection. Then use the new IP displayed on the LCD.

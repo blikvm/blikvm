@@ -10,7 +10,7 @@ import CaptureCards from '@site/src/components/CaptureCards';
 
 # HDMI capture modules manual
 
-All products support Raspberry Pi, NVIDIA, Rockchip and other platforms. Technical support and custom solutions are available.
+Check the CSI connector, lane count and driver on your board. Choose C792 for local HDMI loop-out or C778 for dual CSI-2 outputs. Select a model for its manual or [compare the modules](/products#capture).
 
 <CaptureCards />
 

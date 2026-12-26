@@ -10,19 +10,22 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
   <img src={useBaseUrl('/assets/images/BLKVM-CM4/main.png')} alt="pic" width="50%" />
 </a>
 
-BliKVM is a production-ready, plug and play KVM-over-IP device that offers professional users a convenient solution **for remote server or workstation management**. It runs a Linux-based system. With BliKVM, you can easily **power on/off, restart your computer, configure UEFI/BIOS settings, and perform OS reinstallation using an emulated Mass Storage Device**. BliKVM simulates a keyboard, mouse, and monitor, all accessible through a web browser, ensuring a seamless user experience. **Its hardware-level access guarantees independence from specific remote ports, protocols, or services**, making it a highly flexible and reliable remote management solution for professionals!
+BliKVM v1 is an external KVM based on the Raspberry Pi Compute Module 4. Connect HDMI IN and OTG for video, keyboard and mouse access. Power and reset control also require wiring to the motherboard front-panel header.
+
+[Explore v1 kits](/product/blikvm-v1/) · [Installation and wiring guide](./BliKVM-v1-guide.mdx)
 
 ## Connectivity diagram
 
 <img src={useBaseUrl('/assets/images/BLKVM-CM4/Interface-Layout-Diagram.png')} alt="Interface-Layout-Diagram" />
 
-| 1 | OTG port           | 7   | Micro SD card slot |
-| ----- | ------------------------------- | ---- | ----------------------------- |
-| 2     | USB3.0 x2 | 8  | ACT LED (green) |
-| 3     | ATX control port           | 9  | Ethernet port |
-| 4     | HDMI video input port | 10  | OLED Display |
-| 5     | PWR IN port                | 11  | Antenna mounting hole |
-| 6     | Power LED (red)       |      |                       |
+| No. | Port or indicator | No. | Port or indicator |
+| --- | --- | --- | --- |
+| 1 | OTG data port | 7 | microSD card slot |
+| 2 | 2 × USB-A (USB 3.0) | 8 | ACT LED (green) |
+| 3 | CN-ATX power control | 9 | Ethernet |
+| 4 | HDMI IN video input | 10 | OLED display |
+| 5 | PWR IN power input | 11 | Antenna mounting hole |
+| 6 | Power LED (red) | | |
 
 ## Specifications
 
@@ -39,16 +42,16 @@ BliKVM is a production-ready, plug and play KVM-over-IP device that offers profe
 | HDMI IN                     | HDMI video input port                                        |
 | OTG                         | Keyboard, mouse, mass storage, and other external device emulation |
 | CN-ATX                      | Turn on/off or restart the controlled computer               |
-| Micro SD card slot          | Persistent storage for OS and your data                      |
-| PWR IN port                 | 5V 3A power port                                             |
+| Micro SD card slot          | Boot CM4 Lite from microSD. Flash onboard storage on eMMC models.                      |
+| Network | Ethernet. For Wi-Fi, use a wireless CM4 and a matching antenna. |
 |                             |                                                              |
 | **Displays and indicators** |                                                              |
 | LED indicators              | Power LED (red), ACT LED (green)                             |
 | OLED display                | OLED 128x64 0.96 inch                                        |
 |                             |                                                              |
 | **Video**                   |                                                              |
-| Supported resolutions       | Up to 1920x1200@60Hz                                         |
-| Video compression methods   | H.264, MJPEG                                                 |
+| Supported resolutions       | Use 1920 × 1080 at 60 Hz or lower for setup. The topology diagram lists a hardware limit of 1920 × 1200 at 60 Hz.                                         |
+| Video compression methods   | H.264, MJPEG. Browser frame rate depends on encoding and network conditions.                                                 |
 |                             |                                                              |
 | **Core**                    |                                                              |
 | Chip                        | Raspberry Pi Compute Module 4                                |
@@ -60,7 +63,7 @@ BliKVM is a production-ready, plug and play KVM-over-IP device that offers profe
 | Storage temperature         | -20°C to 60°C                                                |
 |                             |                                                              |
 | **Dimensions and weight**   |                                                              |
-| Size                        | 120(L) x 70W) x 37(H) mm                                     |
+| Size                        | 120 × 70 × 37 mm (L × W × H)                                     |
 | Weight                      | 0.45 kg                                                      |
 
 ## Dimensions Schematic Diagram

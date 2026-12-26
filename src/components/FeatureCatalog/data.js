@@ -4,6 +4,9 @@ export const featureGroups = [
     id: 'console',
     title: ['远程控制台', 'Remote console'],
     features: [
+      ['设置向导', 'Setup wizard', '按使用场景选择功能，检查更改后保存，稍后从待完成清单继续。', 'Choose features by use case, review changes and return to unfinished tasks.', 'getting-started/first-steps#setup-wizard', {
+        requirements: ['支持设置向导的 3.1.4 开发版，需要设备配置权限。', 'Requires a 3.1.4 development build with the wizard and device configuration permission.'],
+      }],
       ['浏览器远程控制', 'Browser remote control', '通过 HDMI 查看被控电脑，包括 BIOS 和启动画面。', 'View the target over HDMI, including BIOS and boot screens.', 'getting-started/web-interface'],
       ['USB 键鼠', 'USB keyboard and mouse', '通过 USB HID 操作被控电脑，支持屏幕键盘和键鼠转发。', 'Control the target through USB HID using keyboard and mouse forwarding or the on-screen keyboard.', 'peripheral-devices/keyboard-mouse/hid-passthrough'],
       ['本地键鼠直通', 'Local USB input passthrough', '把接在 BliKVM USB 主机口的键鼠输入转发给被控电脑。鼠标直通需要启用相对鼠标。', 'Forward a keyboard and mouse plugged into the BliKVM USB host port. Mouse passthrough requires relative mouse support.', 'peripheral-devices/keyboard-mouse/hid-passthrough'],
@@ -53,7 +56,7 @@ export const featureGroups = [
     title: ['装机、恢复与电源', 'Installation, recovery, and power'],
     features: [
       ['虚拟光驱与闪存盘', 'Virtual CD/DVD and flash drive', '挂载 ISO 启动安装或救援环境，或用虚拟闪存盘传文件。', 'Boot an installer or rescue image from ISO, or transfer files using a virtual flash drive.', 'peripheral-devices/msd', {
-        keywords: '装机 远程装机 重装系统 远程重装系统 虚拟介质 remote reinstall virtual media boot menu USB OTG',
+        keywords: '装机 远程装机 重装系统 远程重装系统 虚拟介质 remote reinstall virtual media boot menu USB OTG 文件管理 新建文件夹 file manager',
         requirements: ['需要 USB 数据连接，且已启用 USB 存储功能。', 'Requires a USB data connection and an enabled USB storage function.'],
       }],
       ['镜像下载与 URL 直接挂载', 'Image downloads and direct ISO mounting', '从链接下载镜像到设备，或直接按需读取远程 ISO，无需先下载整个文件。', 'Download an image to the device or mount a remote ISO read-only and fetch its contents on demand.', 'peripheral-devices/msd', {
@@ -74,7 +77,7 @@ export const featureGroups = [
       }],
       ['网络唤醒', 'Wake-on-LAN', '发送唤醒包。被控电脑的固件、网卡和网络需支持。', 'Send a wake packet to a target with compatible firmware, network adapter, and network.', 'function/wake-on-lan'],
       ['串口终端', 'Serial terminal', '连接被控设备串口，选择端口与波特率并查看启动日志。', 'Select the target serial port and baud rate to view boot logs and interact with the device.', 'function/serial-terminal'],
-      ['多机切换', 'Multi-computer switching', '切换多台电脑的 HDMI 画面和 USB 键鼠。3.1.4 开发版在切换期间暂停输入，挂载虚拟介质时会提示确认。', 'Switch HDMI video and USB input between computers. 3.1.4 development builds pause input during transitions and warn when virtual media is mounted.', 'peripheral-devices/kvm-switch', {
+      ['多机切换', 'Multi-computer switching', '切换多台电脑的 HDMI 画面和 USB 键鼠。新版 3.1.4 开发版支持最近通道预览，切换期间暂停输入，挂载虚拟介质时会提示确认。', 'Switch HDMI video and USB input between computers. Newer 3.1.4 development builds show recent channel previews, pause input during transitions and warn when virtual media is mounted.', 'peripheral-devices/kvm-switch', {
         keywords: '多主机切换 一控多 KVM switch multi host',
         requirements: ['BliSwitch v1 支持 4 台，v2 支持 8 台。v2 接好 ATX 后可逐台控制电源。', 'BliSwitch v1 supports 4 computers and v2 supports 8. The v2 supports per-host power with ATX wiring.'],
         compare: 'bliswitch',
@@ -93,18 +96,22 @@ export const featureGroups = [
         keywords: 'LTE 蜂窝网络 路由 备用网络 Huawei E8372h-820',
         requirements: ['需要可用的 SIM 卡、USB 以太网模式和匹配的系统驱动。', 'Requires an active SIM, USB Ethernet mode and a compatible system driver.'],
       }],
-      ['VPN 与组网', 'VPN and overlay networking', '通过应用中心安装 WireGuard、Tailscale、ZeroTier 或 NetBird，按所选服务配置组网。', 'Install WireGuard, Tailscale, ZeroTier or NetBird from App Center and configure the selected service.', 'network/internet-access/overview'],
+      ['VPN 与组网', 'VPN and overlay networking', '按已有网络和访问需求选用组网工具，验证远程画面和键鼠。', 'Choose a network service and verify remote video and input.', 'network/internet-access/overview'],
+      ['WireGuard', 'WireGuard', '导入 wg0.conf，连接已有的 VPN 隧道。', 'Import wg0.conf to connect to an existing VPN.', 'network/internet-access/wireguard', {keywords: '组网 应用中心 VPN App Center'}],
+      ['Tailscale', 'Tailscale', '用 Auth key 将设备加入现有 Tailnet。', 'Use an auth key to join a tailnet.', 'network/internet-access/tailscale', {keywords: '组网 应用中心 VPN App Center'}],
+      ['ZeroTier', 'ZeroTier', '填写网络 ID，在控制器授权节点。', 'Join by network ID and authorize the node in the controller.', 'network/internet-access/zerotier', {keywords: '组网 应用中心 VPN App Center'}],
+      ['NetBird', 'NetBird', '使用 Setup Key 加入团队网络，可选云端或自建管理服务。', 'Enroll with a setup key using NetBird Cloud or a self-hosted management server.', 'network/internet-access/netbird', {keywords: '组网 应用中心 VPN App Center'}],
       ['反向代理', 'Reverse proxy', '通过代理访问网页和 WebSocket 服务，并单独验证视频连接。', 'Proxy the web interface and WebSocket connections, then verify the video path separately.', 'network/internet-access/reverse-proxy'],
       ['端口转发', 'Port forwarding', '设置 WebRTC 固定 UDP 端口，配合路由器转发规则使用。', 'Configure a fixed WebRTC UDP port to match the forwarding rules on your router.', 'network/internet-access/port-forwarding'],
       ['WebRTC 穿透与中继', 'WebRTC traversal and relay', '用 STUN 发现可用地址，直连失败时通过配置好的 TURN 服务器中继音视频。', 'Use STUN to discover addresses and a configured TURN server to relay media when a direct connection fails.', 'video/webrtc', {keywords: 'ICE NAT'}],
       ['Cloudflare 隧道与中继', 'Cloudflare Tunnel and TURN', '通过 Tunnel 发布网页入口，通过 Realtime TURN 中继 WebRTC。两项可分别配置。', 'Use Tunnel for web access and Realtime TURN for WebRTC relay. Configure either service independently.', 'network/internet-access/cloudflare-tunnels', {
-        keywords: 'cloudflared 内网穿透',
-        requirements: ['应用中心扩展，要求 App 3.1.4-dev.2026121981 或更高版本及相应 Cloudflare 凭证。', 'App Center extension requiring App 3.1.4-dev.2026121981 or later and the corresponding Cloudflare credentials.'],
+        keywords: 'cloudflared 内网穿透 应用中心 App Center',
+        requirements: ['应用中心扩展，要求 System 3.1.3 或更高版本、App 3.1.4-dev.2026121981 或更高版本及相应 Cloudflare 凭证。', 'App Center extension requiring System 3.1.3 or later, App 3.1.4-dev.2026121981 or later and the corresponding Cloudflare credentials.'],
       }],
       ['BliKVM 云接入', 'BliKVM Cloud', '在支持云绑定的设备上用配对码连接云平台，并检查远程连接状态。', 'Pair a supported device with the cloud platform and check connectivity.', 'network/internet-access/cloud', {
         requirements: ['仅在设备提供云绑定入口时可用。当前 v4 和树莓派方案不提供此入口。', 'Requires cloud binding support. Current v4 and Raspberry Pi builds do not offer this option.'],
       }],
-      ['动态 DNS', 'Dynamic DNS', '使用 DDNS 更新域名记录，适合公网地址会变化的部署。', 'Update DNS records when the deployment’s public address changes.', 'function/ddns-go'],
+      ['DDNS-Go 动态域名', 'DDNS-Go dynamic DNS', '使用 DDNS 更新域名记录，适合公网地址会变化的部署。', 'Update DNS records when the deployment’s public address changes.', 'function/ddns-go', {keywords: '应用中心 App Center 动态 DNS'}],
       ['VNC 服务', 'VNC service', '在支持的配置上用兼容的 VNC 客户端查看画面和操作键鼠。', 'View video and send input with a compatible VNC client on supported configurations.', 'function/vnc'],
     ],
   },
@@ -137,10 +144,10 @@ export const featureGroups = [
     id: 'integrations',
     title: ['应用与集成', 'Apps and integrations'],
     features: [
-      ['应用中心', 'App Center', '从商店安装、更新和卸载扩展，或上传兼容的应用包。', 'Install, update and uninstall extensions from the store or upload a compatible app package.', 'getting-started/web-interface', {keywords: '应用商店 插件 App Store extensions'}],
-      ['BliKVM Manager', 'BliKVM Manager', '在独立页面管理设备目录，查看多台 BliKVM 的在线状态。', 'Open the device directory in a separate page and check which BliKVM devices are online.', 'getting-started/web-interface', {
-        keywords: '多设备管理 集中管理 设备列表 fleet',
-        requirements: ['应用中心扩展，需要管理员权限和 App 3.1.4-dev.2026122105 或更高版本。', 'App Center extension requiring administrator access and App 3.1.4-dev.2026122105 or later.'],
+      ['应用中心', 'App Center', '从商店安装、更新和卸载扩展，或上传兼容的应用包。', 'Install, update and uninstall extensions from the store or upload a compatible app package.', 'function/app-center', {keywords: '应用商店 插件 App Store extensions'}],
+      ['BliKVM Manager', 'BliKVM Manager', '在独立页面管理设备目录，查看多台 BliKVM 的在线状态。', 'Open the device directory in a separate page and check which BliKVM devices are online.', 'function/manager', {
+        keywords: '多设备管理 集中管理 设备列表 fleet 应用中心 App Center',
+        requirements: ['应用中心扩展，需要管理员权限、System 3.1.3 或更高版本及 App 3.1.4-dev.2026122105 或更高版本。', 'App Center extension requiring administrator access, System 3.1.3 or later and App 3.1.4-dev.2026122105 or later.'],
       }],
       ['Home Assistant 与 MQTT', 'Home Assistant and MQTT', '自动发现设备，查看在线、HDMI 信号和 USB HID 状态。接好 ATX 并允许远程控制后，可操作电源和复位。', 'Discover devices and monitor availability, HDMI signal and USB HID status. With ATX wired and remote control enabled, operate power and reset.', 'getting-started/web-interface', {keywords: '智能家居 MQTT broker'}],
       ['IPMI 与串口重定向', 'IPMI and Serial over LAN', '通过 IPMI 查看和控制电源，或用 SoL 连接被控机串口。', 'Check and control power through IPMI or access the target serial console over SoL.', 'function/ipmi-redfish', {

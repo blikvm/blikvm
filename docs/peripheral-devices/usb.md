@@ -11,6 +11,10 @@ Open **Settings → Keyboard, Mouse & USB**. BliKVM's USB device port emulates k
 
 Platforms have different IN / OUT endpoint budgets. Over-budget combinations cannot be selected. Do not copy another model's combination or accidentally disable input when enabling a camera. Changes may briefly interrupt input, storage or audio.
 
+## Slow virtual media
+
+On supported 3.1.4 development builds, check **USB link** to see the speed negotiated with the controlled computer. A USB 1.1 speed of 12 or 1.5 Mbit/s can make virtual media very slow while the keyboard and mouse still work. Safely eject media, bypass hubs and try another data cable or computer port. Recheck the link after reconnection. The USB 2.0 figure of 480 Mbit/s is a link rate, not a file transfer benchmark.
+
 ## USB identifiers
 
 The identifiers page sets the VID, PID, manufacturer, product and serial seen by the computer. It does not change chips or add driver capabilities. Start compatibility troubleshooting with defaults and minimal functions rather than borrowing another product's identifiers.

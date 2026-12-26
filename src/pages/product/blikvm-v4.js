@@ -1,9 +1,10 @@
 import ProductMedia, { useShopMode } from '@site/src/components/ProductMedia';
 import React from 'react';
+import KvmSoftware, { SoftwareJump } from '../../components/ProductDetail/KvmSoftware';
 import Layout from '@theme/Layout';
 import useSiteLanguage from '../../components/useSiteLanguage';
 import { getProducts } from '../../components/ChineseProductCatalog/data';
-import './blikvm-v4.css';
+import '../../components/ProductDetail/console.css';
 
 function V4({ zh, buy }) {
   const shop = useShopMode();
@@ -25,7 +26,7 @@ function V4({ zh, buy }) {
     !shop && (
       <nav>
         <a href={buy}>{t('查看淘宝套餐', 'Shop on AliExpress')} ↗</a>
-        <a href="/demo/">{t('试用网页控制台', 'Try the web demo')}</a>
+        <a href="/demo/?platform=v4">{t('试用网页控制台', 'Try the web demo')}</a>
         <a href={base + '/docs/device-guides/BliKVM-v4-guide/'}>
           {t('查看接线手册', 'Wiring guide')}
         </a>
@@ -89,6 +90,7 @@ function V4({ zh, buy }) {
             )}
           </p>
           {actions()}
+          <SoftwareJump shop={shop} />
         </div>
         <figure>{img('/img/product/blikvm-v4-transp.webp', 'BliKVM v4', true)}</figure>
         <footer>
@@ -291,24 +293,7 @@ function V4({ zh, buy }) {
           <code>No bootable device</code>
         </div>,
       )}
-      {unit(
-        '11',
-        t('应用市场 · VPN', 'VPN APPS'),
-        t('出门在外，也能连回机房', 'Reach your machines away from home'),
-        t(
-          '在支持应用市场的 v4 上，直接下载安装 WireGuard、Tailscale 或 ZeroTier。按需接入已有的虚拟专网，出差时就能从获授权的电脑打开 v4，查看启动画面或排查故障。被控电脑本身无需运行 VPN 客户端。',
-          'On supported v4 images, install WireGuard, Tailscale or ZeroTier from the app store. Join your private network and open v4 from an authorized computer. No VPN client is required on the target PC.',
-        ),
-        rows([
-          ['WireGuard', t('导入配置文件，启用隧道', 'Import a tunnel configuration')],
-          ['Tailscale', t('使用授权密钥加入网络', 'Join using an auth key')],
-          ['ZeroTier', t('填入网络 ID，完成成员授权', 'Enter a network ID and approve membership')],
-        ]),
-        t(
-          '应用列表随系统版本而变化。安装后需完成网络配置或第三方授权。',
-          'Availability varies by release. Network configuration or service authorization is required.',
-        ),
-      )}
+      <KvmSoftware number="11" model="blikvm-v4" shop={shop} />
       {unit(
         '12',
         t('开发者 · OpenAPI', 'DEVELOPER API'),

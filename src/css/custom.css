@@ -90,3 +90,29 @@
 }
 
 
+
+/* Keep both localized menus on a single line above the mobile breakpoint. */
+@media (min-width: 997px) and (max-width: 1340px) {
+  .navbar {
+    --ifm-navbar-item-padding-horizontal: clamp(5px, 2vw - 15px, 10px);
+  }
+  .navbar__brand {
+    flex-shrink: 0;
+    margin-right: 0.5rem;
+  }
+  .navbar__inner .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+@media (min-width: 997px) and (max-width: 1160px) {
+  .navbar__inner {
+    font-size: 14px;
+  }
+  .navbar__inner .DocSearch-Button-Placeholder {
+    display: none;
+  }
+  .navbar__inner .DocSearch-Button {
+    margin-inline: 4px;
+    padding-inline: 8px;
+  }
+}

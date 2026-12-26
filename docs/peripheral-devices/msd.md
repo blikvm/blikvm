@@ -38,6 +38,12 @@ The browser upload area is hidden while connected to prevent simultaneous filesy
 
 **Destroy service deletes the virtual disk and its data**; it is not an ordinary disconnect action. URL import, initialization and destruction need device-configuration permission and are normally administrator tasks.
 
+### Organize files on the virtual drive
+
+On development builds with the flash drive file manager, safely eject the drive on the computer and disconnect it in the console. Open the destination folder to upload files. Use **New folder**, rename an item, or choose **Move** and confirm the destination with **Move here**. Check the resulting path before reconnecting the drive. Deleting a folder removes its contents.
+
+If the disk appears but copying is unusually slow, check the [USB link speed](./usb.md).
+
 ## Disconnect safely
 
 Finish writes and safely eject writable media on the computer before disconnecting on BliKVM. Do not delete, replace or disconnect an image during installation or disk writes. Delete stored files only after confirming the computer no longer uses them.
