@@ -281,6 +281,7 @@ paths:
       x-permission: self
       tags: [auth]
       summary: Create an API token
+      description: Browser sessions create personal tokens. Token delegation and anonymous creation are forbidden.
       operationId: postAuthApiToken
       security:
         - bearerAuth: []
@@ -2508,6 +2509,81 @@ paths:
           description: Entry no longer exists
         '409':
           description: Entry is a directory (single download), the drive could not be read before the zip started, the virtual drive is connected to the PC, or another media operation is running (code media_busy)
+  /api/v1/msd/network-drive:
+    get:
+      x-permission: device.configure
+      tags: [msd]
+      summary: Read the network drive setting and state
+      description: >-
+        The network drive shares the virtual USB drive over WebDAV at /drive/ on the HTTPS port while it is not
+        connected to the PC. It answers only when the setting is on and sign-in is on (else 404), only over HTTPS,
+        and only to HTTP Basic sign-in with the user name and a network drive password of that user (see
+        POST /api/v1/auth/api-tokens with purpose drive); an account password is never taken there, and every
+        refused sign-in counts toward the sign-in lockout. Reads that run at the same time share one read-only
+        mount of the drive; a change mounts it for writing on its own. Both wait up to 30 s for the media lock
+        (held by another media operation, a change or running reads), then answer 503; while the PC
+        owns the drive every request is 503.
+        When the drive was not released cleanly by the PC (FAT state flag) the share is read-only and every change
+        is 403. A request that sends or takes no bytes for 60 s is cut; a DELETE, MOVE or COPY is not cut while
+        the device does the work itself. Files are sent as downloads, never as pages of the device. A WebDAV lock lasts at most an hour. Turning the share off ends running requests and drops
+        every lock; revoking the network drive password ends that password's running requests. Changes are
+        recorded in the audit log.
+      operationId: getMsdNetworkDrive
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Setting and state
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [enabled, state, reason, path]
+                    properties:
+                      enabled: { type: boolean }
+                      state:
+                        type: string
+                        enum: [off, available, paused, read-only, unavailable]
+                        description: >-
+                          off (setting or sign-in off), paused (the PC owns the drive), read-only (not released
+                          cleanly), unavailable (no virtual USB drive), else available
+                      reason: { type: string }
+                      path: { type: string, example: /drive/ }
+        '401':
+          description: Missing or invalid token
+        '403':
+          description: Permission denied
+    post:
+      x-permission: device.configure
+      tags: [msd]
+      summary: Turn the network drive on or off
+      description: Needs sign-in on and security.manage as well. Off is the default. Recorded in the audit log.
+      operationId: postMsdNetworkDrive
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled]
+              properties:
+                enabled: { type: boolean }
+      responses:
+        '200':
+          description: Saved; the body is as for GET
+        '400':
+          description: Invalid setting
+        '401':
+          description: Missing or invalid token
+        '403':
+          description: Sign-in is off or administrator authentication required
   /api/v1/msd/images/{name}:
     get:
       x-permission: device.configure
@@ -2708,6 +2784,9 @@ paths:
                   type: string
                   format: password
                   writeOnly: true
+                  description: Only a new IPMI password triggers browser confirmation after the five-minute window. Management settings require sign-in.
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required for browser sessions with sign-in on once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). Requires device sign-in. }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
                 solEnabled: { type: boolean }
       responses:
         '200':
@@ -3087,7 +3166,7 @@ paths:
       tags: [system]
       operationId: getSSHTrustedKeys
       summary: List trusted root SSH public keys
-      description: Requires a real administrator browser session with web authentication enabled. API tokens and no-auth administration are rejected. Reports system upgrade required when the immutable authorized_keys entry is absent. Returns names, types and SHA256 fingerprints; never private keys. Password authentication remains available.
+      description: An administrator browser session can list keys. Device sign-in must be enabled. API tokens cannot list keys. Reports system upgrade required when the immutable authorized_keys entry is absent. Returns names, types and SHA256 fingerprints; never private keys. Password authentication remains available.
       x-permission: security.manage
       security: [{ bearerAuth: [] }]
       responses:
@@ -3115,7 +3194,7 @@ paths:
       tags: [system]
       operationId: addSSHTrustedKey
       summary: Authorize one public key for root SSH login
-      description: Administrator browser session only. Accepts one ordinary ED25519, ECDSA or RSA (at least 2048 bits) public key, without authorized_keys options or certificates. Maximum 32 keys. Persists atomically to /data/vault/ssh/authorized_keys for restart and A/B upgrades. Adding a key grants its private-key holder full root SSH access. Private keys are never accepted.
+      description: Requires an administrator browser session with sign-in enabled. Accepts one ordinary ED25519, ECDSA or RSA (at least 2048 bits) public key, without authorized_keys options or certificates. Maximum 32 keys. Persists atomically to /data/vault/ssh/authorized_keys for restart and A/B upgrades. Adding a key grants its private-key holder full root SSH access. Private keys are never accepted.
       x-permission: security.manage
       security: [{ bearerAuth: [] }]
       requestBody:
@@ -3129,6 +3208,8 @@ paths:
               properties:
                 name: { type: string, minLength: 1, maxLength: 64 }
                 publicKey: { type: string, maxLength: 16384 }
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required for browser sessions with sign-in on once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). Requires device sign-in. }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
       responses:
         '201':
           description: Public key saved
@@ -3141,7 +3222,7 @@ paths:
                   data: { $ref: '#/components/schemas/SSHTrustedKey' }
         '400': { description: Invalid name, public key, weak RSA or unsupported type }
         '401': { description: Authentication required }
-        '403': { description: Real administrator browser session required }
+        '403': { description: Insufficient permission or browser confirmation required }
         '409': { description: Duplicate key, key limit reached or store busy }
         '503': { description: System upgrade required or persistent key store unavailable }
   /api/v1/system/ssh/keys/{keyId}:
@@ -4123,6 +4204,8 @@ paths:
               type: object
               required: [targetUsername]
               properties:
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required for browser sessions with sign-in on once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). Requires device sign-in. }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
                 targetUsername:
                   type: string
                 newUsername:
@@ -4186,6 +4269,8 @@ paths:
               type: object
               required: [targetUsername]
               properties:
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required for browser sessions with sign-in on once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). Requires device sign-in. }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
                 targetUsername:
                   type: string
                 newUsername:
@@ -4347,6 +4432,8 @@ paths:
               type: object
               required: [username, password]
               properties:
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required for browser sessions with sign-in on once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). Requires device sign-in. }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
                 username:
                   type: string
                 password:
@@ -4466,6 +4553,15 @@ paths:
                         type: string
                       qrCode:
                         type: string
+                      recoveryCodesLeft:
+                        type: integer
+                        description: Only while 2FA is on. The number of recovery codes that still work.
+                      recoverySignIn:
+                        type: boolean
+                        description: Only while 2FA is on. True for one hour in a browser that signed in with a recovery code, until another browser makes new codes; it may then disable 2FA or make new codes without a code.
+                      recoverySession:
+                        type: boolean
+                        description: Only while 2FA is on. True in a browser that signed in with a recovery code, until the session ends. The page asks before a sign-out when no codes are left.
         '401':
           description: Missing or invalid token
           content:
@@ -4492,11 +4588,22 @@ paths:
                   type: string
       responses:
         '200':
-          description: 2FA enabled
+          description: 2FA enabled. When it was on before, the answer has no data.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/OkResponse'
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [recoveryCodes]
+                    properties:
+                      recoveryCodes:
+                        type: array
+                        description: Ten one-time codes that replace a lost authenticator. No later answer has them.
+                        items: { type: string }
         '400':
           description: Invalid request
           content:
@@ -4523,14 +4630,13 @@ paths:
           application/json:
             schema:
               type: object
-              required: [password, code]
+              required: [password]
               properties:
                 password:
                   type: string
                 code:
                   type: string
-                  pattern: '^[0-9]{6}$'
-                  description: Current unused code from the enrolled authenticator
+                  description: Current unused code from the enrolled authenticator, or an unused recovery code. Not needed for one hour in a browser that signed in with a recovery code.
       responses:
         '200':
           description: 2FA disabled
@@ -4546,6 +4652,62 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '401':
           description: Missing or invalid token, password or authenticator code
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Account or 2FA state changed
+        '429':
+          description: Too many attempts
+  /api/v1/auth/2fa/recovery-codes:
+    post:
+      x-permission: self
+      tags: [auth]
+      summary: Make new recovery codes
+      description: The codes that existed before stop working. The new ones are in this answer only.
+      operationId: postAuth2FARecoveryCodes
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password:
+                  type: string
+                code:
+                  type: string
+                  description: As for /api/v1/auth/2fa/disable
+      responses:
+        '200':
+          description: New codes
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, data]
+                properties:
+                  ok: { type: boolean, enum: [true] }
+                  data:
+                    type: object
+                    required: [recoveryCodes]
+                    properties:
+                      recoveryCodes:
+                        type: array
+                        description: Ten one-time codes that replace a lost authenticator. No later answer has them.
+                        items: { type: string }
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid token, password or code
           content:
             application/json:
               schema:
@@ -8241,6 +8403,9 @@ components:
           type: string
         password:
           type: string
+        code:
+          type: string
+          description: For an account with two-factor sign-in, the 6-digit code from the authenticator or one unused recovery code
         rememberDevice:
           type: boolean
           default: false
@@ -8260,6 +8425,12 @@ components:
               format: date-time
             rememberDevice:
               type: boolean
+            recoveryCodesLeft:
+              type: integer
+              description: Only when the account has 2FA. The number of recovery codes that still work.
+            recoverySignIn:
+              type: boolean
+              description: Only when the account has 2FA. True when this sign-in used a recovery code.
             user:
               type: object
               required: [username]
@@ -8297,6 +8468,7 @@ components:
             role: { type: string, enum: [admin, operator, viewer] }
             authEnabled: { type: boolean }
             permissions: { type: array, items: { type: string } }
+            confirmationSeconds: { type: integer, minimum: 0, maximum: 300, description: Seconds remaining in the fixed browser confirmation window. }
             mustChangePassword: { type: boolean, description: 'The account must change the default password before any other request.' }
             firstSetup: { type: boolean, description: 'True on a new or reset device until somebody has seen the setup wizard. Always false for an account that may not change the device.' }
             username:
@@ -8311,13 +8483,21 @@ components:
       type: object
       required: [name]
       properties:
+        currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required for browser sessions with sign-in on once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). Requires device sign-in. }
+        code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
         permissions:
           type: array
           items: { type: string }
-          description: Subset of current account permissions. Omitted snapshots current permissions; empty array grants none. Effective permissions are intersected with current account permissions.
+          description: Subset of current account permissions. Omitted snapshots current permissions; empty array grants none. Effective permissions are intersected with current account permissions. Must be omitted with purpose drive.
         name:
           type: string
           maxLength: 80
+        purpose:
+          type: string
+          enum: [drive]
+          description: >-
+            drive makes a network drive password (starts with bkv_drv_, permission device.configure): it signs in
+            on the network drive share only, never on this API or Redfish. Omitted makes an API token.
         expiresInDays:
           type: integer
           minimum: 1
@@ -8335,6 +8515,12 @@ components:
         expiresAt: { type: integer, format: int64 }
         lastUsedAt: { type: integer, format: int64 }
         revokedAt: { type: integer, format: int64 }
+        purpose: { type: string, enum: [drive], description: Present for a network drive password }
+        lastRefusedAt: { type: integer, format: int64, description: Network drive password only. Last refused use since the server started (memory only). }
+        lastRefusedFrom: { type: string, description: Network drive password only. Address of the last refused use. }
+        lastRefusedClient: { type: string, description: Network drive password only. Client (User-Agent) of the last refused use, at most 64 characters. }
+        refusedCount: { type: integer, description: Network drive password only. Refused uses since the server started. }
+        expiresSoon: { type: boolean, description: Network drive password only. True when it ends within 7 days. }
     ApiTokenCreateResponse:
       type: object
       required: [ok, data]
