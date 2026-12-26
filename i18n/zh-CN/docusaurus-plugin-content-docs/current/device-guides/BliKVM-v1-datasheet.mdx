@@ -7,74 +7,50 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 # BliKVM v1 (RPI CM4)
 
 <a href={useBaseUrl('/assets/images/BLKVM-CM4/main.png')} target="_blank">
-  <img src={useBaseUrl('/assets/images/BLKVM-CM4/main.png')} alt="pic" width="50%" />
+  <img src={useBaseUrl('/assets/images/BLKVM-CM4/main.png')} alt="BliKVM v1 外观" width="50%" />
 </a>
+
+v1 是基于 Raspberry Pi Compute Module 4 的外置 KVM。查看画面和使用键鼠需要连接 HDMI IN 和 OTG。开机、关机和复位控制还需要连接主板前面板排针。
+
+[查看 v1 产品与套件](/product/blikvm-v1/) · [安装与接线手册](./BliKVM-v1-guide.mdx)
 
 ## 接口定义
 
-<img src={useBaseUrl('/assets/images/BLKVM-CM4/Interface-Layout-Diagram.png')} alt="Interface-Layout-Diagram" />
+<img src={useBaseUrl('/assets/images/BLKVM-CM4/Interface-Layout-Diagram.png')} alt="v1 接口与指示灯编号" />
 
-| 1 | USB 2.0        | 10   | 天线接口           |
-| ----- | ------------------------------- | ---- | ----------------------------- |
-| 2     | 供电口 5V 3A & UART      | 11   | 网口 100M & PoE |
-| 3     | ATX 控制端口     | 12   | 1.33寸LCD屏幕 |
-| 4     | HDMI 视频环出端口 | 13   | 供电指示灯 (红色)      |
-| 5     | USB-PC              | 14   | 用户自定义按钮  |
-| 6     | 供电口 12V 2A 5.5*2.1mm     | 15   | 状态指示灯 (绿色) |
-| 7     | HDMI 视频输入端口   | 16 | 屏幕显示按钮 |
-| 8     | HDMI 输入指示灯 (绿色) | 17   | Micro SD 卡槽         |
-| 9     | HDMI 输出指示灯 (黄色) |      |                               |
+| 编号 | 接口或指示灯 | 编号 | 接口或指示灯 |
+| --- | --- | --- | --- |
+| 1 | OTG 数据接口 | 7 | microSD 卡槽 |
+| 2 | USB-A × 2（USB 3.0） | 8 | ACT 指示灯（绿） |
+| 3 | CN-ATX 电源控制接口 | 9 | 以太网口 |
+| 4 | HDMI IN 视频输入 | 10 | OLED 显示屏 |
+| 5 | PWR IN 供电口 | 11 | 天线安装孔 |
+| 6 | 电源指示灯（红） | | |
 
 ## 参数
 
 <a href={useBaseUrl('/assets/images/BLKVM-CM4/Topology-Diagram.png')} target="_blank">
-  <img src={useBaseUrl('/assets/images/BLKVM-CM4/Topology-Diagram.png')} alt="pic" width="70%" />
+  <img src={useBaseUrl('/assets/images/BLKVM-CM4/Topology-Diagram.png')} alt="v1 硬件拓扑图" width="70%" />
 </a>
 
-
-| 参数名称         | 描述                                      |
-| ---------------- | ----------------------------------------- |
-| **供电**         |                                           |
-| 5V 3A            | 5V 端口, USB-PC 端口                      |
-| 12V 2A           | 12V DC端口                                |
-| PoE              | 以太网供电 (IEEE802.3af协议)  48V DC       |
-|                  |                                           |
-| **端口**         |                                           |
-| HDMI-IN          | HDMI 视频输入端口                         |
-| HDMI-OUT         | HDMI 视频环出端口                         |
-| USB-PC           | 模拟键盘，鼠标，大容量存储器或其他USB设备 |
-| ATX              | 开关机被控电脑，读取被控电脑状态指示灯    |
-| WiFi&BT          | IEEE802.11 b/g/n + BLE4.2                 |
-| Micro SD 卡槽    | 安装镜像内存卡                            |
-| 5V port          | 5V 3A 电源或串行控制台管理端口            |
-|                  |                                           |
-| **显示和指示灯** |                                           |
-| LED指示灯        | 电源指示灯，状态指示灯，HDM输入输出指示灯 |
-| 显示屏           | 1.33寸 TFT 彩色屏幕                       |
-| 用户自定义按钮  | SW1                                       |
-| 蜂鸣器           | Find me                                   |
-|                  |                                           |
-| **视频**         |                                           |
-| 分辨率           | 最高支持4k@30Hz                           |
-| 编码格式         | MJPEG                                     |
-|                  |                                           |
-| **核心**         |                                           |
-| 芯片             | 全志 H616/H313                                 |
-| RAM              | 1GB                                       |
-|                  |                                           |
-| 功耗             | 最高15W                                   |
-|                  |                                           |
-| **环境参数**     |                                           |
-| 工作温度         | 0°C to 70°C                               |
-| 存储温度         | -20°C to 60°C                             |
-|                  |                                           |
-| **尺寸和重量**   |                                           |
-| 尺寸             | 100 (L) x 134 (W) x 44.4 (H) mm           |
-| 重量             | 0.45 kg                                   |
-
+| 参数名称 | 描述 |
+| --- | --- |
+| 计算模块 | Raspberry Pi Compute Module 4（CM4） |
+| 电源 | PWR IN，5 V / 3 A，最高 15 W |
+| HDMI IN | 建议使用 1920 × 1080 @ 60 Hz 或更低的输入模式。拓扑图标注的硬件上限为 1920 × 1200 @ 60 Hz |
+| 视频编码 | H.264、MJPEG。网页帧率还取决于编码配置和网络条件 |
+| OTG | 连接被控电脑，模拟键鼠、虚拟光驱和其他 USB 设备 |
+| CN-ATX | 接主板前面板排针，控制电源和复位 |
+| 存储 | CM4 Lite 使用 microSD 卡。带 eMMC 的 CM4 需将系统写入板载存储 |
+| 网络 | 以太网。无线连接需带 Wi-Fi 的 CM4 和匹配天线 |
+| 显示 | 0.96 英寸 OLED，128 × 64 像素 |
+| 工作温度 | 0 °C 至 70 °C |
+| 存储温度 | −20 °C 至 60 °C |
+| 尺寸 | 120 × 70 × 37 mm（长 × 宽 × 高） |
+| 重量 | 0.45 kg |
 
 ## 外形尺寸
 
 <a href={useBaseUrl('/assets/images/BLKVM-CM4/Dimensions.png')} target="_blank">
-  <img src={useBaseUrl('/assets/images/BLKVM-CM4/Dimensions.png')} alt="pic" width="70%" />
+  <img src={useBaseUrl('/assets/images/BLKVM-CM4/Dimensions.png')} alt="v1 外壳尺寸图" width="70%" />
 </a>

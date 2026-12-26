@@ -1,0 +1,310 @@
+.page section > * {
+  min-width: 0;
+}
+.page section.wide {
+  grid-template-columns: 100%;
+  gap: 28px;
+  scroll-margin-top: 64px;
+}
+main.page section.dark {
+  background: var(--detail-hero);
+  color: white;
+  --a: var(--detail-mint);
+}
+.page .order a:not(:first-child) {
+  color: var(--a);
+}
+.page .order a:first-child {
+  background: var(--detail-accent);
+  color: #fff;
+}
+@media (max-width: 530px) {
+  .page nav.actions {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 10px;
+    text-align: center;
+    justify-content: space-between;
+  }
+  .page nav.actions a {
+    font-size: clamp(14px, 3.9vw, 16px);
+    padding: 11px 0;
+  }
+  .page nav.actions a:first-child {
+    padding: 11px 14px;
+  }
+  .page nav.actions:lang(en) a:first-child {
+    grid-column: 1/-1;
+  }
+  .page nav.actions:lang(en) {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0;
+  }
+  .page nav.order {
+    column-gap: 12px;
+    row-gap: 14px;
+  }
+  .page nav.order a:first-child {
+    width: 100%;
+    text-align: center;
+  }
+}
+.page .fit {
+  color: #b4fff2;
+  margin-top: 1em;
+  font-size: 0.9em;
+}
+.page .read {
+  display: inline-block;
+  margin-top: 1em;
+  color: var(--a);
+  font-weight: 700;
+}
+.page .visual dl > div {
+  gap: 12px;
+  grid-template-columns: 30% minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 981px) {
+  .page:not([data-shop]) section:nth-child(odd):not(.wide) > .visual {
+    order: -1;
+  }
+}
+.zoom {
+  display: block;
+  width: 100%;
+  background: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  cursor: zoom-in;
+}
+.page .visual img,
+.movie {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin: auto;
+  border-radius: 12px;
+}
+.movie {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #071f2f;
+}
+.zoom:hover,
+.zoom:focus-visible {
+  box-shadow: 0 5px 24px #13345124;
+  outline: 2px solid var(--a);
+  outline-offset: 4px;
+}
+.page .gallery,
+.options,
+.switchPair {
+  display: grid;
+  gap: 1.3em;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page .gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.page .gallery figure,
+.options > div {
+  padding: 1em;
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #d8e5ea;
+}
+.page .gallery img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  max-height: none;
+}
+.page .gallery h3,
+.options h3,
+.checklist h3 {
+  font-size: 1.23em;
+  margin: 0.7em 0 0.35em;
+}
+.gallery p,
+.options p,
+.checklist p {
+  font-size: 0.96em;
+}
+.page .options > div {
+  background: var(--detail-hero);
+  --a: var(--detail-mint);
+  color: white;
+  border: none;
+  padding: 1.5em;
+}
+.checklist {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  margin-top: 1.5em;
+}
+.checklist > div {
+  min-width: 0;
+}
+.checklist > :is(button, img, .parts) {
+  flex: 0 0 39%;
+  max-width: 39%;
+}
+.parts {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1em;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-align: center;
+}
+.parts figcaption {
+  margin-top: 0.35em;
+}
+.page .parts img {
+  width: 100%;
+  aspect-ratio: 4/3;
+}
+.page .checklist h3:first-child {
+  margin-top: 0;
+}
+.faq details {
+  border-bottom: 1px solid #b5d0d9;
+  padding: 1em 0;
+}
+.faq summary {
+  color: var(--a);
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+}
+.page .faq p {
+  margin-top: 0.45em;
+}
+.keys {
+  display: flex;
+  gap: 0.7em;
+  margin-top: 12px;
+}
+.keys kbd {
+  background: #18435a;
+  color: white;
+  border: 1px solid #537c91;
+  border-bottom-width: 4px;
+  padding: 0.28em 0.78em;
+  font: inherit;
+}
+.deviceGrid {
+  background: #0c263c;
+  color: white;
+  border-radius: 16px;
+  padding: 4% 7%;
+}
+.deviceGrid > div {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5em;
+  padding: 1em 0;
+}
+.deviceGrid > div + div {
+  border-top: 1px solid #345264;
+}
+.deviceGrid i {
+  font-style: normal;
+}
+.deviceGrid b {
+  color: var(--detail-mint);
+  text-align: right;
+}
+.switchPair {
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+}
+.dialog {
+  background: white;
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  cursor: zoom-out;
+}
+.dialog::backdrop {
+  background: #031425e6;
+}
+.page .dialog img {
+  width: auto;
+  height: auto;
+  max-width: 95vw;
+  max-height: 92vh;
+  object-fit: contain;
+}
+.dialog button {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  background: #061e34;
+  color: #fff;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+@media (max-width: 980px) {
+  .page .gallery,
+  .options {
+    grid-template-columns: 100%;
+    gap: 1em;
+  }
+  .page .gallery img {
+    max-height: 55vw;
+  }
+  .checklist {
+    flex-direction: column;
+    gap: 1.25em;
+  }
+  .page .checklist > :is(button, img, .parts) {
+    max-width: 100%;
+    flex: auto;
+  }
+  .page .options > div {
+    padding: 1.1em;
+  }
+}
+.page[data-shop] .checklist {
+  flex-direction: column;
+  gap: 1em;
+}
+.page[data-shop] .checklist > :is(img, .parts) {
+  flex: auto;
+  max-width: 100%;
+}
+.page[data-shop] section {
+  padding: 1.55em 6%;
+  gap: 1em;
+}
+.page[data-shop] .gallery,
+.page[data-shop] .options {
+  grid-template-columns: 100%;
+}
+.page[data-shop] .visual img {
+  max-height: 380px;
+}
+@media (min-width: 600px) {
+  .page[data-shop] .gallery figure {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    gap: 1em;
+    align-items: center;
+    font-size: 0.87em;
+  }
+  .page[data-shop] .gallery h3 {
+    margin-top: 0;
+  }
+}

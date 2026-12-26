@@ -5,20 +5,18 @@ import useSiteLanguage from '../useSiteLanguage';
 import ProductMedia, { useShopMode } from '../ProductMedia';
 import { getProducts } from '../ChineseProductCatalog/data';
 import Capture from './capture';
-import kvm from './kvm';
+import KvmDetail from './KvmDetail';
 import accessories from './accessories';
 import './console.css';
 
-function ConsoleDetail({ product, language }) {
+function AccessoryDetail({ product, language }) {
   const { t, base } = language;
   const shop = useShopMode();
-  const isKvm = product.group === 'blikvm';
-  const info = (isKvm ? kvm : accessories)(product.id, language);
+  const info = accessories(product.id, language);
   const manual = base + '/docs/' + product.manual + '/';
   const actions = !shop && (
     <nav>
       <a href={product.buy}>{t('查看购买选项', 'Shop on AliExpress')} ↗</a>
-      {isKvm && <a href="/demo/?platform=pi">{t('试用网页控制台', 'Try the web demo')}</a>}
       <Link to={manual}>{t('查看接线手册', 'Wiring guide')}</Link>
     </nav>
   );
@@ -113,21 +111,12 @@ function ConsoleDetail({ product, language }) {
                   ← {t('产品目录', 'Product catalog')}
                 </Link>
               </small>
-              <h2>
-                {isKvm
-                  ? t('先体验控制台，再选套件', 'Explore the console before you buy')
-                  : t('选购前，先核对接线', 'Check the wiring before you buy')}
-              </h2>
+              <h2>{t('选购前，先核对接线', 'Check the wiring before you buy')}</h2>
               <p>
-                {isKvm
-                  ? t(
-                      '在线演示使用模拟数据。套件包含的主板、存储和配件以购买页为准。',
-                      'The demo uses simulated data. Check which board, storage and accessories your kit includes.',
-                    )
-                  : t(
-                      '按手册确认接口、供电和线缆要求。具体配件以所选套餐为准。',
-                      'Check connectors, power and cables in the guide. Included accessories vary by kit.',
-                    )}
+                {t(
+                  '按手册确认接口、供电和线缆要求。具体配件以所选套餐为准。',
+                  'Check connectors, power and cables in the guide. Included accessories vary by kit.',
+                )}
               </p>
               {actions}
             </div>
@@ -141,9 +130,10 @@ function ConsoleDetail({ product, language }) {
 export default function ProductDetail({ id }) {
   const language = useSiteLanguage();
   const product = getProducts(language.zh).find((p) => p.id === id);
+  if (product.group === 'blikvm') return <KvmDetail product={product} language={language} />;
   return product.group === 'capture' ? (
     <Capture product={product} />
   ) : (
-    <ConsoleDetail product={product} language={language} />
+    <AccessoryDetail product={product} language={language} />
   );
 }
