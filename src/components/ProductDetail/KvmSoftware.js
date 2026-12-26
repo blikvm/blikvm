@@ -207,7 +207,7 @@ function consoleTools(t, model) {
   ];
 }
 
-export default function KvmSoftware({ model, number, shop }) {
+export default function KvmSoftware({ model, number, shop, noWifi = false }) {
   const { t, base, zh } = useSiteLanguage();
   const { vpn, domains, manager } = extensions(t);
   const apps = [...vpn, ...domains, manager];
@@ -310,7 +310,10 @@ export default function KvmSoftware({ model, number, shop }) {
           <small>{t('专网接入', 'PRIVATE NETWORKS')}</small>
           <h2>{t('四种组网工具，哪种适合你？', 'Which private network fits your setup?')}</h2>
           <p>
-            {t(
+            {noWifi ? t(
+              '在局域网直接打开设备 IP 即可。异地访问时，可选下方一种工具，让 BliKVM 和笔记本加入同一专网，再测试登录、画面和键鼠。',
+              'On the LAN, open the device IP directly. For remote access, join BliKVM and your laptop to the same private network and test sign-in, video and input.',
+            ) : t(
               '在局域网直接打开设备 IP 即可。异地访问时，可选下方一种工具，让 BliKVM 和笔记本加入同一专网。出门前用手机热点测试登录、画面和键鼠。',
               'On the LAN, open the device IP directly. For remote access, use one of these apps to join BliKVM and your laptop to the same private network. Test sign-in, video and typing over a phone hotspot.',
             )}
