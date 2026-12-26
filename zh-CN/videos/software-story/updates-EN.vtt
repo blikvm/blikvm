@@ -1,0 +1,81 @@
+WEBVTT
+
+1
+00:00:00.042 --> 00:00:02.566
+Your browser disconnected during an update.
+
+2
+00:00:02.566 --> 00:00:05.443
+Was that a normal restart, or did the update fail?
+
+3
+00:00:05.500 --> 00:00:08.158
+Check the model, versions and release notes.
+
+4
+00:00:08.158 --> 00:00:11.985
+Finish any writes, keep power stable, and plan how to recover.
+
+5
+00:00:12.042 --> 00:00:15.355
+As an administrator, open Settings, then Device and Update.
+
+6
+00:00:15.355 --> 00:00:18.527
+Check whether you're updating the app or the system.
+
+7
+00:00:18.584 --> 00:00:21.610
+For the app, upload the signed archive for your platform.
+
+8
+00:00:21.610 --> 00:00:22.943
+Leave it compressed.
+
+9
+00:00:23.000 --> 00:00:25.561
+The app may briefly disconnect as it restarts.
+
+10
+00:00:25.561 --> 00:00:29.652
+Reconnect and check the existing task before submitting anything else.
+
+11
+00:00:29.709 --> 00:00:31.889
+On devices with A and B system slots,
+
+12
+00:00:31.889 --> 00:00:36.027
+a matching signed system bundle is written to the inactive slot.
+
+13
+00:00:36.084 --> 00:00:39.165
+Waiting for reboot means the new system has been written.
+
+14
+00:00:39.165 --> 00:00:41.110
+The old system is still running.
+
+15
+00:00:41.167 --> 00:00:45.365
+When it's safe to disconnect, reboot BliKVM from the Device menu.
+
+16
+00:00:45.365 --> 00:00:47.818
+Leave the PC's power button alone.
+
+17
+00:00:47.875 --> 00:00:50.675
+After reconnecting, check for a committed task,
+
+18
+00:00:50.675 --> 00:00:54.860
+verify the active version and slot, then test video and input.
+
+19
+00:00:54.917 --> 00:00:57.747
+A rollback means you're back on the original system.
+
+20
+00:00:57.747 --> 00:01:01.360
+Save the error details and investigate before retrying.
