@@ -15,3 +15,8 @@ change; do not infer codec or hardware support from the demo fixtures.
 `-detail` images crop the settings panel or media dialog for legibility.
 They contain no added UI or altered state. Click them in the docs to see
 the corresponding full screenshot.
+
+The two `manager-*.png` screenshots show the BliKVM Manager interface at
+`dccb7f2` with three sample directory records and simulated reachability,
+rendered in Chromium in English and Simplified Chinese. No real devices
+were contacted and the indicators do not represent PC power.
