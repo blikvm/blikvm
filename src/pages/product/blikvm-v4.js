@@ -1,13 +1,13 @@
 import ProductMedia, { useShopMode } from '@site/src/components/ProductMedia';
 import React from 'react';
+import { useLocation } from '@docusaurus/router';
 import KvmSoftware, { SoftwareJump } from '../../components/ProductDetail/KvmSoftware';
 import Layout from '@theme/Layout';
 import useSiteLanguage from '../../components/useSiteLanguage';
 import { getProducts } from '../../components/ChineseProductCatalog/data';
 import '../../components/ProductDetail/console.css';
 
-function V4({ zh, buy }) {
-  const shop = useShopMode();
+function V4({ zh, buy, shop, noWifi }) {
   const t = (a, b) => (zh ? a : b);
   const lang = zh ? 'zh' : 'en',
     base = zh ? '/zh-CN' : '';
@@ -62,7 +62,7 @@ function V4({ zh, buy }) {
     ],
     [
       t('网络', 'Network'),
-      t('百兆以太网 · Wi-Fi 802.11 b/g/n', '100 Mbps Ethernet · 802.11 b/g/n Wi-Fi'),
+      noWifi ? t('百兆以太网', '100 Mbps Ethernet') : t('百兆以太网 · Wi-Fi 802.11 b/g/n', '100 Mbps Ethernet · 802.11 b/g/n Wi-Fi'),
     ],
     [t('供电任选', 'Power options'), 'IEEE 802.3af PoE / USB-C 5 V 3 A / DC 12 V 2 A'],
     [t('平台', 'Platform'), 'Allwinner H616 / H313 · 1 GB RAM · microSD'],
@@ -74,7 +74,7 @@ function V4({ zh, buy }) {
     [t('机身', 'Enclosure'), '100 × 134 × 44.4 mm · 0.45 kg'],
   ];
   return (
-    <article className="bliv4 productDetail" data-shop={shop || undefined}>
+    <article className="bliv4 productDetail" data-shop={shop || undefined} data-no-wifi={noWifi || undefined}>
       <section className="intro">
         <div>
           <small>BliKVM v4　 /　 KVM OVER IP</small>
@@ -97,7 +97,7 @@ function V4({ zh, buy }) {
           {[
             '4K@30Hz HDMI ' + t('输入', 'in'),
             t('HDMI 环出', 'HDMI loop-out'),
-            'PoE + Wi-Fi',
+            noWifi ? t('PoE 供电', 'PoE power') : 'PoE + Wi-Fi',
             t('ATX 电源控制', 'ATX control'),
           ].map((v) => (
             <b key={v}>{v}</b>
@@ -186,12 +186,15 @@ function V4({ zh, buy }) {
         '06',
         t('前面板', 'FRONT PANEL'),
         t('看一眼彩屏，就知道设备 IP', 'Find the IP address at a glance'),
-        t(
+        noWifi ? t(
+          '1.33 英寸彩屏显示设备地址。新版状态页还能查看温度、负载和存储空间。',
+          'Read the IP on the 1.33-inch color screen. Newer status pages show temperature, load and free space.',
+        ) : t(
           '1.33 英寸彩屏显示设备地址。新版状态页还能查看温度、负载和存储空间。没有网线时，在支持配网的系统上同时长按两个按键约 3 秒，按屏幕提示连接临时热点，设置 Wi-Fi。',
           'Read the IP on the 1.33-inch color screen. Newer status pages show temperature, load and free space. On supported images, hold both buttons for about three seconds and follow the temporary hotspot instructions to set up Wi-Fi.',
         ),
         img('v4/BliKVM-v4-front.png', t('v4 正面彩屏', 'Front LCD')),
-        t(
+        !noWifi && t(
           '彩屏显示 v4 状态。双键配网需要匹配的系统镜像与驱动。',
           'The LCD shows device status. Button-based setup requires a compatible system image and driver.',
         ),
@@ -293,7 +296,7 @@ function V4({ zh, buy }) {
           <code>No bootable device</code>
         </div>,
       )}
-      <KvmSoftware number="11" model="blikvm-v4" shop={shop} />
+      <KvmSoftware number="11" model="blikvm-v4" shop={shop} noWifi={noWifi} />
       {unit(
         '12',
         t('开发者 · OpenAPI', 'DEVELOPER API'),
@@ -469,7 +472,7 @@ function V4({ zh, buy }) {
             </h3>
           </li>
           {[
-            [t('Wi-Fi 天线', 'Wi-Fi antenna'), 1],
+            [noWifi ? t('天线', 'Antenna') : t('Wi-Fi 天线', 'Wi-Fi antenna'), 1],
             [t('ATX 适配器', 'ATX adapter'), 1],
             [t('1U 安装挂耳', '1U rack ears'), 2],
             [
@@ -551,17 +554,23 @@ function V4({ zh, buy }) {
 }
 export default function Page() {
   const { zh } = useSiteLanguage();
+  const shop = useShopMode();
+  const { search } = useLocation();
+  // Only apply the flag to v4 shop exports requested with ?shop&nowifi.
+  const noWifi = shop && new URLSearchParams(search).has('nowifi');
   const buy = getProducts(zh).find((p) => p.id === 'blikvm-v4').buy;
   return (
     <Layout
       title={zh ? 'BliKVM v4 一体式远程 KVM' : 'BliKVM v4 | KVM over IP'}
       description={
-        zh
+        noWifi ? (zh
+          ? '浏览器管理 BIOS、虚拟光驱和 ATX 电源，支持 HDMI 环出与 PoE。'
+          : 'Access BIOS, virtual media and ATX power in your browser. HDMI loop-out and PoE.') : zh
           ? '浏览器管理 BIOS、虚拟光驱和 ATX 电源，支持 HDMI 环出、PoE 与 Wi-Fi。'
           : 'Access BIOS, virtual media and ATX power in your browser. HDMI loop-out, PoE and Wi-Fi.'
       }
     >
-      <V4 zh={zh} buy={buy} />
+      <V4 zh={zh} buy={buy} shop={shop} noWifi={noWifi} />
     </Layout>
   );
 }
