@@ -1,0 +1,171 @@
+---
+slug: blikvm-software-2-to-3
+title: "From 2.x to 3.x | How We Rebuilt the BliKVM Software"
+description: "Eleven releases, three hardware families and a new software stack. A closer look at the BliKVM console, video, USB, automation, App Center and recoverable updates."
+authors: [blikvm]
+tags: [blikvm]
+image: /assets/images/software-story/settings-en.png
+---
+
+If you used BliKVM 2.x, you may remember the column of device controls on the left, the keyboard underneath the picture and the first time you entered a PC's BIOS from somewhere else. Plug in HDMI and USB and you could still see and control the machine even when its operating system wouldn't start. We wanted to keep that experience.
+
+For 3.x we asked what happens when BliKVM itself runs into trouble. Can it recover the picture after a burst of packet loss? Will the keyboard work if the last disk image it mounted is corrupt? If a new system fails to boot a thousand miles away, who gets the device back online? Those questions took us from the browser all the way down to the capture drivers and the boot process.
+
+<!-- truncate -->
+
+import {Figures, ConsoleTour, VideoPath, History, UpgradeFilm} from '@site/src/components/SoftwareStory';
+
+<Figures />
+
+We published 11 releases from [3.0.0 Beta](https://github.com/blikvm/blikvm/releases/tag/v3.0.0-beta) on October 23, 2026 through [3.1.3 stable](https://github.com/blikvm/blikvm/releases/tag/v3.1.3) in December. Our [feature guide](https://blikvm.com/features/) now covers 75 entries in eight categories, including existing capabilities, extensions and work in development. Near the end of this post we'll take a separate look at **3.1.4 on the development branch**.
+
+**Still using a v1, v2, v3 or v4?** Those numbers identify the hardware. Here, 2.x and 3.x refer to software. We still build 3.x packages for the earlier CM4 and Pi 4B boards and the H616-based v4. We also support RV1126B boards paired with the TC358743 capture bridge.
+
+## What returning users will notice first
+
+The [2.0 series](https://github.com/blikvm/blikvm/releases/tag/v2.0.3) already put power controls, virtual media, serial access, screenshots and text extraction in the browser. [2.1](https://github.com/blikvm/blikvm/releases/tag/v2.1.0-alpha) added shortcut recording and local device discovery. [2.2](https://github.com/blikvm/blikvm/releases/tag/v2.2.0-alpha) brought two-way WebRTC audio to Raspberry Pi. As the list grew, it got harder to remember which menu held the one setting you needed.
+
+In 3.x, everyday controls sit alongside the picture. Settings are grouped by task. Search for “HDMI” to adjust the picture or “Wake-on-LAN” to wake a PC. Search accepts English and Chinese keywords and can take you to a setting or toolbar action. We also reworked the on-screen keyboard, long image names and notifications for narrow windows and phones in landscape orientation.
+
+<ConsoleTour />
+
+**Fewer keystrokes for recurring jobs.** Suppose you're checking the same setting on several machines. Shortcut recording was a good start. Now you can build a [keyboard macro](https://blikvm.com/docs/peripheral-devices/keyboard-mouse/shortcuts/) with a shortcut, a pause, a line of text and another key. Export it to reuse on another unit. For a one-off command, Ctrl+Shift+V sends text from your local clipboard. For Chinese or Japanese text, select the remote operating system's input method. Some systems need additional setup.
+
+## From the capture chip to your browser
+
+The 2.x interface used [Vue 3 and Vuetify](https://github.com/blikvm/blikvm-web-client/blob/aa826d9c8b2d7d9367a2ca2abbc61f0abf9084bb/package.json), with [Node.js and Express](https://github.com/blikvm/blikvm-web-server/blob/932a47740020268ba89c254809d175a371944681/package.json) handling web requests. On [Raspberry Pi](https://github.com/blikvm/blikvm/blob/v2.2.3-alpha/dev-readme.md), for example, µStreamer passed H.264 video through shared memory to Janus for delivery to the browser.
+
+For 3.x we rewrote the console in TypeScript and the device service in Go. The service integrates Pion WebRTC directly and uses C to work with the hardware. Video, input and session state can now share one WebRTC connection.
+
+The browser, a compatible [VNC client](https://blikvm.com/docs/function/vnc/) and a monitoring script requesting a snapshot can all draw from the same HDMI capture source. You still don't need to install a client on the controlled computer.
+
+<VideoPath />
+
+**Different boards call for different choices.** CM4 follows the HDMI input cadence up to 60 fps and avoids padding slower sources with duplicate frames. Pi 4B defaults to a 30 fps encoding ceiling. The v4 moved to native capture in 3.1.1. In 3.1.2 it gained 11 capture resolution choices for MJPEG and 10 for H.264, with 1600 × 1200 available via MJPEG. On RV1126B with TC358743, we worked on BIOS video and 1080p sources with low pixel clocks.
+
+**Recovering the picture after congestion.** H.264 often builds a frame using information from an earlier one, so a lost packet can affect several frames. We added retransmission, improved reference-frame recovery after the send queue fills up and limited the rate of keyframe requests to keep them from overwhelming an already busy connection.
+
+[Connection statistics and latency graphs](https://blikvm.com/docs/video/latency/) let you look at capture, encoding and network round trips separately. During 3.1.3 testing, heavy packet loss stalled the picture on one Pi 4B link. Reducing the settings to 15 fps and 1 Mbps restored playback on that link. For everyday use, start with H.264 over WebRTC. MJPEG can help isolate compatibility problems. H.265 is an option when both your device and browser support it.
+
+## What happens after you press a key?
+
+You've pressed a key and nothing on screen has changed. Should you press it again? We broke that problem down into three parts.
+
+- **What did the browser send?** The console handles held keys when a window loses focus or control changes hands. This reduces the chance of leaving Ctrl or Alt pressed on the remote machine. Scheduled mouse movement also yields to manual input.
+- **Did BliKVM receive it?** In 3.0.4 we moved input and session state to the WebRTC data channel. In 3.1.1 we added ordered keyboard event handling and acknowledgements. An acknowledgement tells you the event reached BliKVM. The live picture tells you what the remote application did.
+- **Did the PC detect the device?** The keyboard, absolute mouse and relative mouse each report readiness. If you can type but can't move the pointer, you can see which path needs attention. A disconnected session clears stale status indicators.
+
+**When one BliKVM controls several computers,** 3.1.1 lets you start with a built-in serial switch profile and create a custom one with the correct baud rate. If a switch reports its status, the console displays the channel the hardware confirmed.
+
+A similar detail matters at boot. With ATX connected, choose the motherboard's BIOS key, start repeating it and stop when setup appears. 3.0.6 added custom BIOS keys. This can save several reboot attempts on a board with a short startup window. Power and key repeat are separate actions. Repeat requires a working USB keyboard connection and the appropriate permission.
+
+## More devices over the same USB cable
+
+Many 2.x users already installed operating systems from a virtual optical drive and transferred files on a flash drive. In 3.x you can configure keyboard, mouse, storage, audio, camera and networking together in [USB settings](https://blikvm.com/docs/peripheral-devices/usb/). Choose what the host should see for the job at hand.
+
+**Setting up a freshly installed computer.** If its Ethernet driver is missing, a compatible operating system can communicate with BliKVM over a virtual USB network adapter. Configure DHCP and connection sharing as needed, or bring the missing driver over on a virtual flash drive.
+
+**Seeing the site or bringing your camera to the remote PC.** Plug a USB camera into BliKVM to see rack lights or a physical instrument alongside the HDMI feed. In the other direction, forward your browser's camera and microphone so they appear in the remote application's device list. That requires the corresponding USB functions, browser permissions and trusted HTTPS.
+
+**Trying a different input device.** 3.0.5 added standard HID and Nintendo Switch gamepad profiles. The browser can forward buttons and stick movements. Switch exclusive mode suspends other USB functions, so finish any storage operations before switching.
+
+All of these functions share a finite number of USB endpoints. Each controller has its own limits. The interface shows capacity and prevents combinations that won't fit. We also coordinated USB changes through one configuration process. In 3.1.3 we fixed a Pi 4B issue where Windows 10 couldn't detect the USB microphone with the UVC camera enabled.
+
+## One rescue image or a whole lab to install?
+
+Suppose your recovery ISO is already on an internal server. With **Mount URL**, BliKVM fetches portions of the file as the host reads them. You can start using a large, one-off image without waiting for a complete download or making room for a full copy.
+
+Installing the same OS on a dozen more machines tomorrow? Use **Import from URL** to keep the image locally. Direct mounting requires a server that supports HTTP byte-range requests and a URL that stays reachable until you eject the disc. RV1126B also needs a system image with FUSE support.
+
+The [virtual flash drive](https://blikvm.com/docs/peripheral-devices/msd/) now reserves actual storage when created. Uploads show progress and canceling one cleans up partial files. Safely eject the drive on the host, then disconnect it in the console to create folders, rename files and organize drivers or logs.
+
+**We tested what happens when the image is broken.** Can BliKVM still initialize the keyboard and mouse if the last saved image fails to mount at startup? In our 3.1.3 hardware tests on v4 and RV1126B, we deliberately triggered a failed mount with an invalid image. The keyboard and mouse still worked. That leaves you with the tools to fix the problem remotely.
+
+## Choosing remote access tools in App Center
+
+BliKVM still works independently on your LAN without a cloud account. In 3.x, [App Center](https://blikvm.com/docs/function/app-center/) lets you install the remote access tools that fit your network. Extensions run on BliKVM, so the controlled machines don't need extra software.
+
+- Import a WireGuard configuration for your own VPN, or join an existing Tailscale, ZeroTier or NetBird network.
+- Use DDNS-Go to keep a domain name up to date when a home connection changes address. On more complex networks, check web access separately from the WebRTC media connection. Configure a TURN relay when a direct media connection isn't possible.
+- On v4, 3.1 reworked the front-panel status bar and Wi-Fi setup. A failed connection leaves a retry option on the display. With a compatible USB cellular adapter, you can also check status and traffic and select the preferred route.
+
+Some of the VPN tools will be familiar to 2.x users. What's changed is how you install and maintain them. App Center checks catalog and package signatures, tests available sources for the same file and shows which source it uses. Canceling a download removes partial files. Developers can also [package their own extensions](https://github.com/blikvm/blikvm-apps), verify the signing key and install locally on supported devices.
+
+## Sharing access without sharing an administrator account
+
+BliKVM already supported two-factor authentication in 2.x. In 3.x you can decide which actions each person needs. Someone checking a boot log can use a viewer account. A technician installing an OS can have keyboard, mouse and virtual media access. Forced power operations need separate permission.
+
+Automation can have its own identity too. Give each [API token](https://blikvm.com/docs/getting-started/auth/) a limited set of permissions and an expiry date, then revoke it separately. Administrators can manage sessions, HTTPS certificates, SSH public keys and IP access rules. Accounts with audit access can retrieve the latest 500 security events via the API. When a team hands over a device, it can review and remove individual grants.
+
+## Bringing BliKVM into the tools you already use
+
+Many people already have monitoring and automation in place, whether at home or in a data center. Here are three ways to connect BliKVM to it.
+
+- **Home Assistant.** MQTT discovery can put device availability, HDMI signal and USB input status on your dashboard. With ATX wired and remote control explicitly enabled, you can add power and reset buttons.
+- **Prometheus and Zabbix.** Enable Prometheus metrics or have [Zabbix](https://blikvm.com/docs/function/monitoring/) poll temperature, memory, available storage and uptime over HTTPS. Your monitoring system can warn you about low disk space before the next big ISO upload.
+- **IPMI, serial access and Redfish.** For one directly connected host, [IPMI](https://blikvm.com/docs/function/ipmi-redfish/) supports power status and control. Connect the host's serial port to read boot logs over Serial over LAN. Redfish can also mount and eject local images. These services default to off, and power operations require ATX wiring.
+
+**Building your own tools.** The 3.1.3 [OpenAPI specification](https://blikvm.com/docs/development/api/) describes 180 distinct paths under `/api/v1/`. The 3.1.4 development build covered here has 188. We count each path once even when it supports several HTTP methods. The operations available to you depend on hardware, settings and permissions.
+
+For example, a test team can use our [Python examples](https://github.com/blikvm/blikvm/tree/master/examples/python) to take a screenshot, check for a boot menu, send a key and capture the result. The test can start before the operating system loads. You can also connect a vision model of your choice and have the script pause for human review when the screen is ambiguous. BliKVM supplies the screen and input interfaces. You choose the model and decide when it can act.
+
+## A way back after a remote update
+
+For long-time users, this may be the most important change. The [2.2.3-alpha download page](https://github.com/blikvm/blikvm/releases/tag/v2.2.3-alpha) offered two platform-specific `.deb` files. The 3.1.3 release offers three hardware families, each with a full image, a System bundle and a standalone App package. Each serves a different maintenance job.
+
+The Raspberry Pi development baseline in 2.x was Raspberry Pi OS Lite on Debian 12. For 3.x we build a dedicated system with Buildroot. All three families keep the base system on a read-only SquashFS filesystem. Configuration and working data live on a separate writable `/data` partition, so we can replace the system while preserving user data during routine updates.
+
+**For changes to the console and device service,** install a compatible signed App package. The application restarts and runs health checks, with rollback available on supported versions. The device shows separate System and App versions and checks signatures, hardware compatibility and minimum system requirements before installation. Supported online downloads can resume after an interruption.
+
+**For kernel, driver or base system changes,** compatible 3.x devices use RAUC to write boot files, kernel and matching root filesystem to a spare slot, along with the corresponding App. If the device boots from A, the update writes B. At the “waiting for reboot” stage, A is still running. Restart BliKVM to try B. A successful health check confirms the new version. If trial boot checks fail, the device can return to the last confirmed slot.
+
+**If your browser disconnects,** the device keeps the update job. Sign back in to see the original task, active slot and final result. You can also inspect live logs or export a [diagnostic bundle](https://blikvm.com/docs/function/diagnostics/). Our 3.1.1 checks on all three platforms specifically verified that device settings and installed extensions survived the update.
+
+<UpgradeFilm />
+
+## What we tested before shipping
+
+Every release serves three hardware families, **Pi 4B / CM4, v4 H616 and RV1126B + TC358743**. Their capture chips, USB controllers and boot processes differ. The same button in the browser often triggers three different hardware implementations.
+
+We record the exact frontend and backend revisions, system build inputs and file checksums in release artifacts. We also check that the App bundled into a system matches the standalone package. Here are a few examples from the public test records.
+
+- In [3.0.2](https://github.com/blikvm/blikvm/releases/tag/v3.0.2) we checked **10 valid USB combinations** on H616 and RV1126B. We also tested rejection of invalid combinations and recovery of the original configuration.
+- The frontend used in [3.1.0](https://github.com/blikvm/blikvm/releases/tag/v3.1.0) passed **693 tests**. Backend test coverage with race detection enabled was **80.4%**. To check for a corrupt first screenshot when nobody was watching, we took 12 consecutive 1080p snapshots on an idle Pi 4B.
+- For [3.1.3](https://github.com/blikvm/blikvm/releases/tag/v3.1.3), Pi 4B, v4 and RV1126B + TC358743 passed signed A/B upgrades, reboot, web login, live WebRTC video and actual keyboard and mouse tests. This run used existing A/B installations. Fresh flashes and other RV1126B capture bridges were outside its scope.
+
+Each test answers a practical question. A monitoring script needs the first screenshot to be usable. When you have just one way into a remote machine, you need to sign back in after the update, see the picture, move the pointer and type.
+
+## What's on the development branch?
+
+This section covers **3.1.4-dev.2026122413** from December 24, 2026. The current stable release is 3.1.3.
+
+**First setup.** The setup wizard in the user menu recommends features for home, homelab and organizational use. Review each setting and return to unfinished tasks later. You can also search time zones by city or country. Security and integrations now have their own sections.
+
+**Managing multiple BliKVM devices.** [BliKVM Manager](https://blikvm.com/docs/function/manager/) keeps a local directory of up to 100 entries. Discover devices on the LAN, group them by rack, add notes and save different LAN and VPN addresses. Only the managing unit needs the extension. Manager doesn't store target passwords. Your browser connects directly to the address you select.
+
+![Sample BliKVM Manager directory with groups, network choices and service status](/assets/images/software-current/manager-en.png)
+
+*Sample data. Online means the managing device can reach the target BliKVM. To find the physical unit in a rack, v4 models with buzzers can sound an alert through Find this device.*
+
+**Switching among computers on one BliKVM.** With [BliSwitch](https://blikvm.com/docs/peripheral-devices/kvm-switch/), Recent keeps the last picture seen on each channel in the current browser tab. Input pauses during channel changes. Attached virtual media triggers a warning. Thumbnails can be stale, so check the live picture before operating the power controls.
+
+**New options for existing hardware.** A v3 HAT paired with Pi 4B can try software HDMI loopout for a local monitor alongside the browser. With loopout active, H.264 and local output are both limited to 30 fps. You can also check the negotiated USB link speed when slow virtual media suggests a cable or hub problem.
+
+**Connecting across networks.** The new [Cloudflare extension](https://blikvm.com/docs/network/internet-access/cloudflare-tunnels/) configures web access and media relay separately. Tunnel provides a route to the web interface. Realtime TURN relays WebRTC media when needed. Cloudflare and Manager both require System 3.1.3 or later. Their minimum App versions are `3.1.4-dev.2026121981` and `3.1.4-dev.2026122105`, respectively.
+
+## Moving from 2.x
+
+1. **Identify the hardware and storage.** Check your board, capture chip and whether you use microSD or onboard eMMC. Back up network settings, account information, certificates, images, scripts and important files. Arrange a way to recover the unit on site if it is remote.
+2. **Migrate older partition layouts with a full image.** Follow the [flashing guide](https://blikvm.com/docs/getting-started/flashing-os/), verify the checksum and decompress the correct image. **Flashing overwrites the target storage.** If you use a removable card, try 3.x on a spare and keep the original as a fallback.
+3. **Use a System bundle only on a compatible A/B installation.** The 3.1.3 `.raucb` bundle includes its matching App. A standalone App 3.1.3 update requires System 3.1.3 or later. Legacy `.deb` files and 3.x packages are not interchangeable.
+4. **Check the essentials on your LAN first.** Verify login, HDMI video, keyboard, mouse and power status. Restore network, remote access and automation settings individually. Migrate old configuration selectively and check scripts that used older APIs against the device's `/docs` page.
+
+## Eleven releases at a glance
+
+Dates below follow the 2026 GitHub release records in UTC. Select any version to read the changes, test scope and known issues for that build.
+
+<History />
+
+To everyone who has used BliKVM since 2.x, thank you for telling us what happens on your particular motherboard, display, operating system and network. A first screenshot, a key sequence or a disc that mounts again after a reboot may seem like small details. When you're working remotely, each one matters. We want the BliKVM you've owned for years to benefit from that work.
+
+[Try the console](https://blikvm.com/demo/) · [Explore all features](https://blikvm.com/features/) · [Download the stable release](https://github.com/blikvm/blikvm/releases/tag/v3.1.3) · [Report an issue](https://github.com/blikvm/blikvm/issues)
