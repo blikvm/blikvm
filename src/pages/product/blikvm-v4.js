@@ -3,7 +3,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import useSiteLanguage from '../../components/useSiteLanguage';
 import { getProducts } from '../../components/ChineseProductCatalog/data';
-import './blikvm-v4.css';
+import '../../components/ProductDetail/console.css';
 
 function V4({ zh, buy }) {
   const shop = useShopMode();
@@ -25,7 +25,7 @@ function V4({ zh, buy }) {
     !shop && (
       <nav>
         <a href={buy}>{t('查看淘宝套餐', 'Shop on AliExpress')} ↗</a>
-        <a href="/demo/">{t('试用网页控制台', 'Try the web demo')}</a>
+        <a href="/demo/?platform=v4">{t('试用网页控制台', 'Try the web demo')}</a>
         <a href={base + '/docs/device-guides/BliKVM-v4-guide/'}>
           {t('查看接线手册', 'Wiring guide')}
         </a>

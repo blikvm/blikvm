@@ -6,9 +6,15 @@ Open **Settings → Remote Access → WireGuard**. Prepare `wg0.conf` for your e
 
 1. Have the VPN administrator allocate a unique tunnel address and key, peers, Endpoint, AllowedIPs and required DNS.
 2. Choose the configuration and use **Upload** or **Upload and enable**.
-3. Check saved configuration, service state and tunnel IP. **Download current file** can back it up; protect the enclosed private key.
+3. Check the saved configuration, service state and tunnel IP. Check the download options before backing up.
 4. Join the management computer to a routable VPN network and open the displayed VPN address.
 5. Verify video, input and reconnection after refresh.
+
+## Choosing a backup
+
+Newer development builds offer two downloads. **Download without keys** relies on the keys retained on this device. It cannot restore a tunnel on a replacement device. If the device cannot confirm key removal, the browser cancels this download.
+
+**Download full configuration** includes the private key and any preshared keys. Keep it in protected storage and out of support tickets. Treat older **Download current file** exports as sensitive too.
 
 ## Troubleshooting
 

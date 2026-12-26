@@ -10,7 +10,7 @@ import CaptureCards from '@site/src/components/CaptureCards';
 
 # HDMI 采集模块 使用手册
 
-所有产品均支持树莓派、英伟达（NVIDIA）、瑞芯微（Rockchip）等平台，提供技术支持与方案定制。
+选型前请核对主板的 CSI 接口、数据通道数和驱动。需要本地 HDMI 环出可看 C792，需要双路 CSI-2 可看 C778。点击型号进入手册，或[对比产品规格](/zh-CN/products#capture)。
 
 <CaptureCards zh />
 

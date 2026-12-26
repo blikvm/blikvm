@@ -4,6 +4,9 @@ export const featureGroups = [
     id: 'console',
     title: ['远程控制台', 'Remote console'],
     features: [
+      ['设置向导', 'Setup wizard', '按使用场景选择功能，检查更改后保存，稍后从待完成清单继续。', 'Choose features by use case, review changes and return to unfinished tasks.', 'getting-started/first-steps#setup-wizard', {
+        requirements: ['支持设置向导的 3.1.4 开发版，需要设备配置权限。', 'Requires a 3.1.4 development build with the wizard and device configuration permission.'],
+      }],
       ['浏览器远程控制', 'Browser remote control', '通过 HDMI 查看被控电脑，包括 BIOS 和启动画面。', 'View the target over HDMI, including BIOS and boot screens.', 'getting-started/web-interface'],
       ['USB 键鼠', 'USB keyboard and mouse', '通过 USB HID 操作被控电脑，支持屏幕键盘和键鼠转发。', 'Control the target through USB HID using keyboard and mouse forwarding or the on-screen keyboard.', 'peripheral-devices/keyboard-mouse/hid-passthrough'],
       ['本地键鼠直通', 'Local USB input passthrough', '把接在 BliKVM USB 主机口的键鼠输入转发给被控电脑。鼠标直通需要启用相对鼠标。', 'Forward a keyboard and mouse plugged into the BliKVM USB host port. Mouse passthrough requires relative mouse support.', 'peripheral-devices/keyboard-mouse/hid-passthrough'],
@@ -53,7 +56,7 @@ export const featureGroups = [
     title: ['装机、恢复与电源', 'Installation, recovery, and power'],
     features: [
       ['虚拟光驱与闪存盘', 'Virtual CD/DVD and flash drive', '挂载 ISO 启动安装或救援环境，或用虚拟闪存盘传文件。', 'Boot an installer or rescue image from ISO, or transfer files using a virtual flash drive.', 'peripheral-devices/msd', {
-        keywords: '装机 远程装机 重装系统 远程重装系统 虚拟介质 remote reinstall virtual media boot menu USB OTG',
+        keywords: '装机 远程装机 重装系统 远程重装系统 虚拟介质 remote reinstall virtual media boot menu USB OTG 文件管理 新建文件夹 file manager',
         requirements: ['需要 USB 数据连接，且已启用 USB 存储功能。', 'Requires a USB data connection and an enabled USB storage function.'],
       }],
       ['镜像下载与 URL 直接挂载', 'Image downloads and direct ISO mounting', '从链接下载镜像到设备，或直接按需读取远程 ISO，无需先下载整个文件。', 'Download an image to the device or mount a remote ISO read-only and fetch its contents on demand.', 'peripheral-devices/msd', {
@@ -74,7 +77,7 @@ export const featureGroups = [
       }],
       ['网络唤醒', 'Wake-on-LAN', '发送唤醒包。被控电脑的固件、网卡和网络需支持。', 'Send a wake packet to a target with compatible firmware, network adapter, and network.', 'function/wake-on-lan'],
       ['串口终端', 'Serial terminal', '连接被控设备串口，选择端口与波特率并查看启动日志。', 'Select the target serial port and baud rate to view boot logs and interact with the device.', 'function/serial-terminal'],
-      ['多机切换', 'Multi-computer switching', '切换多台电脑的 HDMI 画面和 USB 键鼠。3.1.4 开发版在切换期间暂停输入，挂载虚拟介质时会提示确认。', 'Switch HDMI video and USB input between computers. 3.1.4 development builds pause input during transitions and warn when virtual media is mounted.', 'peripheral-devices/kvm-switch', {
+      ['多机切换', 'Multi-computer switching', '切换多台电脑的 HDMI 画面和 USB 键鼠。新版 3.1.4 开发版支持最近通道预览，切换期间暂停输入，挂载虚拟介质时会提示确认。', 'Switch HDMI video and USB input between computers. Newer 3.1.4 development builds show recent channel previews, pause input during transitions and warn when virtual media is mounted.', 'peripheral-devices/kvm-switch', {
         keywords: '多主机切换 一控多 KVM switch multi host',
         requirements: ['BliSwitch v1 支持 4 台，v2 支持 8 台。v2 接好 ATX 后可逐台控制电源。', 'BliSwitch v1 supports 4 computers and v2 supports 8. The v2 supports per-host power with ATX wiring.'],
         compare: 'bliswitch',

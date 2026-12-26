@@ -484,3 +484,27 @@
     font-size: 5cqw;
   }
 }
+.bliv4 .end small a { color: inherit; }
+.bliv4 .spec dl > div {
+  gap: 12px;
+  grid-template-columns: 30% minmax(0, 1fr);
+}
+.bliv4 .spec :is(dt, dd) {
+  overflow-wrap: anywhere;
+}
+
+.bliv4 .intro h1 {
+  white-space: pre-line;
+}
+.bliv4 .atxKit {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  background: #f3f9fa;
+  padding: 5%;
+  gap: 5%;
+  border-radius: 18px;
+}
+.bliv4 .atxKit img {
+  mix-blend-mode: multiply;
+}

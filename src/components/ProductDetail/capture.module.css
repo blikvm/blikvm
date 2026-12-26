@@ -701,10 +701,10 @@
 }
 .intro h1 span {
   display: block;
-  font:
-    1000 9.6cqw/1 'Avenir Next',
-    'Arial Black',
-    sans-serif;
+  font-family: 'Avenir Next', 'Arial Black', sans-serif;
+  font-size: 9.6cqw;
+  font-weight: 1000;
+  line-height: 1;
   letter-spacing: -0.025em;
   margin-left: -0.28cqw;
 }
@@ -834,4 +834,28 @@
 .page .intro h1 strong {
   display: block;
   font: inherit;
+}
+
+.intro h1 span + span.wideRate {
+  font-size: 10.2cqw;
+}
+@container (max-width: 650px) {
+  .intro h1 span + span.wideRate {
+    font-size: 12cqw;
+  }
+}
+.page .features div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page .features svg {
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .page .features svg {
+    width: 22px;
+  }
+  .page .features strong {
+    font-size: 14px;
+  }
 }
