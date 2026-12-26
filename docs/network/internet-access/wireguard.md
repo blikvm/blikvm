@@ -1,5 +1,7 @@
 # WireGuard
 
+If **WireGuard** is missing from Remote Access, sign in as an administrator and check the [App Center](../../function/app-center.mdx) store. Install it if available, then open its settings under **Installed**.
+
 Open **Settings → Remote Access → WireGuard**. Prepare `wg0.conf` for your existing VPN service. This page manages the device tunnel, not VPN-server deployment.
 
 ## Upload and enable

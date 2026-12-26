@@ -1,5 +1,7 @@
 # Tailscale
 
+If **Tailscale** is missing from Remote Access, sign in as an administrator and check the [App Center](../../function/app-center.mdx) store. Install it if available, then open its settings under **Installed**.
+
 Open **Settings → Remote Access → Tailscale**. The image must include the service, and your management computer must join a reachable network.
 
 ## Join the network

@@ -1,5 +1,7 @@
 # ZeroTier
 
+If **ZeroTier** is missing from Remote Access, sign in as an administrator and check the [App Center](../../function/app-center.mdx) store. Install it if available, then open its settings under **Installed**.
+
 Open **Settings → Remote Access → ZeroTier**. The image must include the service; the management computer should join the same authorized virtual network.
 
 ## Configure

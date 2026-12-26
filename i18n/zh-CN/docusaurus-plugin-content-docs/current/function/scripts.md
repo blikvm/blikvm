@@ -281,6 +281,8 @@ rm -f /data/init.d/demo-service.sh \
 
 ## 用 NetBird 接入脚本管理
 
+如果只需要加入已有网络，可直接使用[应用中心的 NetBird](../network/internet-access/netbird.md)。以下示例演示脚本管理，使用前确认没有运行其他 NetBird 实例。
+
 NetBird 可以作为独立第三方软件使用。下面以 V4 上的 NetBird `0.81.5` 基础 IPv4 节点访问配置为例，软件本身不会随本功能默认安装。先准备目录，再把兼容的官方程序放入对应版本目录：
 
 ```sh

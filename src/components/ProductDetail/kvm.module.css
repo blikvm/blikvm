@@ -79,19 +79,13 @@ main.page section.dark {
   border-radius: 12px;
   cursor: zoom-in;
 }
-.page .visual img,
-.movie {
+.page .visual img {
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   margin: auto;
   border-radius: 12px;
-}
-.movie {
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: #071f2f;
 }
 .zoom:hover,
 .zoom:focus-visible {

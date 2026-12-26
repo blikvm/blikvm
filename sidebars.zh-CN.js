@@ -77,6 +77,7 @@ export default {
             "network/internet-access/wireguard",
             "network/internet-access/tailscale",
             "network/internet-access/zerotier",
+            "network/internet-access/netbird",
             "network/internet-access/port-forwarding",
             "network/internet-access/reverse-proxy",
             "network/internet-access/cloudflare-tunnels",
@@ -92,6 +93,7 @@ export default {
       "label": "进阶使用",
       "items": [
         "function/app-center",
+        "function/manager",
         "function/update",
         "function/fan",
         "function/OLED-display",

@@ -3,6 +3,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import ProductMedia, { useShopMode } from '../ProductMedia';
 import kvm from './kvm';
+import KvmSoftware, { SoftwareJump } from './KvmSoftware';
 import s from './kvm.module.css';
 
 const demo = '/demo/?platform=pi';
@@ -266,40 +267,7 @@ export default function KvmDetail({ product: p, language: { zh, t, base } }) {
       link: guide('video/cameras', t('查看摄像头设置', 'Camera setup')),
     },
     localUsb,
-    {
-      label: t('异地访问', 'REMOTE ACCESS'),
-      title: t('主机在重装，远程通道也能保持在线', 'Keep your way in during a reinstall'),
-      body: t(
-        '在 BliKVM 的应用中心安装适用的 VPN 应用，接入你的专网。从获授权的笔记本打开设备地址，就可以看启动画面。即使被控电脑还没有网卡驱动，也能继续装系统。',
-        'Install a supported VPN app on BliKVM and join your private network. Open its address from an authorized laptop. You can keep working through the installer even before the target PC has a network driver.',
-      ),
-      visual:
-        zh && !shop ? (
-          <video
-            className={s.movie}
-            controls
-            playsInline
-            preload="none"
-            poster="/videos/app-center-zh.jpg"
-            src="/videos/app-center-zh.mp4"
-            aria-label="应用中心安装 WireGuard 演示"
-          />
-        ) : (
-          <Rows
-            items={[
-              ['WireGuard', t('导入隧道配置', 'Import a tunnel profile')],
-              ['Tailscale', t('加入已有网络', 'Join a tailnet')],
-              ['ZeroTier', t('加入网络并授权', 'Join and authorize')],
-              ['NetBird', t('连接私有网络', 'Join a private network')],
-            ]}
-          />
-        ),
-      note: t(
-        'BliKVM 自身须持续供电和联网。应用可用性与版本有关，出门前请从外网测试画面和输入。',
-        'Keep BliKVM powered and connected. Apps vary by version. Test video and input from outside your LAN before leaving.',
-      ),
-      link: guide('function/app-center', t('应用中心使用指南', 'App Center guide')),
-    },
+    { id: 'app-center' },
     {
       label: t('权限与协作', 'ACCESS CONTROL'),
       title: t('同事能看屏幕，谁能重启主机？', 'Choose who can see the screen and who can reboot'),
@@ -479,6 +447,7 @@ export default function KvmDetail({ product: p, language: { zh, t, base } }) {
             <p>{info.intro}</p>
             <p className={s.fit}>{info.fit}</p>
             {actions}
+            <SoftwareJump shop={shop} />
           </div>
           <figure>
             <ProductMedia shop={shop} hero src={p.img} alt={p.title} />
@@ -489,24 +458,33 @@ export default function KvmDetail({ product: p, language: { zh, t, base } }) {
             ))}
           </footer>
         </section>
-        {sections.map(({ id, label, title, body, note, link, visual, dark, wide }, i) => (
-          <section
-            key={label}
-            id={id}
-            className={[dark && s.dark, wide && s.wide].filter(Boolean).join(' ')}
-          >
-            <div>
-              <small>
-                {String(i + 1).padStart(2, '0')}　/　{label}
-              </small>
-              <h2>{title}</h2>
-              {body && <p>{body}</p>}
-              {note && <aside>{note}</aside>}
-              {link}
-            </div>
-            <div className={s.visual}>{visual}</div>
-          </section>
-        ))}
+        {sections.map(({ id, label, title, body, note, link, visual, dark, wide }, i) =>
+          id === 'app-center' ? (
+            <KvmSoftware
+              key={id}
+              number={String(i + 1).padStart(2, '0')}
+              model={p.id}
+              shop={shop}
+            />
+          ) : (
+            <section
+              key={label}
+              id={id}
+              className={[dark && s.dark, wide && s.wide].filter(Boolean).join(' ')}
+            >
+              <div>
+                <small>
+                  {String(i + 1).padStart(2, '0')}　/　{label}
+                </small>
+                <h2>{title}</h2>
+                {body && <p>{body}</p>}
+                {note && <aside>{note}</aside>}
+                {link}
+              </div>
+              <div className={s.visual}>{visual}</div>
+            </section>
+          ),
+        )}
         {!shop && (
           <section className="end">
             <div>
