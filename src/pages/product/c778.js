@@ -1,5 +1,7 @@
 import { useShopMode } from '@site/src/components/ProductMedia';
 import React from 'react';
+import { useLocation } from '@docusaurus/router';
+import { c778BuyUrl } from '@site/src/components/ChineseProductCatalog/data';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useSiteLanguage from '@site/src/components/useSiteLanguage';
@@ -123,9 +125,40 @@ function SignalOverview({ photo }) {
   );
 }
 
+const mainImages = [
+  ['01-cover', 'C778 视频采集卡'],
+  ['02-dual', '复制与左右分割输出'],
+  ['03-pi', '树莓派 5B 安装示例'],
+  ['04-kit', '包装清单'],
+  ['05-white', 'C778 正面白底图'],
+];
+
+function MainImages({ base }) {
+  return (
+    <Layout title="C778 淘宝主图" noFooter>
+      <main className="productDetail" data-shop="true" aria-label="C778 淘宝主图">
+        {mainImages.map(([name, alt]) => {
+          const src = base + '/assets/images/c778/taobao/' + name + '.jpg';
+          return (
+            <a key={name} href={src} download={'C778-' + name + '.jpg'} title={'下载' + alt}>
+              <img src={src} alt={alt} width="1600" height="1600" style={{ display: 'block', width: '100%' }} />
+            </a>
+          );
+        })}
+      </main>
+    </Layout>
+  );
+}
+
 export default function C778() {
   const { base, t, zh } = useSiteLanguage();
   const shop = useShopMode();
+  const { search } = useLocation();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  if (zh && mounted && new URLSearchParams(search).has('main')) {
+    return <MainImages base={base} />;
+  }
   function photo(file, alt, hero = false) {
     const src = base + '/assets/images/c778/' + file;
     return (
@@ -188,6 +221,7 @@ export default function C778() {
                 </a>
               ))}
             </div>
+            {!zh && <a href={c778BuyUrl}>Buy ↗</a>}
             <Link className={s.manual} to={base + '/docs/device-guides/C778'}>
               {t('使用手册', 'Manual')} ↗
             </Link>
