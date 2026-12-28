@@ -126,21 +126,25 @@ function SignalOverview({ photo }) {
 }
 
 const mainImages = [
-  ['01-cover', 'C778 视频采集卡'],
-  ['02-dual', '复制与左右分割输出'],
-  ['03-pi', '树莓派 5B 安装示例'],
-  ['04-kit', '包装清单'],
-  ['05-white', 'C778 正面白底图'],
+  ['01-cover', 'C778 视频采集卡', 'C778 video capture card'],
+  ['02-dual', '复制与左右分割输出', 'Duplicate and split output modes'],
+  ['03-pi', '树莓派 5B 安装示例', 'Raspberry Pi 5 installation example'],
+  ['04-kit', '包装清单', 'Package contents'],
+  ['05-white', 'C778 正面白底图', 'C778 front view on white'],
 ];
 
-function MainImages({ base }) {
+function MainImages() {
+  const { base, t, zh } = useSiteLanguage();
+  const title = t('C778 淘宝主图', 'C778 AliExpress images');
   return (
-    <Layout title="C778 淘宝主图" noFooter>
-      <main className="productDetail" data-shop="true" aria-label="C778 淘宝主图">
-        {mainImages.map(([name, alt]) => {
-          const src = base + '/assets/images/c778/taobao/' + name + '.jpg';
+    <Layout title={title} noFooter>
+      <main className="productDetail" data-shop="true" aria-label={title}>
+        {mainImages.map(([name, zhAlt, enAlt]) => {
+          const alt = t(zhAlt, enAlt);
+          const folder = zh || name === '05-white' ? 'taobao' : 'aliexpress';
+          const src = base + '/assets/images/c778/' + folder + '/' + name + '.jpg';
           return (
-            <a key={name} href={src} download={'C778-' + name + '.jpg'} title={'下载' + alt}>
+            <a key={name} href={src} download={'C778-' + name + '.jpg'} title={t('下载', 'Download ') + alt}>
               <img src={src} alt={alt} width="1600" height="1600" style={{ display: 'block', width: '100%' }} />
             </a>
           );
@@ -156,8 +160,8 @@ export default function C778() {
   const { search } = useLocation();
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);
-  if (zh && mounted && new URLSearchParams(search).has('main')) {
-    return <MainImages base={base} />;
+  if (mounted && new URLSearchParams(search).has('main')) {
+    return <MainImages />;
   }
   function photo(file, alt, hero = false) {
     const src = base + '/assets/images/c778/' + file;
