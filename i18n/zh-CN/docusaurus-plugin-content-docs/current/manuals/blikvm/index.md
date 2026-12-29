@@ -28,7 +28,7 @@ BliKVM 通过 HDMI 采集画面、USB 模拟键鼠和介质，让你在浏览器
 
 ## 硬件与接线
 
-![BliKVM 型号示意](/assets/images/version_all.png)
+![BliKVM 型号示意](/assets/images/version_all.webp)
 
 - [v1 CM4](/zh-CN/docs/device-guides/BliKVM-v1-guide)
 - [v2 PCIe](/zh-CN/docs/device-guides/BliKVM-v2-guide) 与[安装](/zh-CN/docs/installation-instructions/BliKVM-v2-installation)

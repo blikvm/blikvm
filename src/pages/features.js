@@ -57,7 +57,7 @@ function FeatureDemos({base, t, zh}) {
         <article className={styles.demo}>
           <div className={`${styles.demoVisual} ${styles.installVisual}`}>
             <img
-              src={`${base}/assets/images/software-current/virtual-media-${zh ? 'zh' : 'en'}.png`}
+              src={`${base}/assets/images/software-current/virtual-media-${zh ? 'zh' : 'en'}.webp`}
               alt={t('模拟控制台中的虚拟光驱和 ISO 镜像列表', 'Virtual CD/DVD and ISO list in the simulated console')}
               decoding="async"
             />
@@ -74,7 +74,7 @@ function FeatureDemos({base, t, zh}) {
         <article className={styles.demo}>
           <div className={`${styles.demoVisual} ${styles.gamepadVisual}`}>
             <img
-              src={`${base}/assets/images/features/gamepad-switch-demo.jpg`}
+              src={`${base}/assets/images/features/gamepad-switch-demo.webp`}
               alt={t('实测中的 Nintendo Switch 画面和 BliKVM 手柄设置', 'Nintendo Switch screen and BliKVM gamepad settings in the hands-on test')}
               width="960"
               height="540"

@@ -79,10 +79,10 @@ function LazyVideo({ src, title }) {
 export default function Home() {
   const { siteConfig, i18n: { currentLocale } } = useDocusaurusContext();
   const {zh, base, t} = useSiteLanguage();
-  const familyImage = useBaseUrl('/img/blikvm-family-homepage.png');
-  const hpCaseImage = useBaseUrl('/assets/images/cases/hp-bios-kvm-orch.png');
+  const familyImage = useBaseUrl('/img/blikvm-family-homepage.webp');
+  const hpCaseImage = useBaseUrl('/assets/images/cases/hp-bios-kvm-orch.webp');
   const hpCaseUrl = useBaseUrl('/cases/hp-bios');
-  const waferCaseImage = useBaseUrl('/assets/images/cases/wafer-test-console.webp');
+  const waferCaseImage = useBaseUrl('/assets/images/cases/wafer-test-console-1200.webp');
   const waferCaseUrl = useBaseUrl('/cases/wafer-test-automation');
 
   useEffect(() => {
@@ -360,7 +360,7 @@ export default function Home() {
         <h2 id="use-cases-heading" className={styles.useCasesHeading}><Translate id="homepage.UseCase">Use Cases</Translate></h2>
         <div className={styles.featuredCases}>
           <CaseCard to={waferCaseUrl} image={{
-            src: waferCaseImage, width: 2100, height: 1036,
+            src: waferCaseImage, width: 1200, height: 592,
             alt: t('晶圆测试画面和 AI 学习面板', 'Wafer test display and AI learning panel'),
           }}>
             <span className={styles.featuredCaseBadge}>{t('半导体测试', 'Semiconductor testing')}</span>

@@ -26,17 +26,17 @@ BliSwitch v1可以独立工作，如果需要远程通过IP通知切换，它需
 :::
 
 :::info "正面和反面接口示意图，右侧图中的control接口即为远程控制接口, 一头为USB-A，另一头为micro usb并且标签带有kvm字样的线，为控制线，其中micro usb口与switch的control接口连接，USB-A接口与KVM的USB口连接。"
-    ![en1](/assets/images/switch/interface-en1.png)
+    ![en1](/assets/images/switch/interface-en1.webp)
     BliKVM v4 连接 switch 示意图:
-    ![](/assets/images/switch/BliSwitch-v1-BliKVM-v4.png)
+    ![](/assets/images/switch/BliSwitch-v1-BliKVM-v4.webp)
 :::
 
 :::info "侧面接口示意图"
-    ![en2](/assets/images/switch/interface-en2.png)
+    ![en2](/assets/images/switch/interface-en2.webp)
 :::
 
 :::info "设备连接示意图"
-    ![en3](/assets/images/switch/interface-en3.png)
+    ![en3](/assets/images/switch/interface-en3.webp)
 :::
 
 

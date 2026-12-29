@@ -3,7 +3,7 @@ displayed_sidebar: blikvmSidebar
 ---
 
 # v4 board-level hardware reference
-![Main](/assets/images/v4/Datasheet-BliKVM-v4.assets/Main.png)
+![Main](/assets/images/v4/Datasheet-BliKVM-v4.assets/Main.webp)
 
 BliKVM is a production-ready, plug and play KVM-over-IP device that offers professional users a convenient solution **for remote server or workstation management**. It runs a Linux-based system. With BliKVM, you can easily **power on/off, restart your computer, configure UEFI/BIOS settings, and perform OS reinstallation using an emulated Mass Storage Device**. BliKVM simulates a keyboard, mouse, and monitor, all accessible through a web browser, ensuring a seamless user experience. **Its hardware-level access guarantees independence from specific remote ports, protocols, or services**, making it a highly flexible and reliable remote management solution for professionals!
 

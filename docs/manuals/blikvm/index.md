@@ -28,7 +28,7 @@ This manual describes the current software. Available functions depend on hardwa
 
 ## Hardware and wiring
 
-![BliKVM models](/assets/images/version_all.png)
+![BliKVM models](/assets/images/version_all.webp)
 
 - [v4 Allwinner](/docs/device-guides/BliKVM-v4-guide)
 - [v3 HAT](/docs/device-guides/BliKVM-v3-guide) and [assembly](/docs/installation-instructions/BliKVM-v3-installation)

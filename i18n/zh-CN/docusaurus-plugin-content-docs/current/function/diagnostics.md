@@ -2,7 +2,7 @@
 
 入口：**设置 → 设备维护 → 故障排查**。需要相应管理权限。
 
-[![故障排查设置](/assets/images/software-current-zh/diagnostics-zh-detail.png)](/assets/images/software-current-zh/diagnostics-zh.png)
+[![故障排查设置](/assets/images/software-current-zh/diagnostics-zh-detail.png)](/assets/images/software-current-zh/diagnostics-zh.webp)
 
 *Demo 截图：仅展示界面和模拟状态，未执行设备配置、摄像头授权或通道切换。点击可查看完整原图。*
 

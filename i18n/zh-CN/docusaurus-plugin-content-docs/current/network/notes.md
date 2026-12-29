@@ -2,7 +2,7 @@
 
 BliKVM 的网络用于打开网页、协商媒体连接，以及访问 VPN、DDNS 和升级包等服务。先在局域网验证，再配置远程入口，避免同时更改地址、端口和路由。
 
-[![网络接口与地址](/assets/images/software-current-zh/network-zh-detail.png)](/assets/images/software-current-zh/network-zh.png)
+[![网络接口与地址](/assets/images/software-current-zh/network-zh-detail.png)](/assets/images/software-current-zh/network-zh.webp)
 
 *Demo 截图：仅展示界面和模拟状态，未执行设备配置、摄像头授权或通道切换。点击可查看完整原图。*
 

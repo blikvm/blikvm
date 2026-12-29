@@ -66,8 +66,8 @@ BliKVM v1是一款生产就绪、即插即用的 KVM-over-IP 设备，为专业�
 
 **3.** 根据下图接口定义所示，连接被控电脑到BliKVM上:
 
-<a href={useBaseUrl('/assets/images/blikcm-cm4-interface.png')} target="_blank">
-  <img src={useBaseUrl('/assets/images/blikcm-cm4-interface.png')} alt="示例图" width="50%" />
+<a href={useBaseUrl('/assets/images/blikcm-cm4-interface.webp')} target="_blank">
+  <img loading="lazy" src={useBaseUrl('/assets/images/blikcm-cm4-interface.webp')} alt="示例图" width="50%" />
 </a>
 
 * HDMI IN和otg接口必须和被控电脑连接，ATX是可选项。建议在BLIKVM和被控电脑之间最好不要有USB扩展坞，因为在UEFI或BIOS阶段，可能检测不到扩展坞。
@@ -76,21 +76,21 @@ BliKVM CM4版本最高支持1080P60Hz的输入。
 * 通过Ethernet将BliKVM连接到网络，通过PWR IN端口工供电。
 
 **4.** **ATX电源控制连接**
-<img  src={useBaseUrl('/assets/images/BLKVM-CM4/ATX-interface.png')} />
+<img loading="lazy"  src={useBaseUrl('/assets/images/BLKVM-CM4/ATX-interface.webp')} />
 
 为了管理被控计算机的电源，你需要将CN-ATX端口和被控电脑连接。你可以使用提供的ATX线缆(60厘米)或者杜邦线连接到被控电脑的主板上。
 
-<img src={useBaseUrl('/assets/images/BLKVM-CM4/atx-cable-computer.png')}  />
+<img loading="lazy" src={useBaseUrl('/assets/images/BLKVM-CM4/atx-cable-computer.webp')}  />
 
 :::warning "为了兼容网口形式的ATX控制板，v1有专门的ATX扩展包，方便客户直接通过网线和安装到机箱挡板的ATX板连接。"
-    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx01.jpg')} target="_blank">
-        <img src={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx01.jpg')} alt="pic" width="50%" />
+    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx01.webp')} target="_blank">
+        <img loading="lazy" src={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx01.webp')} alt="pic" width="50%" />
     </a>
-    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx02.jpg')} target="_blank">
-        <img src={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx02.jpg')} alt="pic" width="50%" />
+    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx02.webp')} target="_blank">
+        <img loading="lazy" src={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx02.webp')} alt="pic" width="50%" />
     </a>
-    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx03.jpg')} target="_blank">
-        <img src={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx03.jpg')} alt="pic" width="50%" />
+    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx03.webp')} target="_blank">
+        <img loading="lazy" src={useBaseUrl('/assets/images/BLKVM-CM4/v1-atx03.webp')} alt="pic" width="50%" />
     </a>
 :::
 
@@ -107,14 +107,14 @@ BliKVM CM4版本最高支持1080P60Hz的输入。
 
 :::info **Wi-Fi天线连接**
     如你的CM4有Wi-Fi功能，拆开v1的金属盒子，请将包裹中的Wi-Fi天线，安装到CM4的IPX接口，即下图中红框的接口；其中外壳安装天线位置为接口定义图中的11处。
-    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-wifi-interface.png')} target="_blank">
-        <img src={useBaseUrl('/assets/images/BLKVM-CM4/v1-wifi-interface.png')} alt="pic" width="50%" />
+    <a href={useBaseUrl('/assets/images/BLKVM-CM4/v1-wifi-interface.webp')} target="_blank">
+        <img loading="lazy" src={useBaseUrl('/assets/images/BLKVM-CM4/v1-wifi-interface.webp')} alt="pic" width="50%" />
     </a>
 :::
 
 ## **支持 1080p60hz HDMI输入**
 在V2.2版本中，这里有一个CSI通道切换器。确认切换器在4通道一侧。再其它版本中，移除了此切换器，默认4通道全部使能。
-<img src={useBaseUrl('/assets/images/BLKVM-CM4/kvm-cm4-switch.png')} />
+<img loading="lazy" src={useBaseUrl('/assets/images/BLKVM-CM4/kvm-cm4-switch.webp')} />
 
 ## 发货清单
 

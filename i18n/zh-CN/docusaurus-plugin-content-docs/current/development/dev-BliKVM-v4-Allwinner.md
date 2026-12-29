@@ -3,7 +3,7 @@ displayed_sidebar: blikvmSidebar
 ---
 
 # v4 板级硬件参考
-![主图](/assets/images/v4/Datasheet-BliKVM-v4.assets/Main.png)
+![主图](/assets/images/v4/Datasheet-BliKVM-v4.assets/Main.webp)
 
 BliKVM 是一款即插即用的生产级 KVM-over-IP 设备，为专业用户提供了**远程服务器或工作站管理**的便捷解决方案。它运行基于 Linux 的系统。通过 BliKVM，您可以轻松地**开机/关机、重启计算机、配置 UEFI/BIOS 设置，以及通过模拟的存储设备执行操作系统重装**。BliKVM 模拟键盘、鼠标和显示器，所有功能均可通过网络浏览器访问，确保流畅的用户体验。**其硬件级访问保证了对特定远程端口、协议或服务的独立性**，使其成为专业人士高度灵活且可靠的远程管理解决方案！
 

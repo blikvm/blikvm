@@ -2,7 +2,7 @@
 
 入口：**设置 → 键鼠与 USB**。BliKVM 的 USB 设备端向被控电脑模拟键盘、鼠标、存储、音频、摄像头或网卡；主机端则用于插入真实 USB 外设，方向不同。
 
-[![键鼠与 USB 设置](/assets/images/software-current-zh/hid-zh-detail.png)](/assets/images/software-current-zh/hid-zh.png)
+[![键鼠与 USB 设置](/assets/images/software-current-zh/hid-zh-detail.png)](/assets/images/software-current-zh/hid-zh.webp)
 
 *Demo 截图：仅展示界面和模拟状态，未执行设备配置、摄像头授权或通道切换。点击可查看完整原图。*
 

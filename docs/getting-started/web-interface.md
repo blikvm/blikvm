@@ -2,7 +2,7 @@
 
 The console combines the controlled computer's picture, input tools and device settings. Distinguish the two devices: **ATX actions affect the computer; a maintenance reboot restarts BliKVM**.
 
-![Demo settings groups](/assets/images/software-current/settings-en.png)
+![Demo settings groups](/assets/images/software-current/settings-en.webp)
 
 *Demo screenshot: actual menus depend on device capabilities and account permissions.*
 
