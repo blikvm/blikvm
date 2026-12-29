@@ -104,7 +104,7 @@ const config = {
         title: 'BliKVM',
         logo: {
           alt: 'BliKVM Logo',
-          src: 'img/logo.svg',
+          src: 'img/logo-128.webp',
         },
         items: [
           {

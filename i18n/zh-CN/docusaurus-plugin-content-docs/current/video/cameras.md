@@ -2,7 +2,7 @@
 
 两种摄像头方向不同，均独立于电脑 HDMI 画面。
 
-[![浏览器摄像头转发设置](/assets/images/software-current-zh/camera-zh-detail.png)](/assets/images/software-current-zh/camera-zh.png)
+[![浏览器摄像头转发设置](/assets/images/software-current-zh/camera-zh-detail.png)](/assets/images/software-current-zh/camera-zh.webp)
 
 *Demo 截图：仅展示界面和模拟状态，未执行设备配置、摄像头授权或通道切换。点击可查看完整原图。*
 

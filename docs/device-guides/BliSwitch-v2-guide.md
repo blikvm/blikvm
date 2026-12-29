@@ -2,12 +2,12 @@
 
 ## BliSwitch v2 8-port KVM+ATX switch
 
-![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/front.png)
-![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/back.png)
+![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/front.webp)
+![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/back.webp)
 The BliSwitch v2 is an 8-channel KVM+ATX switch for 8 hosts to share input and power.
 Function: 8 hosts share a keyboard, mouse, and display, with power control for all.
 Switch Method: Button or USB control. BliSwitch v2 works on its own, but for KVM-Over-IP it needs BliKVM or other KVM.
-![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/main.png)
+![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/main.webp)
 
 :::info "BliSwitchv2 Introduction"
     <iframe style={{width: '100%', maxWidth: '100%', aspectRatio: '16 / 9', height: 'auto'}} width="560" height="315" src="https://www.youtube.com/embed/BipzzTIIIQg?si=8Ygw3gYhE-Sgm6mF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -25,7 +25,7 @@ Switch Method: Button or USB control. BliSwitch v2 works on its own, but for KVM
 
 ## **Port Definition**
 
-![Interface](/assets/images/Product-Datasheet-BliSwitch-v2.assets/interface-en.png)
+![Interface](/assets/images/Product-Datasheet-BliSwitch-v2.assets/interface-en.webp)
 
 ## **Product Parameters**
 
@@ -60,11 +60,11 @@ After wiring, open **Settings → KVM Switch** to select device, control port an
 Current BliKVM software does not require PiKVM YAML or old-service restarts. Do not infer a fixed control port from USB insertion order.
 
 ## **Connection Reference**
-![connect](/assets/images/Product-Datasheet-BliSwitch-v2.assets/connect.png)
+![connect](/assets/images/Product-Datasheet-BliSwitch-v2.assets/connect.webp)
 
 ## **Dimensions**
 
-![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/Dimensions.png)
+![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/Dimensions.webp)
 
 
 ## **Shipping List**
@@ -83,7 +83,7 @@ Current BliKVM software does not require PiKVM YAML or old-service restarts. Do 
 | Rubber pads             | 4        |         |
 | M2.5x5 countersunk screws | 10     |         |
 
-![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/packlist-removebg-preview.png)
+![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/packlist-removebg-preview.webp)
 
 ## **Buy link**
 

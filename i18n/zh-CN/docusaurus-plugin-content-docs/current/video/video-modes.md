@@ -6,7 +6,7 @@ BliKVM 采集被控电脑的 HDMI 画面，再传输到浏览器。**编码格�
 
 进入**设置 → 视频与摄像头 → HDMI 视频 → 高级设置**，修改前先记住当前模式。
 
-[![Demo 中的 HDMI 视频设置](/assets/images/software-current/video-zh-detail.png)](/assets/images/software-current/video-zh.png)
+[![Demo 中的 HDMI 视频设置](/assets/images/software-current/video-zh-detail.png)](/assets/images/software-current/video-zh.webp)
 
 *Demo 截图：模拟设置不代表某款实机已经支持相应编码或达到某个性能指标。*
 

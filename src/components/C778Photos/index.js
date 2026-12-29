@@ -1,6 +1,6 @@
 import React from 'react';
-import front from '@site/static/assets/images/c778/c778-front-cutout-v1.png';
-import back from '@site/static/assets/images/c778/c778-back-cutout-v1.png';
+import front from '@site/static/assets/images/c778/c778-front-cutout-v1.webp';
+import back from '@site/static/assets/images/c778/c778-back-cutout-v1.webp';
 import styles from './styles.module.css';
 import useSiteLanguage from '../useSiteLanguage';
 

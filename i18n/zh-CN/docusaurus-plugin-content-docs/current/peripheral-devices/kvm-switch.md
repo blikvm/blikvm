@@ -2,7 +2,7 @@
 
 入口：**设置 → KVM 切换**。需要受支持的外接切换器、控制线及 HDMI / USB 连接。切换器控制线与键鼠 USB 数据线不是同一用途。
 
-[![KVM 切换设置](/assets/images/software-current-zh/switch-zh-detail.png)](/assets/images/software-current-zh/switch-zh.png)
+[![KVM 切换设置](/assets/images/software-current-zh/switch-zh-detail.png)](/assets/images/software-current-zh/switch-zh.webp)
 
 *Demo 截图：仅展示界面和模拟状态，未执行设备配置、摄像头授权或通道切换。点击可查看完整原图。*
 

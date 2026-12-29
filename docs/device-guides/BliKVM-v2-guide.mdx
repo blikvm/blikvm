@@ -8,7 +8,7 @@ This page covers the model's connectors, power and wiring. For current software,
 
 ## **Introduction**
 
- <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main1.png")} alt="pic" width="50%" />
+ <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main1.webp")} alt="pic" width="50%" />
 
 BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. This product’s key features include video capture, ATX controller, PoE, OLED , UART and RTC. The card has a standard PCIe I/O bracket and a low profile PCIe  I/O bracket. The product is currently perfectly compatible with blikvm image and pikvm image.
 
@@ -54,10 +54,10 @@ BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. Thi
 ## **Specification**
 
 :::note "hardware feature list"
-    <a href={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main-define.png")} target="_blank">
-        <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main-define.png")} alt="pic" width="50%" />
+    <a href={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main-define.webp")} target="_blank">
+        <img loading="lazy" src={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main-define.webp")} alt="pic" width="50%" />
     </a>
-    <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main-back.png")} alt="pic" width="50%" />
+    <img loading="lazy" src={useBaseUrl("/assets/images/BLIKVM-PCIe/BLIKVM_PCIe_main-back.webp")} alt="pic" width="50%" />
 :::
 
 | 1 | HDMI in            | 2   | USB-PC port  |
@@ -92,7 +92,7 @@ BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. Thi
     - Connect to power control interface on the motherboard of the controlled computer with DuPont cables. It can turn on, off, and restart the controlled computer.  
     - The pin is defined on the printing of the PCIe board, **BTN** means button.  
     - According to the instructions of the computer motherboard, first find the position of the ATX function related pins on the motherboard, and then unplug the ATX ray that has been connected to the motherboard. After unplugging, the power button of the computer will lose its function. There are two rows of 8PIN pins on the PCIe board. It is unnecessary to distinguish between the two rows of pins when they are used with the same functions. One row of pins is used for KVM to control ATX-related functions, and the other row of pins is connected to the ATX DuPont head unplugged from the main board to maintain the original chassis power button function. Connect each wire according to the specific pin definitions on the motherboard and PCIe. See the following figure for the connection relationship：  
-    <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/atx-cp.png")} alt="atx-cp" />
+    <img loading="lazy" src={useBaseUrl("/assets/images/BLIKVM-PCIe/atx-cp.png")} alt="atx-cp" />
 :::
 
 :::note "**OLED Display**"
@@ -115,7 +115,7 @@ BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. Thi
     Connect the serial port to debug your Raspberry Pi CM4.  
     The uart of Raspberry Pi CM4. G for GND, T(GPIO 14) for TXD, R(GPIO 15) for RXD. 
     <a href={useBaseUrl("/assets/images/gpio/uart_gpio.jpg")} target="_blank">
-        <img src={useBaseUrl("/assets/images/gpio/uart_gpio.jpg")} alt="pic" width="50%" />
+        <img loading="lazy" src={useBaseUrl("/assets/images/gpio/uart_gpio.jpg")} alt="pic" width="50%" />
     </a>
     Connect serial cable wires to G T R connectors on the PCIe board. NOTE: black wire = Ground, whiTe = Tx, and gReen = Rx;
     For specific methods, please refer to [this document](/docs/function/serial-terminal).
@@ -123,7 +123,7 @@ BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. Thi
 
 ## **Accessories**
 
-<img src={useBaseUrl("/assets/images/BLIKVM-PCIe/accessories.png")} alt="pic" width="50%" />
+<img loading="lazy" src={useBaseUrl("/assets/images/BLIKVM-PCIe/accessories.webp")} alt="pic" width="50%" />
 :::note "**HDMI pass-through EDID emulator**"
     If the controlled computer does not output HDMI images correctly, please use this accessory. Connect the Source port to the controlled computer, connect the Sink port to the HAT. Then you can set the correct HDMI output on the controlled computer.
 :::
@@ -142,8 +142,8 @@ BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. Thi
 
 ## **Dimensions**
 
-<a href={useBaseUrl("/assets/images/BLIKVM-PCIe/dimension.png")} target="_blank">
-    <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/dimension.png")} alt="pic" width="50%" />
+<a href={useBaseUrl("/assets/images/BLIKVM-PCIe/dimension.webp")} target="_blank">
+    <img loading="lazy" src={useBaseUrl("/assets/images/BLIKVM-PCIe/dimension.webp")} alt="pic" width="50%" />
 </a>
 
 ## **Test Video**
@@ -155,7 +155,7 @@ BLIKVM PCIe is a PCIe add-in card based on Raspberry Pi CM4 for KVM Over IP. Thi
 ## **Notes**
 
 :::warning "To prevent the CM4 module from contacting the SD card holder, do not remove the insulating tape"
-    <img src={useBaseUrl("/assets/images/BLIKVM-PCIe/sd.jpg")} alt="pic" width="50%" />
+    <img loading="lazy" src={useBaseUrl("/assets/images/BLIKVM-PCIe/sd.webp")} alt="pic" width="50%" />
 :::
 
 ## **List**

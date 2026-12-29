@@ -4,7 +4,7 @@
 
 点击控制台工具栏中的**虚拟介质**进入。BliKVM 与电脑之间的 USB 数据连接及相应 USB 存储功能必须可用。账号需要虚拟介质使用权限，上传镜像还需要上传权限。
 
-[![Demo 中的虚拟介质](/assets/images/software-current/virtual-media-zh-detail.png)](/assets/images/software-current/virtual-media-zh.png)
+[![Demo 中的虚拟介质](/assets/images/software-current/virtual-media-zh-detail.png)](/assets/images/software-current/virtual-media-zh.webp)
 
 *Demo 截图：文件名、容量和挂载状态均为模拟数据，没有运行真实安装程序。*
 

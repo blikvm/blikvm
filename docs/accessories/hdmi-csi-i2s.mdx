@@ -11,7 +11,7 @@
 ## **Introduction**
 
 This module takes the incoming HDMI signal and converts it into a separate CSI signal and I2S audio signal. HDMI input supports up to 1080P60Hz. It works well on Raspberry Pi, there are three versions of this module in history (C779, C780, C790). C790 is the later version among these three legacy modules. C790 has mitigated HDMI backpowering, and also has two csi channels and four csi channels at the same time.
-![hdmi-csi-i2s](/assets/images/hdmi-csi-i2s/c790.png)
+![hdmi-csi-i2s](/assets/images/hdmi-csi-i2s/c790.webp)
 
 ## **Features**
 
@@ -33,9 +33,9 @@ This module takes the incoming HDMI signal and converts it into a separate CSI s
 :::
 
 :::note "Interface"
-    ![c790-interface](/assets/images/hdmi-csi-i2s/c790-interface.png)
+    ![c790-interface](/assets/images/hdmi-csi-i2s/c790-interface.webp)
     C790 has two CSI output interfaces. In front of C790, the CSI-2 interface is 15 pin FPC seat, spacing 1.0 mm. In back of C790, the CSI-2 interface is 22 pin FPC seat, spacing 0.5 mm.
-    ![c790-i2s-connect](/assets/images/hdmi-csi-i2s/c790-i2s-connect.png)
+    ![c790-i2s-connect](/assets/images/hdmi-csi-i2s/c790-i2s-connect.webp)
 :::
 
 :::note "Size"
@@ -43,7 +43,7 @@ This module takes the incoming HDMI signal and converts it into a separate CSI s
 :::
 
 :::note "Install C790 on Raspberry Pi for reference"
-    ![install-c790-pi4b](/assets/images/hdmi-csi-i2s/install_c790_pi4b.png)
+    ![install-c790-pi4b](/assets/images/hdmi-csi-i2s/install_c790_pi4b.webp)
 :::
 
 ### **C780**
@@ -71,16 +71,16 @@ This module takes the incoming HDMI signal and converts it into a separate CSI s
 :::
 
 :::info "Interface"
-    ![2-4](/assets/images/hdmi-csi-i2s/2-4.png)
+    ![2-4](/assets/images/hdmi-csi-i2s/2-4.webp)
     The wiring of audio part is shown in Figure.  
-    ![2-8](/assets/images/hdmi-csi-i2s/2-8.png)
+    ![2-8](/assets/images/hdmi-csi-i2s/2-8.webp)
 :::
 
 :::info "Size"
     The size of C780 is shown in the image below. There are 6 mounting holes with a diameter of 2.75mm, which are suitable for M2.5 screws.  
-    ![2-1](/assets/images/hdmi-csi-i2s/2-1.png)
+    ![2-1](/assets/images/hdmi-csi-i2s/2-1.webp)
     As shown in the image below, the user can directly fix the module on the Raspberry Pi Zero. C780 is designed to be broken, and the hole spacing before breaking can be perfectly installed with most series of Raspberry Pi.
-    ![2-2](/assets/images/hdmi-csi-i2s/2-2.png)
+    ![2-2](/assets/images/hdmi-csi-i2s/2-2.webp)
 :::
 
 ### **C779**
@@ -105,12 +105,12 @@ This module takes the incoming HDMI signal and converts it into a separate CSI s
 
 The CSI (Camera Serial Interface) interfaces C779 and C780A have 15 pins each, while the C780B interface has 22 pins. The C790 interface is unique as it supports both 15 and 22 PIN configurations.
 
-![Interface](/assets/images/hdmi-csi-i2s/interface.png)
+![Interface](/assets/images/hdmi-csi-i2s/interface.webp)
 <div style={{display: 'flex', gap: '1em', justifyContent: 'center', alignItems: 'center'}}>
-    <img src="/assets/images/hdmi-csi-i2s/c779-1thpin.png" alt="C779 1th pin" style={{width: '50%'}} />
-    <img src="/assets/images/hdmi-csi-i2s/c790-15-1thpin.png" alt="C790 15th pin" style={{width: '50%'}} />
+    <img loading="lazy" src="/assets/images/hdmi-csi-i2s/c779-1thpin.webp" alt="C779 1th pin" style={{width: '50%'}} />
+    <img loading="lazy" src="/assets/images/hdmi-csi-i2s/c790-15-1thpin.webp" alt="C790 15th pin" style={{width: '50%'}} />
 </div>
-<img src="/assets/images/hdmi-csi-i2s/c790-22-1thpin.png" alt="C790 22th pin" style={{width: '45%'}} />
+<img loading="lazy" src="/assets/images/hdmi-csi-i2s/c790-22-1thpin.webp" alt="C790 22th pin" style={{width: '45%'}} />
 
 ## Software integration {#software-demo}
 
@@ -125,7 +125,7 @@ When using a BliKVM image, choose a build matching the board and capture module 
 ## **Packing List**
 
 :::info "C790"
-    ![packing-list](/assets/images/hdmi-csi-i2s/c790-packing-list.png)
+    ![packing-list](/assets/images/hdmi-csi-i2s/c790-packing-list.webp)
 
 ## **Test Video**
 

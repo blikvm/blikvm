@@ -2,7 +2,7 @@
 
 ## **1. 简介**
 
-![image-20220107110102815](/assets/images/usb-splitter/usb-splitter.png)
+![image-20220107110102815](/assets/images/usb-splitter/usb-splitter.webp)
 
 该适配器允许 Raspberry Pi 4 使用 Pi USB-C 电源适配器供电，同时通过单独的 USB-C 连接访问 USB OTG 数据。
 
@@ -51,8 +51,8 @@ USB-C (RPI4) `<=>` USB-C (USB) 和 USB-C (PWR)
 ## **4. 3D 打印外壳**
 
 :::info "USB 分离器的简单卡扣式外壳。"
-    ![](/assets/images/usb-splitter/splitter_3d.png)
-    ![](/assets/images/usb-splitter/splitter_3d_case.png)
+    ![](/assets/images/usb-splitter/splitter_3d.webp)
+    ![](/assets/images/usb-splitter/splitter_3d_case.webp)
 :::
 
 [下载文件](https://www.printables.com/model/370776-usb-splitter-case-blicube-blikvm)

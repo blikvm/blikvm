@@ -6,7 +6,7 @@ BliKVM captures computer HDMI and sends it to the browser. **Encoding** (H.264, 
 
 Open **Settings → Video & Cameras → HDMI Video → Advanced Settings** and record the current mode first.
 
-[![Demo HDMI settings](/assets/images/software-current/video-en-detail.png)](/assets/images/software-current/video-en.png)
+[![Demo HDMI settings](/assets/images/software-current/video-en-detail.png)](/assets/images/software-current/video-en.webp)
 
 *Demo screenshot: simulated options do not establish hardware codec support or performance.*
 

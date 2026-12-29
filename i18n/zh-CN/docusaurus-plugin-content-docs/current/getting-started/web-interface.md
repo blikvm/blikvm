@@ -2,7 +2,7 @@
 
 控制台将被控电脑画面、输入工具和设备设置放在同一个界面中。请区分被控电脑与 BliKVM 本身：**ATX 操作影响被控电脑，维护功能中的重启影响 BliKVM**。
 
-![Demo 中的设置分组](/assets/images/software-current/settings-zh.png)
+![Demo 中的设置分组](/assets/images/software-current/settings-zh.webp)
 
 *Demo 截图：实机菜单是否可用取决于设备能力及当前账号权限。*
 

@@ -2,7 +2,7 @@
 
 ## **1. Introduction**
 
-![image-20220107110102815](/assets/images/usb-splitter/usb-splitter.png)
+![image-20220107110102815](/assets/images/usb-splitter/usb-splitter.webp)
 
 The adaptor allows the Raspberry Pi 4 to be used with a Pi USB-C power supply while allowing access to USB OTG data over a separate USB-C connection.
 
@@ -51,8 +51,8 @@ The splitter itself provides no keyboard, network or virtual-disk function. Thes
 ## **4.3D printable case**
 
 :::info "A simple snap fit case for the USB splitter."
-    ![](/assets/images/usb-splitter/splitter_3d.png)
-    ![](/assets/images/usb-splitter/splitter_3d_case.png)
+    ![](/assets/images/usb-splitter/splitter_3d.webp)
+    ![](/assets/images/usb-splitter/splitter_3d_case.webp)
 :::
 
 [Download file](https://www.printables.com/model/370776-usb-splitter-case-blicube-blikvm)

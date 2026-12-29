@@ -16,7 +16,7 @@ const exampleMessage = JSON.stringify({
 
 export default function WaferTestAutomationCase() {
   const {base, t} = useSiteLanguage();
-  const tester = useBaseUrl('/assets/images/cases/wafer-test-console.webp');
+  const tester = useBaseUrl('/assets/images/cases/wafer-test-console-2100.webp');
   const title = t('半导体晶圆测试的 AI 分析与自动化', 'AI-assisted wafer testing with BliKVM');
   const description = t(
     '采集晶圆测试画面，从现场样本学习并分析针痕检测结果，生成结构化报文，再由 BliKVM 键鼠 API 执行界面操作。',

@@ -25,18 +25,18 @@ BliKVM-Switch-V1.0 uses the same hardware solution as XH-HK4401, AG7210 HDMI swi
 :::
 
 :::info "Front and back interface diagram, the control interface in the right figure is the remote control interface.A cable with one end being USB-A and the other end being micro USB, labeled with the word "KVM," serves as the control cable. The micro USB end is connected to the control interface of the switch, while the USB-A end is connected to the USB port of the KVM."
-    ![en1](/assets/images/switch/interface-en1.png)
+    ![en1](/assets/images/switch/interface-en1.webp)
     BliKVM v4 connect to the switch example:
-    ![](/assets/images/switch/BliSwitch-v1-BliKVM-v4.png)
+    ![](/assets/images/switch/BliSwitch-v1-BliKVM-v4.webp)
     
 :::
 
 :::info "Schematic Diagram of Side Interface."
-    ![en2](/assets/images/switch/interface-en2.png)
+    ![en2](/assets/images/switch/interface-en2.webp)
 :::
 
 :::info "Equipment connection diagram."
-    ![en3](/assets/images/switch/interface-en3.png)
+    ![en3](/assets/images/switch/interface-en3.webp)
 :::
 
 

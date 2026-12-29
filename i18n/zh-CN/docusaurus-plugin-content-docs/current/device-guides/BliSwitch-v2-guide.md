@@ -3,13 +3,13 @@
 ## 8口KVM+ATX切换器
 
 
-![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/front.png)
-![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/back.png)
+![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/front.webp)
+![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/back.webp)
 
 BliSwitch v2是一款8通道KVM+ATX切换器，使8台主机共享一套键盘、鼠标和HDMI屏幕，且实现对8台主机的开关机控制。
 BliSwitch v2可以独立工作，如果需要远程通过IP通知切换，它需要搭配BliKVM或者其它KVM。
 
-![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/main.png)
+![main](/assets/images/Product-Datasheet-BliSwitch-v2.assets/main.webp)
 
 :::info "BliSwitchv2 介绍视频"
     <iframe style={{width: '100%', maxWidth: '100%', aspectRatio: '16 / 9', height: 'auto'}} src="//player.bilibili.com/player.html?isOutside=true&aid=114246314688652&bvid=BV1CnZYYDECA&cid=29136127131&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
@@ -27,7 +27,7 @@ BliSwitch v2可以独立工作，如果需要远程通过IP通知切换，它需
 
 ## **端口定义**
 
-![Interface](/assets/images/Product-Datasheet-BliSwitch-v2.assets/interface-en.png)
+![Interface](/assets/images/Product-Datasheet-BliSwitch-v2.assets/interface-en.webp)
 
 ## **产品参数**
 
@@ -62,11 +62,11 @@ BliSwitch v2可以独立工作，如果需要远程通过IP通知切换，它需
 当前软件无需写入 PiKVM YAML 或重启旧服务，不能根据 USB 插入顺序固定猜测控制端口。
 
 ## **连接参考**
-![connect](/assets/images/Product-Datasheet-BliSwitch-v2.assets/connect.png)
+![connect](/assets/images/Product-Datasheet-BliSwitch-v2.assets/connect.webp)
 
 ## **尺寸**
 
-![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/Dimensions.png)
+![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/Dimensions.webp)
 
 
 ## **发货清单**
@@ -85,7 +85,7 @@ BliSwitch v2可以独立工作，如果需要远程通过IP通知切换，它需
 | 胶垫         | 4    | |
 | M2.5x5 沉头螺钉 | 10    | |
 
-![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/packlist-removebg-preview.png)
+![Dimensions](/assets/images/Product-Datasheet-BliSwitch-v2.assets/packlist-removebg-preview.webp)
 
 ## **购买链接**
 

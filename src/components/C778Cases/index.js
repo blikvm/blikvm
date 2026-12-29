@@ -11,7 +11,7 @@ export default function C778Cases() {
   return <section id="use-cases" className={s.section}>
     <h2>{t('使用案例', 'Use cases')}</h2>
     <div className={s.grid}>{cases.map(([id, title, guide, desc]) => <article className={s.card} key={id}>
-      <Link className={s.image} to={`${base}/docs/capture/${guide}`}><img src={`${base}/assets/images/c778/c778-${id}-case-v1.png`} alt={title} loading="lazy" /></Link>
+      <Link className={s.image} to={`${base}/docs/capture/${guide}`}><img src={`/assets/images/detail/c778-${id}-case-v1-1200.webp`} alt={title} loading="lazy" /></Link>
       <div className={s.body}><h3>{title}</h3><p>{desc}</p><Link to={`${base}/docs/capture/${guide}`}>{t('查看接入指南 →', 'Read integration guide →')}</Link></div>
     </article>)}</div>
     <p className={s.note}>{t('图片基于实拍进行背景与光照处理；接线请以对应平台指南及接口定义为准。', 'Images are edited from assembly photos for background and lighting. Follow the platform guide and connector pinout when wiring.')}</p>

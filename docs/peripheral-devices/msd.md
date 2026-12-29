@@ -4,7 +4,7 @@ Virtual media presents a USB flash drive or CD/DVD to the controlled computer fo
 
 Open **Virtual Media** in the toolbar. The USB data connection and storage class must work. Media use requires media permission; uploads also need upload permission.
 
-[![Demo virtual media](/assets/images/software-current/virtual-media-en-detail.png)](/assets/images/software-current/virtual-media-en.png)
+[![Demo virtual media](/assets/images/software-current/virtual-media-en-detail.png)](/assets/images/software-current/virtual-media-en.webp)
 
 *Demo screenshot: names, capacities and mount states are simulated; no real installer was run.*
 

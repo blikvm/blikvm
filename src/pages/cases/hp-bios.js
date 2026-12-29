@@ -6,7 +6,7 @@ import styles from './hp-bios.module.css';
 
 export default function HpBiosCase() {
   const {t} = useSiteLanguage();
-  const screenshot = useBaseUrl('/assets/images/cases/hp-bios-kvm-orch.png');
+  const screenshot = useBaseUrl('/assets/images/cases/hp-bios-kvm-orch.webp');
   const title = t('基于 BliKVM 的 HP 电脑 BIOS 自动化测试', 'HP PC BIOS testing with BliKVM');
   return <Layout title={title} description={t('社区用户通过 KVM-Orch 组织 BIOS 测试、远程画面查看与截图留档的案例。', 'A community example of BIOS test orchestration, remote video and screenshot evidence with KVM-Orch.')}>
     <main className={styles.page}>

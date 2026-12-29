@@ -32,7 +32,7 @@ export function ConsoleTour() {
       <input type="radio" id={'screen-'+i} name="software-console" defaultChecked={i===0} />
       <label htmlFor={'screen-'+i}>{label}</label>
       <figure>
-        <img src={base+'/assets/images/software-story/'+file+'.png'} alt={caption} loading={i===0?'eager':'lazy'} />
+        <img src={base+'/assets/images/software-story/'+file+'.webp'} alt={caption} loading={i===0?'eager':'lazy'} />
         <figcaption>{caption}</figcaption>
       </figure>
     </React.Fragment>)}
