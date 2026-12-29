@@ -247,6 +247,9 @@ paths:
                     properties:
                       enabled:
                         type: boolean
+                      passkeys:
+                        type: boolean
+                        description: True when device sign-in is on and the page's address (the one X-KVM-Page-Origin header) is an origin the device takes passkeys on. The list of origins is not public.
   /api/v1/auth/logout-all:
     post:
       x-permission: self
@@ -357,6 +360,296 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OkResponse'
+  /api/v1/auth/passkey/register/begin:
+    post:
+      x-permission: self
+      tags: [auth]
+      summary: Start adding a passkey to the signed-in account
+      description: Browser session required, every role, on its own account. Asks for the account's password again on every call, also in the five minutes after a sign-in, and for the authenticator code when two-factor sign-in is on (a recovery code is not taken); each code is accepted once, and given back when the registration does not start. A failure counts on the sign-in's budget. Only on an origin the device takes passkeys on (see /api/v1/auth/passkey/list). At most 10 passkeys per account.
+      operationId: postPasskeyRegisterBegin
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string, format: password }
+                code: { type: string, pattern: '^[0-9]{6}$', description: Authenticator code when two-factor sign-in is on; each code is accepted once }
+      responses:
+        '200': { description: 'data.publicKey: the WebAuthn creation options for navigator.credentials.create' }
+        '400': { description: Invalid request }
+        '401': { description: '"invalid credentials" or "invalid 2fa code"' }
+        '403': { description: 'Browser session required, or "passkeys are not available on this address"' }
+        '409': { description: The account has the most passkeys it may have }
+        '413': { description: Request too large }
+        '429': { description: Too many failed attempts; wait Retry-After seconds }
+        '500': { description: The account store could not be read }
+  /api/v1/auth/passkey/register/finish:
+    post:
+      x-permission: self
+      tags: [auth]
+      summary: Finish adding a passkey
+      description: Same browser session as the begin, within 5 minutes; the challenge is used once. The new passkey stays marked unacknowledged until the owner acknowledges it.
+      operationId: postPasskeyRegisterFinish
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [credential]
+              properties:
+                name: { type: string, maxLength: 64, description: 'Shown in the passkey list; "Passkey" when empty' }
+                credential: { type: object, description: The browser's PublicKeyCredential in its JSON form }
+      responses:
+        '200': { description: 'data.id, data.name, data.rpId of the new passkey' }
+        '400': { description: '"passkey registration failed"; the reason is only in the server log' }
+        '403': { description: Browser session required }
+        '413': { description: Request too large }
+  /api/v1/auth/passkey/login/begin:
+    post:
+      security: []
+      x-permission: public
+      tags: [auth]
+      summary: Start a passkey sign-in
+      description: No account name is given; the passkey names its account. Needs exactly one Origin header naming an origin the device takes passkeys on. Pending sign-ins are limited per source address (IPv6 per /64) and in all; each lasts 5 minutes.
+      operationId: postPasskeyLoginBegin
+      responses:
+        '200': { description: 'data.publicKey: the WebAuthn request options for navigator.credentials.get' }
+        '403': { description: '"passkeys are not available on this address", also while device sign-in is off' }
+        '413': { description: Request too large }
+        '429': { description: Too many passkey sign-ins pending; wait Retry-After seconds }
+        '503': { description: Factory reset pending }
+  /api/v1/auth/passkey/login/finish:
+    post:
+      security: []
+      x-permission: public
+      tags: [auth]
+      summary: Finish a passkey sign-in and create a browser session
+      description: No code is asked; the passkey verifies the user. Failed passkey sign-ins count per source address on their own budget, apart from the password sign-in's. Refused sign-ins are in the audit log, grouped when many come at once.
+      operationId: postPasskeyLoginFinish
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [credential]
+              properties:
+                credential: { type: object, description: The browser's PublicKeyCredential in its JSON form }
+                rememberDevice: { type: boolean }
+      responses:
+        '200': { description: 'Session cookie set; data.user, data.expiresAt, data.rememberDevice' }
+        '401': { description: '"passkey sign-in failed", the same text for every reason' }
+        '403': { description: Device sign-in is off }
+        '413': { description: Request too large }
+        '429': { description: Too many failed passkey sign-ins from this address; wait Retry-After seconds }
+        '503': { description: Factory reset pending }
+  /api/v1/auth/passkey/list:
+    get:
+      x-permission: self
+      tags: [auth]
+      summary: List the signed-in account's passkeys
+      description: Browser session required. data.origins are the origins where passkeys can be made and used on this device; only the signed-in owner sees them.
+      operationId: getPasskeyList
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: The account's passkeys
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      passkeys: { type: array, items: { $ref: '#/components/schemas/Passkey' } }
+                      origins: { type: array, items: { type: string }, example: ['https://kvm.local'] }
+        '403': { description: Browser session required }
+  /api/v1/auth/passkey/acknowledge:
+    post:
+      x-permission: self
+      tags: [auth]
+      summary: Acknowledge a new passkey of the signed-in account
+      description: Clears the passkey's unacknowledged mark; nothing else clears it, a sign-in neither. Refused from a session that signed in with that same passkey.
+      operationId: postPasskeyAcknowledge
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id: { type: string, description: The passkey's id from the list }
+      responses:
+        '200': { description: Acknowledged }
+        '400': { description: Invalid body or invalid JSON }
+        '401': { description: Not signed in }
+        '403': { description: 'Browser session required, or the session signed in with this passkey' }
+        '404': { description: No such passkey on this account }
+        '413': { description: Request too large (over 4 KiB) }
+        '500': { description: The passkeys could not be read or written }
+  /api/v1/auth/passkey/names:
+    get:
+      x-permission: security.manage
+      tags: [auth]
+      summary: List the origins an administrator added for passkeys
+      description: Administrator browser session required; an API token is refused, as for the SSH keys. The origins added beside the names the device knows for itself (its certificate's names, its .local name, KVM_PUBLIC_ORIGIN), in normal form. The full list where passkeys work is data.origins of /api/v1/auth/passkey/list.
+      operationId: getPasskeyNames
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: The added origins; an empty list when there are none
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      origins: { type: array, items: { type: string }, example: ['https://kvm.example.net'] }
+        '401': { description: Not signed in }
+        '403': { description: 'code admin_session_required: an administrator browser session is needed' }
+        '405': { description: Method not allowed; Allow lists GET and PUT }
+        '500': { description: The names file could not be read }
+    put:
+      x-permission: security.manage
+      tags: [auth]
+      summary: Replace the origins an administrator added for passkeys
+      description: Administrator browser session required; an API token is refused, as for the SSH keys. Confirm it is you, as for the other lasting-access changes - no password in the five minutes after a sign-in or a confirmed change; after them the password, and the code when two-factor sign-in is on. Replaces the whole list. Each origin is https with a DNS name of two labels or more (not localhost, a wildcard or an IP address) and a port only when it is not 443; case, a trailing slash and port 443 are forgiven and saved in normal form. At most 16 distinct origins. Any refused entry refuses the whole list and nothing changes. Removing an origin leaves the passkeys made on it stored but unusable, a sign-in begun on it before the removal included; adding it again makes them work again. Each change is in the audit log with the old and the new list.
+      operationId: putPasskeyNames
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [origins]
+              additionalProperties: false
+              properties:
+                origins: { type: array, items: { type: string }, description: 'At most 16 distinct origins, counted in normal form; a duplicate counts once', example: ['https://kvm.example.net', 'https://kvm.example.org:8443'] }
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in administrator (confirm it is you). Required once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in administrator. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
+      responses:
+        '200':
+          description: Saved; the new list in normal form, as GET answers it
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      origins: { type: array, items: { type: string } }
+        '400': { description: 'Invalid request, "not a passkey origin" or "too many added origins"; nothing changed' }
+        '401': { description: 'code reauth_failed ("invalid credentials") or reauth_code ("invalid 2fa code")' }
+        '403': { description: 'code admin_session_required, or code reauth_required (password needed) or reauth_unavailable' }
+        '405': { description: Method not allowed; Allow lists GET and PUT }
+        '409': { description: 'code reauth_account_changed: the account changed since this session signed in' }
+        '413': { description: Request too large (over 8 KiB) }
+        '429': { description: Too many failed attempts; wait Retry-After seconds }
+        '500': { description: The names file could not be written }
+  /api/v1/auth/passkey/{id}:
+    delete:
+      x-permission: self
+      tags: [auth]
+      summary: Remove one of the signed-in account's passkeys
+      description: Browser session required. Confirm it is you, as for the other lasting-access changes - no password in the five minutes after a sign-in (a passkey sign-in too) or a confirmed change; after them the password, and the code when two-factor sign-in is on. A confirmed removal starts the five minutes again. Ends the sessions that signed in with this passkey, and only those.
+      operationId: deletePasskey
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currentPassword: { type: string, format: password, writeOnly: true, description: Own password of the signed-in account (confirm it is you). Required once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: Authenticator code of the signed-in account. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
+      responses:
+        '200': { description: Removed }
+        '400': { description: Invalid body or invalid JSON }
+        '401': { description: 'Not signed in, or code reauth_failed ("invalid credentials") or reauth_code ("invalid 2fa code")' }
+        '403': { description: 'Browser session required, or code reauth_required (password needed) or reauth_unavailable' }
+        '404': { description: No such passkey on this account }
+        '409': { description: 'code reauth_account_changed: the account changed since this session signed in' }
+        '413': { description: Request too large (over 4 KiB) }
+        '429': { description: Too many failed attempts; wait Retry-After seconds }
+        '500': { description: 'The account store could not be read or written ("auth failed" or "passkey removal failed")' }
+  /api/v1/auth/user/passkeys:
+    get:
+      x-permission: accounts.manage
+      tags: [account]
+      summary: List another account's passkeys
+      operationId: getUserPasskeys
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: username
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: The account's passkeys
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      passkeys: { type: array, items: { $ref: '#/components/schemas/Passkey' } }
+        '403': { description: 'accounts.manage required, or "account exceeds caller permissions": the account holds a permission the caller lacks (as for the account changes)' }
+        '404': { description: No such account }
+    delete:
+      x-permission: accounts.manage
+      tags: [account]
+      summary: Remove a passkey of another account
+      description: From a browser session the administrator confirms it is them, as for the other lasting-access changes - no password in the five minutes after a sign-in or a confirmed change; after them the administrator's own password, and the code when two-factor sign-in is on. An API token with accounts.manage removes without them. Ends the sessions that signed in with this passkey, and only those.
+      operationId: deleteUserPasskey
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, id]
+              properties:
+                username: { type: string }
+                id: { type: string, description: The passkey's id from the list }
+                currentPassword: { type: string, format: password, writeOnly: true, description: The administrator's own password (confirm it is you); not sent with an API token. Required once five minutes have passed since login or the last successful confirmation. Refused without it (403 reauth_required) or when wrong (401 reauth_failed). }
+                code: { type: string, pattern: '^[0-9]{6}$', writeOnly: true, description: The administrator's own authenticator code. Needed only when confirmation is due and 2FA is on (401 reauth_code); each code is accepted once. }
+      responses:
+        '200': { description: Removed }
+        '400': { description: Invalid body or invalid JSON }
+        '401': { description: 'Not signed in, or code reauth_failed ("invalid credentials") or reauth_code ("invalid 2fa code")' }
+        '403': { description: 'accounts.manage or an account session required, or code reauth_required (password needed) or reauth_unavailable, or "account exceeds caller permissions": the account holds a permission the caller lacks (as for the account changes)' }
+        '404': { description: No such account or passkey }
+        '409': { description: 'code reauth_account_changed: the account changed since this session signed in' }
+        '413': { description: Request too large (over 4 KiB) }
+        '429': { description: Too many failed attempts; wait Retry-After seconds }
+        '500': { description: 'The account store could not be read or written ("auth failed" or "passkey removal failed")' }
   /api/v1/mic:
     get:
       x-permission: audio.send
@@ -2292,7 +2585,7 @@ paths:
       x-permission: media.use
       tags: [msd]
       summary: Connect a whole USB drive to the computer
-      description: Connects the drive read-only. readOnly false is refused (code writing_unavailable). A restart of the server or of the device disconnects the drive, and the previous image comes back.
+      description: Connects the drive read-only. readOnly false is refused (code writing_unavailable). A restart of the server alone leaves the drive connected. A restart of the device disconnects it, and the previous image comes back.
       operationId: postMsdPassthroughConnect
       security:
         - bearerAuth: []
@@ -2396,10 +2689,19 @@ paths:
       x-permission: media.use
       tags: [msd]
       summary: Clear the notice about the last USB drive
-      description: Clears the notice. The connected drive is not changed.
+      description: Clears the notice. The connected drive is not changed. With code and time only the notice that has both is cleared, so that a newer one stays.
       operationId: postMsdPassthroughDismiss
       security:
         - bearerAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code: { type: string, description: code of the notice that the user saw }
+                time: { type: integer, format: int64, description: time of that notice }
       responses:
         '200':
           description: The drives, the connected drive and the last notice
@@ -8656,6 +8958,16 @@ components:
             confirmationSeconds: { type: integer, minimum: 0, maximum: 300, description: Seconds remaining in the fixed browser confirmation window. }
             mustChangePassword: { type: boolean, description: 'The account must change the default password before any other request.' }
             firstSetup: { type: boolean, description: 'True on a new or reset device until somebody has seen the setup wizard. Always false for an account that may not change the device.' }
+            unacknowledgedPasskeys:
+              type: array
+              description: New passkeys of this account that the owner has not acknowledged yet
+              items:
+                type: object
+                properties:
+                  id: { type: string }
+                  name: { type: string }
+                  createdAt: { type: string, format: date-time }
+                  createdFrom: { type: string, description: Source address of the registration }
             username:
               type: string
             exp:
@@ -8664,6 +8976,16 @@ components:
             iat:
               type: integer
               format: int64
+    Passkey:
+      type: object
+      properties:
+        id: { type: string, description: Credential ID, unpadded base64url }
+        name: { type: string }
+        rpId: { type: string, description: The name the passkey was made for }
+        createdAt: { type: string, format: date-time }
+        createdFrom: { type: string, description: Source address of the registration }
+        lastUsedAt: { type: string, format: date-time, description: Left out when never used }
+        unacknowledged: { type: boolean }
     ApiTokenCreateRequest:
       type: object
       required: [name]
@@ -9708,11 +10030,11 @@ components:
           properties:
             code:
               type: string
-              enum: [can_unplug, unplugged, dropped]
-              description: 'can_unplug: disconnected or ejected; unplugged: pulled while it was connected; dropped: the drive could not be connected again after a change of the USB settings'
+              enum: [can_unplug, unplugged, server_restarted, dropped]
+              description: 'can_unplug: disconnected or ejected; unplugged: pulled while it was connected; server_restarted: the server restarted and the drive is no longer connected; dropped: the drive could not be connected again after a change of the USB settings'
             drive: { type: string, description: vendor and model }
             time: { type: integer, format: int64, description: Unix seconds }
-            usbFailed: { type: boolean, description: 'present and true when the USB connection to the computer could not be restarted after a disconnect, an eject or an unplugged drive; the keyboard, mouse and previous image can be missing' }
+            usbFailed: { type: boolean, description: 'present and true when the USB connection to the computer could not be restarted after a disconnect, an eject, an unplugged drive or a server start; the keyboard, mouse and previous image can be missing' }
 
     MsdStore:
       type: object
