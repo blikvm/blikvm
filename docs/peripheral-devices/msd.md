@@ -44,6 +44,66 @@ On development builds with the flash drive file manager, safely eject the drive 
 
 If the disk appears but copying is unusually slow, check the [USB link speed](./usb.md).
 
+## Open the drive from your own computer (WebDAV)
+
+In BliKVM 3.1.4 and later, your own computer can open the Virtual USB Drive as a network folder. You can copy, rename and delete files without the browser. The network folder is paused while the drive is connected to the controlled computer.
+
+Before you start:
+
+- Create the Virtual USB Drive.
+- Open BliKVM at its own address with `https://`.
+- Keep **Device sign-in** on. An administrator turns the network folder on; other users need device configuration permission.
+
+### Set up
+
+1. Open **Virtual Media → Virtual USB Drive**. If the drive is connected to the controlled computer, eject it there, then select **Disconnect from Host**.
+2. Turn on **Network access**. The status shows **Available**.
+3. Select your system under **Your computer** and copy the address.
+4. Select **Create password** and copy the password. It is shown only once and works for 90 days. Your account password does not work here.
+5. Open the address on your computer and sign in with the username and password shown on the page:
+
+| System | Steps |
+| --- | --- |
+| Linux (GNOME) | In **Files**, open **Other Locations** or **Network**. Paste the `davs://` address under **Connect to Server**. |
+| macOS | In **Finder**, press **Command + K**, paste the `https://` address and select **Connect**. Choose **Registered User**. |
+| Windows | Add the `https://` address to a WebDAV app, or use File Explorer as described below. |
+
+If your computer shows a certificate warning, turn on local discovery in **Settings → Network → Network Details**. Then select **Download certificate** on the Virtual USB Drive page, install the certificate on your computer and use the `.local` address. An administrator must download the certificate.
+
+### Windows File Explorer
+
+1. Install the BliKVM certificate under **Trusted Root Certification Authorities**.
+2. Start the **WebClient** service.
+3. In File Explorer, open **This PC**, select **Map network drive** and enter the `https://` address.
+
+Windows [limits WebClient file transfers to 50 MB by default](https://learn.microsoft.com/en-us/iis/publish/using-webdav/using-the-webdav-redirector). For larger files, use a WebDAV app or increase `FileSizeLimitInBytes` and restart the service.
+
+### Check that it works
+
+1. Copy a small text file to the network folder. It must also appear in the file list of the Virtual USB Drive in BliKVM; refresh the list if necessary.
+2. Copy the file back to your computer and open it.
+3. Close the network folder. In BliKVM, select **Connect to Host**. The file must be on the USB disk of the controlled computer.
+4. Eject the disk on the controlled computer, then select **Disconnect from Host**. The network folder is available again.
+
+On Linux or macOS you can also check the connection in a terminal. Replace the username, the address and the path of the downloaded certificate. `curl` asks for the network drive password:
+
+```sh
+curl -sS -o /dev/null -w '%{http_code}\n' --cacert blikvm-local-ca.crt \
+  -u YOUR_USERNAME -X PROPFIND -H 'Depth: 1' \
+  https://YOUR_DEVICE.local/drive/
+```
+
+| Result | Meaning |
+| --- | --- |
+| `207` | The network folder works. |
+| `401` | The username or the network drive password is wrong, expired or revoked. |
+| `403` | This account does not have device configuration permission. |
+| `404` | **Network access** or **Device sign-in** is off. |
+| `429` | Too many failed sign-ins. Wait, then try again. |
+| `503` | The drive is connected to the controlled computer, is in use, or does not exist. |
+
+One file can be at most 4 GB, a limit of the FAT32 format. If the page shows **Read-only**, follow the instruction beside it. To stop access for one computer, revoke its password in **Account Management → My API tokens**.
+
 ## Disconnect safely
 
 Finish writes and safely eject writable media on the computer before disconnecting on BliKVM. Do not delete, replace or disconnect an image during installation or disk writes. Delete stored files only after confirming the computer no longer uses them.
