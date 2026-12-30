@@ -50,17 +50,19 @@ In BliKVM 3.1.4 and later, your own computer can open the Virtual USB Drive as a
 
 Before you start:
 
-- Create the Virtual USB Drive.
+- In **Virtual Media → Virtual USB Drive**, set the capacity and select **Create Virtual USB Drive**.
 - Open BliKVM at its own address with `https://`.
-- Keep **Device sign-in** on. An administrator turns the network folder on; other users need device configuration permission.
+- Keep **Device sign-in** on. Only administrators can turn on and use the network folder.
 
 ### Set up
 
 1. Open **Virtual Media → Virtual USB Drive**. If the drive is connected to the controlled computer, eject it there, then select **Disconnect from Host**.
 2. Turn on **Network access**. The status shows **Available**.
-3. Select your system under **Your computer** and copy the address.
-4. Select **Create password** and copy the password. It is shown only once and works for 90 days. Your account password does not work here.
-5. Open the address on your computer and sign in with the username and password shown on the page:
+3. Select your system under **Your computer**.
+4. If the page asks **Confirm it is you**, enter your BliKVM account password and, if the page asks for it, the one-time password. Select **Create password** and save the password in a safe place. It is shown only once. It works for 90 days, or until you change your account password or two-factor authentication. Your account password does not work here.
+5. Copy the address, open it on your computer and sign in with the username and password shown on the page:
+
+![Network access is on, with the steps for Windows](/assets/images/software-current/virtual-media-network-access.png)
 
 | System | Steps |
 | --- | --- |
@@ -68,15 +70,25 @@ Before you start:
 | macOS | In **Finder**, press **Command + K**, paste the `https://` address and select **Connect**. Choose **Registered User**. |
 | Windows | Add the `https://` address to a WebDAV app, or use File Explorer as described below. |
 
-If your computer shows a certificate warning, turn on local discovery in **Settings → Network → Network Details**. Then select **Download certificate** on the Virtual USB Drive page, install the certificate on your computer and use the `.local` address. An administrator must download the certificate.
+If your computer shows a certificate warning, turn on local discovery in **Settings → Network → Network Details**. Then select **Download certificate** on the Virtual USB Drive page, install the certificate on your computer and use the `.local` address. The `.local` address works only on the same local network. If it does not open, try the address under **It does not connect**.
+
+Some file managers show an empty folder without an error when the sign-in fails. Sign in again with the network drive password, not with your account password.
 
 ### Windows File Explorer
 
-1. Install the BliKVM certificate under **Trusted Root Certification Authorities**.
-2. Start the **WebClient** service.
-3. In File Explorer, open **This PC**, select **Map network drive** and enter the `https://` address.
+Steps 1 and 2 need administrator rights in Windows.
 
-Windows [limits WebClient file transfers to 50 MB by default](https://learn.microsoft.com/en-us/iis/publish/using-webdav/using-the-webdav-redirector). For larger files, use a WebDAV app or increase `FileSizeLimitInBytes` and restart the service.
+1. Turn on local discovery in **Settings → Network → Network Details**. On the Virtual USB Drive page, select **Download certificate**. Open the file and install it for **Local Machine** under **Trusted Root Certification Authorities**.
+2. Start the **WebClient** service in the Windows **Services** app.
+3. In File Explorer, open **This PC**, select **Map network drive**, enter the `.local` address from the Virtual USB Drive page and select **Finish**.
+
+   ![The address in the Map Network Drive window](/assets/images/software-current/virtual-media-windows-map-drive.png)
+
+4. Sign in with the username and the network drive password. The drive opens like any other folder.
+
+   ![The network drive in File Explorer](/assets/images/software-current/virtual-media-windows-open-drive.png)
+
+Windows [limits WebClient file transfers to 50 MB by default](https://learn.microsoft.com/en-us/iis/publish/using-webdav/using-the-webdav-redirector). If you copy a larger file from the drive to your computer, Windows reports that the file size exceeds the limit allowed. For larger files, use the download button in the file list of the Virtual USB Drive in BliKVM, or use a WebDAV app. You can also increase `FileSizeLimitInBytes` in the registry under `HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters` and restart the service.
 
 ### Check that it works
 
@@ -96,8 +108,9 @@ curl -sS -o /dev/null -w '%{http_code}\n' --cacert blikvm-local-ca.crt \
 | Result | Meaning |
 | --- | --- |
 | `207` | The network folder works. |
+| `000` | No connection. Read the error line: the address was not found, or the certificate does not match. |
 | `401` | The username or the network drive password is wrong, expired or revoked. |
-| `403` | This account does not have device configuration permission. |
+| `403` | **IP Access Rules** block this computer, or the command was sent without `Depth: 1`. |
 | `404` | **Network access** or **Device sign-in** is off. |
 | `429` | Too many failed sign-ins. Wait, then try again. |
 | `503` | The drive is connected to the controlled computer, is in use, or does not exist. |
