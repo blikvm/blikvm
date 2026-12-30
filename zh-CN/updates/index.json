@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T10:31:37.053Z",
+  "generatedAt": "2026-12-30T10:35:33.478Z",
   "targets": {
     "bcm2711": {
       "stable": {
@@ -10,7 +10,8 @@
           "artifact": {
             "name": "blikvm-v1-v2-v3-app-3.1.4.tar.gz",
             "size": 41873897,
-            "sha256": "25e935018fe5d6b01379b2abef4711db269279fee66e04f6d5bb81bd6c4e013a"
+            "sha256": "25e935018fe5d6b01379b2abef4711db269279fee66e04f6d5bb81bd6c4e013a",
+            "atomgit": true
           }
         },
         "system": {
@@ -19,7 +20,8 @@
           "artifact": {
             "name": "blikvm-v1-v2-v3-system-3.1.4.raucb",
             "size": 121461297,
-            "sha256": "a19b035b453c2d268fa28cd65df1e1f6589b80321365d659eb0854d6ba9a769e"
+            "sha256": "a19b035b453c2d268fa28cd65df1e1f6589b80321365d659eb0854d6ba9a769e",
+            "atomgit": true
           }
         }
       },
@@ -56,7 +58,8 @@
           "artifact": {
             "name": "blikvm-v4-app-3.1.4.tar.gz",
             "size": 39624838,
-            "sha256": "d7b15930c2e32c7c59f39000200f06722bce19f9d7dde255b76da0a9252168a2"
+            "sha256": "d7b15930c2e32c7c59f39000200f06722bce19f9d7dde255b76da0a9252168a2",
+            "atomgit": true
           }
         },
         "system": {
@@ -65,7 +68,8 @@
           "artifact": {
             "name": "blikvm-v4-system-3.1.4.raucb",
             "size": 116479925,
-            "sha256": "7ce45095c4dbeba3f77ce566348472e39c6474fd66c1476072323d22fcebf01b"
+            "sha256": "7ce45095c4dbeba3f77ce566348472e39c6474fd66c1476072323d22fcebf01b",
+            "atomgit": true
           }
         }
       },
@@ -102,7 +106,8 @@
           "artifact": {
             "name": "blikvm-rv1126b-tc358743-app-3.1.4.tar.gz",
             "size": 39465241,
-            "sha256": "8505f164bc845aac8cfa77f92a15b865ebe2d3e58b5ecdc610feaa8f48487294"
+            "sha256": "8505f164bc845aac8cfa77f92a15b865ebe2d3e58b5ecdc610feaa8f48487294",
+            "atomgit": true
           }
         },
         "system": null
@@ -131,7 +136,8 @@
           "artifact": {
             "name": "blikvm-rv1126b-tc358743-system-3.1.4.raucb",
             "size": 95233973,
-            "sha256": "acfa4a8da79f17391d8077e00d3cdc52ee72c00011237944a540db182f188ca8"
+            "sha256": "acfa4a8da79f17391d8077e00d3cdc52ee72c00011237944a540db182f188ca8",
+            "atomgit": true
           }
         }
       },
