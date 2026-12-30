@@ -60,23 +60,17 @@ BliKVM 根据被控电脑的读取请求分段读取 ISO，以只读光盘的形
 2. 开启**网络访问**，状态显示为**可用**。
 3. 在**您的电脑**处选择系统。
 4. 如果页面显示**确认是您本人**，请输入您的 BliKVM 账户密码；如有要求，还需输入一次性密码。点击**创建密码**，并将密码保存在安全的地方。密码只显示一次，有效期 90 天；更改账户密码或两步验证设置后会提前失效。账户密码在这里无效。
-5. 复制地址，在电脑上打开，使用页面显示的用户名和密码登录：
+5. 复制地址，然后按下文中适用于您电脑的步骤操作：Windows、Mac 或 Linux。
 
 ![已开启网络访问，并显示 Windows 的步骤](/assets/images/software-current/virtual-media-network-access.png)
-
-| 系统 | 步骤 |
-| --- | --- |
-| Linux（GNOME） | 在“文件”中打开**其他位置**或**网络**，在**连接到服务器**处粘贴 `davs://` 地址。 |
-| macOS | 在**访达**中按 **Command + K**，粘贴 `https://` 地址，点按**连接**，然后选择**注册用户**。 |
-| Windows | 在 WebDAV 应用中添加 `https://` 地址，或按下文使用文件资源管理器。 |
 
 如果电脑出现证书警告，请在**设置 → 网络 → 网络详情**中开启局域网发现，然后在虚拟 U 盘页面点击**下载证书**，将证书安装到电脑上，并使用 `.local` 地址。`.local` 地址仅在同一局域网内有效。如果无法打开，请尝试**无法连接**下显示的地址。
 
 登录失败时，某些文件管理器只显示空文件夹，不提示错误。请使用网络驱动器密码重新登录，不要使用账户密码。
 
-### Windows 文件资源管理器
+### 如果您使用 Windows
 
-第 1 步和第 2 步需要 Windows 管理员权限。
+请按以下步骤使用文件资源管理器，或在 WebDAV 应用中添加 `https://` 地址。第 1 步和第 2 步需要 Windows 管理员权限。
 
 1. 在**设置 → 网络 → 网络详情**中开启局域网发现，在虚拟 U 盘页面点击**下载证书**。打开该文件，将证书安装到**本地计算机**的**受信任的根证书颁发机构**。
 2. 在 Windows 的**服务**应用中启动 **WebClient** 服务。
@@ -89,6 +83,29 @@ BliKVM 根据被控电脑的读取请求分段读取 ISO，以只读光盘的形
    ![文件资源管理器中的网络驱动器](/assets/images/software-current/virtual-media-windows-open-drive.png)
 
 Windows [默认将 WebClient 的文件传输限制为 50 MB](https://learn.microsoft.com/en-us/iis/publish/using-webdav/using-the-webdav-redirector)。从该驱动器向电脑复制更大的文件时，Windows 会提示文件大小超出允许的限制。传输更大的文件时，请在 BliKVM 的虚拟 U 盘文件列表中使用下载按钮，或使用 WebDAV 应用。也可以在注册表 `HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters` 中调高 `FileSizeLimitInBytes`，然后重启该服务。
+
+### 如果您使用 Mac
+
+1. 打开**访达**，按 **Command + K**。
+2. 粘贴 `https://` 地址，点按**连接**。
+3. 选择**注册用户**，使用用户名和网络驱动器密码登录。
+
+### 如果您使用 Linux
+
+**GNOME**
+
+1. 打开“文件”，进入**其他位置**或**网络**。
+2. 在**连接到服务器**处粘贴 `davs://` 地址并连接。
+3. 使用用户名和网络驱动器密码登录。
+
+**Raspberry Pi OS**
+
+1. 打开文件管理器，将地址栏中的内容替换为 `davs://` 地址，然后按 **Enter**。
+2. 如果出现 **Identity Verification Failed**，请确认该地址是您的 BliKVM 的地址。仅在您信任的网络中选择 **Yes**。
+
+   ![Raspberry Pi OS 上的证书警告](/assets/images/software-current/virtual-media-linux-certificate.png)
+
+3. 输入用户名和网络驱动器密码，然后点击 **Connect**。
 
 ### 检查是否正常工作
 

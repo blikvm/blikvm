@@ -60,23 +60,17 @@ Before you start:
 2. Turn on **Network access**. The status shows **Available**.
 3. Select your system under **Your computer**.
 4. If the page asks **Confirm it is you**, enter your BliKVM account password and, if the page asks for it, the one-time password. Select **Create password** and save the password in a safe place. It is shown only once. It works for 90 days, or until you change your account password or two-factor authentication. Your account password does not work here.
-5. Copy the address, open it on your computer and sign in with the username and password shown on the page:
+5. Copy the address and follow the steps for your computer below: Windows, Mac or Linux.
 
 ![Network access is on, with the steps for Windows](/assets/images/software-current/virtual-media-network-access.png)
-
-| System | Steps |
-| --- | --- |
-| Linux (GNOME) | In **Files**, open **Other Locations** or **Network**. Paste the `davs://` address under **Connect to Server**. |
-| macOS | In **Finder**, press **Command + K**, paste the `https://` address and select **Connect**. Choose **Registered User**. |
-| Windows | Add the `https://` address to a WebDAV app, or use File Explorer as described below. |
 
 If your computer shows a certificate warning, turn on local discovery in **Settings → Network → Network Details**. Then select **Download certificate** on the Virtual USB Drive page, install the certificate on your computer and use the `.local` address. The `.local` address works only on the same local network. If it does not open, try the address under **It does not connect**.
 
 Some file managers show an empty folder without an error when the sign-in fails. Sign in again with the network drive password, not with your account password.
 
-### Windows File Explorer
+### If you have Windows
 
-Steps 1 and 2 need administrator rights in Windows.
+Use File Explorer as follows, or add the `https://` address to a WebDAV app. Steps 1 and 2 need administrator rights in Windows.
 
 1. Turn on local discovery in **Settings → Network → Network Details**. On the Virtual USB Drive page, select **Download certificate**. Open the file and install it for **Local Machine** under **Trusted Root Certification Authorities**.
 2. Start the **WebClient** service in the Windows **Services** app.
@@ -89,6 +83,29 @@ Steps 1 and 2 need administrator rights in Windows.
    ![The network drive in File Explorer](/assets/images/software-current/virtual-media-windows-open-drive.png)
 
 Windows [limits WebClient file transfers to 50 MB by default](https://learn.microsoft.com/en-us/iis/publish/using-webdav/using-the-webdav-redirector). If you copy a larger file from the drive to your computer, Windows reports that the file size exceeds the limit allowed. For larger files, use the download button in the file list of the Virtual USB Drive in BliKVM, or use a WebDAV app. You can also increase `FileSizeLimitInBytes` in the registry under `HKLM\SYSTEM\CurrentControlSet\Services\WebClient\Parameters` and restart the service.
+
+### If you have a Mac
+
+1. Open **Finder** and press **Command + K**.
+2. Paste the `https://` address and select **Connect**.
+3. Choose **Registered User** and sign in with the username and the network drive password.
+
+### If you have Linux
+
+**GNOME**
+
+1. Open **Files**, then **Other Locations** or **Network**.
+2. Paste the `davs://` address under **Connect to Server** and connect.
+3. Sign in with the username and the network drive password.
+
+**Raspberry Pi OS**
+
+1. Open the file manager. Replace the text in the address bar with the `davs://` address and press **Enter**.
+2. If **Identity Verification Failed** appears, check that the address is the address of your BliKVM. Select **Yes** only on a network that you trust.
+
+   ![The certificate warning on Raspberry Pi OS](/assets/images/software-current/virtual-media-linux-certificate.png)
+
+3. Enter the username and the network drive password, then select **Connect**.
 
 ### Check that it works
 
