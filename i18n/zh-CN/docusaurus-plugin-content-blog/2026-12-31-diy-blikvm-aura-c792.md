@@ -1,6 +1,6 @@
 ---
 slug: diy-blikvm-aura-c792
-title: "用幸狐 Aura RV1126B 和 C792 做一台 BliKVM"
+title: "用幸狐 Aura RV1126B 和 C792 DIY 一台 BliKVM"
 description: "连接 HDMI 环出、CSI-2 和 I²S 音频，在浏览器里操作 BIOS、挂载系统镜像、转发摄像头和麦克风。附接线图和四段演示。"
 authors: [blikvm]
 tags: [blikvm, c792, hdmi-to-csi, video-capture]
