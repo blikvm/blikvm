@@ -4,7 +4,7 @@ title: "用幸狐 Aura RV1126B 和 C792 DIY 一台 BliKVM"
 description: "连接 HDMI 环出、CSI-2 和 I²S 音频，在浏览器里操作 BIOS、挂载系统镜像、转发摄像头和麦克风。附接线图和四段演示。"
 authors: [blikvm]
 tags: [blikvm, c792, hdmi-to-csi, video-capture]
-image: /assets/images/diy-blikvm-aura-c792/metal-case.webp
+image: /img/share/blog-diy-blikvm-aura-c792.jpg
 ---
 
 电脑停在 BIOS，远程桌面还没启动，怎么替它选一个启动盘？把电脑的 HDMI 和 USB 接到这台小盒子上，你就能在浏览器里看开机画面、按启动菜单键，再把手边的 ISO 挂成远端电脑的光驱。整个过程不需要在被控机上安装客户端。

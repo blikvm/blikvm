@@ -4,7 +4,7 @@ title: "DIY BliKVM with the Luckfox Aura RV1126B and C792"
 description: "Wire HDMI loop-out, CSI-2 and I²S audio, then use a browser to enter the BIOS, mount an ISO and forward a webcam and microphone. Includes wiring diagrams and four demos."
 authors: [blikvm]
 tags: [blikvm, c792, hdmi-to-csi, video-capture]
-image: /assets/images/diy-blikvm-aura-c792/metal-case.webp
+image: /img/share/blog-diy-blikvm-aura-c792.jpg
 ---
 
 Your PC is waiting at the boot menu. Its operating system hasn’t started, so there’s no remote desktop to connect to. With HDMI and USB plugged into this little box, you can see the menu in a browser, press a key and boot a rescue ISO from your laptop. The PC needs no remote access software.
