@@ -4323,7 +4323,7 @@ paths:
                 properties:
                   ok: {type: boolean}
                   data: {$ref: '#/components/schemas/OnlineUpdateDownload'}
-        '403': {description: Administrator sign-in required}
+        '403': {description: Administrator permission required}
     post:
       x-permission: device.update
       tags: [system]
@@ -4355,7 +4355,7 @@ paths:
                   ok: {type: boolean}
                   data: {$ref: '#/components/schemas/OnlineUpdateDownload'}
         '400': {description: Invalid download request}
-        '403': {description: Administrator sign-in required}
+        '403': {description: Administrator permission required}
         '409': {description: Another operation is active or the package is unavailable or incompatible}
         '502': {description: Official update catalog is unavailable}
     delete:
@@ -4366,7 +4366,7 @@ paths:
       security: [{bearerAuth: []}]
       responses:
         '200': {description: Cancellation requested or no active download}
-        '403': {description: Administrator sign-in required}
+        '403': {description: Administrator permission required}
   /api/v1/updates/events:
     get:
       x-permission: device.update
