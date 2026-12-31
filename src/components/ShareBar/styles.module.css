@@ -238,6 +238,13 @@
   color: var(--ifm-color-danger);
 }
 
+.enActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
 .floatingBtn {
   position: fixed;
   right: 1.25rem;

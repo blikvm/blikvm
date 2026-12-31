@@ -5,8 +5,6 @@ import qrcode from 'qrcode-generator';
 import useSiteLanguage from '@site/src/components/useSiteLanguage';
 import styles from './styles.module.css';
 
-const NETWORKS = ['x', 'facebook', 'linkedin', 'telegram', 'email'];
-
 /** Hidden pages such as the workbench capture variants must not show share controls. */
 export function shouldShowShare(pathname, search) {
   const params = new URLSearchParams(search || '');
@@ -121,11 +119,14 @@ function Icon({name}) {
   if (name === 'email') {
     return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>;
   }
+  if (name === 'discord') {
+    return <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.07.07 0 0 0-.1 0c-.2.4-.4.9-.6 1.3-1.8-.3-3.7-.3-5.5 0-.2-.4-.4-.9-.6-1.3a.08.08 0 0 0-.1 0 19.7 19.7 0 0 0-4.9 1.5.07.07 0 0 0 0 0C.5 9-.3 13.6.1 18.1a.08.08 0 0 0 0 0 19.9 19.9 0 0 0 6 3 .08.08 0 0 0 .1 0c.4-.5.7-1.1 1-1.7a.08.08 0 0 0 0-.1c-.6-.2-1.1-.5-1.6-.8a.08.08 0 0 1 0-.1c.1-.1.2-.2.3-.2a.07.07 0 0 1 .1 0c3.3 1.5 7 1.5 10.3 0a.07.07 0 0 1 .1 0l.3.2a.08.08 0 0 1 0 .1c-.5.3-1 .6-1.6.8a.08.08 0 0 0 0 .1c.3.6.6 1.2 1 1.7a.08.08 0 0 0 .1 0 19.9 19.9 0 0 0 6-3 .08.08 0 0 0 0 0c.5-5.2-.8-9.7-3.2-13.7a.06.06 0 0 0 0 0ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-.9 2.4-2.2 2.4Z"/></svg>;
+  }
   return <svg {...common}><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>;
 }
 
 export default function ShareBar() {
-  const {t} = useSiteLanguage();
+  const {t, zh} = useSiteLanguage();
   const location = useLocation();
   const [info, setInfo] = useState(null);
   const [open, setOpen] = useState(false);
@@ -199,10 +200,24 @@ export default function ShareBar() {
     }
   }, []);
 
+  const shareDiscord = useCallback(() => {
+    const current = readShareInfo();
+    if (!current) return;
+    window.open('https://discord.com/channels/@me', '_blank', 'noopener,noreferrer');
+    copyText(current.url).then((ok) => {
+      setCopied(ok ? 'copied' : 'failed');
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied('idle'), 2500);
+    });
+  }, []);
+
   const links = info ? shareTargets(info) : null;
+  const networks = zh
+    ? ['x', 'facebook', 'linkedin', 'telegram', 'email']
+    : ['x', 'facebook', 'discord', 'email'];
   const networkLabels = {
     x: 'X', facebook: 'Facebook', linkedin: 'LinkedIn', telegram: 'Telegram',
-    email: t('邮件', 'Email'),
+    discord: 'Discord', email: t('邮件', 'Email'),
   };
 
   return (
@@ -211,10 +226,12 @@ export default function ShareBar() {
       <div className={styles.inner}>
         <span className={styles.label}>{t('分享本页', 'Share')}</span>
         <div className={styles.actions}>
-          <button type="button" className={styles.primaryBtn} onClick={openPreview}>
-            <Icon name="wechat" />
-            {t('微信 / 分享预览', 'WeChat / Preview')}
-          </button>
+          {zh ? (
+            <button type="button" className={styles.primaryBtn} onClick={openPreview}>
+              <Icon name="wechat" />
+              {t('微信 / 分享预览', 'WeChat / Preview')}
+            </button>
+          ) : null}
           <button
             type="button"
             className={styles.btn}
@@ -233,7 +250,18 @@ export default function ShareBar() {
             </button>
           ) : null}
           {links ? <span className={styles.divider} aria-hidden="true" /> : null}
-          {links ? NETWORKS.map((name) => (
+          {links ? networks.map((name) => (name === 'discord' ? (
+            <button
+              key={name}
+              type="button"
+              className={styles.iconBtn}
+              onClick={shareDiscord}
+              title={networkLabels[name]}
+              aria-label={`${t('分享到', 'Share on')} ${networkLabels[name]}`}
+            >
+              <Icon name={name} />
+            </button>
+          ) : (
             <a
               key={name}
               className={styles.iconBtn}
@@ -245,7 +273,7 @@ export default function ShareBar() {
             >
               <Icon name={name} />
             </a>
-          )) : null}
+          ))) : null}
         </div>
       </div>
       {open && info ? createPortal(
@@ -283,42 +311,71 @@ export default function ShareBar() {
             <p className={styles.note}>
               {t(
                 '以上为网页根据当前页面标题、描述和分享图生成的近似预览，微信等平台的最终卡片样式以平台实际显示为准。',
-                'This is an approximate preview built from the page title, description and share image. The final card on WeChat and other platforms is controlled by the platform.',
+                'This is an approximate preview built from the page title, description and share image. The final card on social platforms is controlled by the platform.',
               )}
             </p>
-            <div className={styles.qrArea}>
-              <div
-                className={styles.qrBox}
-                aria-hidden="true"
-                dangerouslySetInnerHTML={{__html: qrSvg(info.url, t('当前页面链接二维码', 'QR code for this page'))}}
-              />
-              <div className={styles.qrText}>
-                <p>
-                  {isWeChat
-                    ? t(
-                      '当前在微信内打开：点击右上角「···」选择「发送给朋友」或「分享到朋友圈」。',
-                      'You are viewing this in WeChat: tap “···” in the top-right corner to send to a friend or share to Moments.',
-                    )
-                    : t(
-                      '打开微信「扫一扫」，扫描二维码后在微信中打开本页，再点击右上角「···」发送给朋友或分享到朋友圈。',
-                      'Scan the QR code with WeChat to open this page, then tap “···” to share it with friends or Moments.',
-                    )}
-                </p>
-                <div className={styles.modalActions}>
-                  <button type="button" className={styles.primaryBtn} onClick={() => copyLink(info.url)}>
-                    {copied === 'copied' ? t('已复制链接', 'Link copied') : t('复制页面链接', 'Copy page link')}
-                  </button>
-                  <a className={styles.btn} href={info.url} target="_blank" rel="noopener noreferrer">
-                    {t('在新窗口打开', 'Open in new tab')}
-                  </a>
-                </div>
-                {copied === 'failed' ? (
-                  <p role="alert" className={styles.error}>
-                    {t('复制失败，请手动复制地址栏链接。', 'Copy failed. Please copy the address from the address bar.')}
+            {zh ? (
+              <div className={styles.qrArea}>
+                <div
+                  className={styles.qrBox}
+                  aria-hidden="true"
+                  dangerouslySetInnerHTML={{__html: qrSvg(info.url, t('当前页面链接二维码', 'QR code for this page'))}}
+                />
+                <div className={styles.qrText}>
+                  <p>
+                    {isWeChat
+                      ? t(
+                        '当前在微信内打开：点击右上角「···」选择「发送给朋友」或「分享到朋友圈」。',
+                        'You are viewing this in WeChat: tap “···” in the top-right corner to send to a friend or share to Moments.',
+                      )
+                      : t(
+                        '打开微信「扫一扫」，扫描二维码后在微信中打开本页，再点击右上角「···」发送给朋友或分享到朋友圈。',
+                        'Scan the QR code with WeChat to open this page, then tap “···” to share it with friends or Moments.',
+                      )}
                   </p>
+                  <div className={styles.modalActions}>
+                    <button type="button" className={styles.primaryBtn} onClick={() => copyLink(info.url)}>
+                      {copied === 'copied' ? t('已复制链接', 'Link copied') : t('复制页面链接', 'Copy page link')}
+                    </button>
+                    <a className={styles.btn} href={info.url} target="_blank" rel="noopener noreferrer">
+                      {t('在新窗口打开', 'Open in new tab')}
+                    </a>
+                  </div>
+                  {copied === 'failed' ? (
+                    <p role="alert" className={styles.error}>
+                      {t('复制失败，请手动复制地址栏链接。', 'Copy failed. Please copy the address from the address bar.')}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+            ) : (
+              <div className={styles.enActions}>
+                <button type="button" className={styles.primaryBtn} onClick={() => copyLink(info.url)}>
+                  {copied === 'copied' ? t('已复制链接', 'Link copied') : t('复制页面链接', 'Copy page link')}
+                </button>
+                {links ? (
+                  <>
+                    <a className={styles.btn} href={links.x} target="_blank" rel="noopener noreferrer">
+                      <Icon name="x" /> X
+                    </a>
+                    <a className={styles.btn} href={links.facebook} target="_blank" rel="noopener noreferrer">
+                      <Icon name="facebook" /> Facebook
+                    </a>
+                    <button type="button" className={styles.btn} onClick={shareDiscord}>
+                      <Icon name="discord" /> Discord
+                    </button>
+                    <a className={styles.btn} href={links.email}>
+                      <Icon name="email" /> {t('邮件', 'Email')}
+                    </a>
+                  </>
                 ) : null}
               </div>
-            </div>
+            )}
+            {!zh && copied === 'failed' ? (
+              <p role="alert" className={styles.error}>
+                {t('复制失败，请手动复制地址栏链接。', 'Copy failed. Please copy the address from the address bar.')}
+              </p>
+            ) : null}
           </div>
         </div>,
         document.body,
