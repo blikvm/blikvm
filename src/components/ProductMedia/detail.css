@@ -9,8 +9,9 @@
 :where(.productDetail) img[width] {
   height: auto;
 }
-body:has(.productDetail[data-shop]) :is(.navbar, .footer, .theme-back-to-top-button) {
-  display: none;
+/* Keep both product exports free of site chrome and in-page navigation. */
+body:has(.productDetail[data-shop]) :is(nav, .navbar, .footer, .theme-back-to-top-button, [role="navigation"]) {
+  display: none !important;
 }
 .productDetail[data-shop] {
   max-width: 750px;

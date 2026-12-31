@@ -1,4 +1,6 @@
 import React from 'react';
+import useIsBrowser from '@docusaurus/useIsBrowser';
+import { useLocation } from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useSiteLanguage from '../useSiteLanguage';
@@ -127,9 +129,47 @@ function AccessoryDetail({ product, language }) {
   );
 }
 
+const galleryItems = [
+  ['01', '产品封面', 'Product overview'],
+  ['02', '功能亮点', 'Features'],
+  ['03', '连接指南', 'Connections'],
+  ['04', '应用与安装', 'Installation'],
+  ['05', '白底产品图', 'Product on white'],
+];
+
+function MainImages({ product, language: { base, t } }) {
+  const title = product.title + t(' 淘宝主图', ' AliExpress images');
+  return (
+    <Layout title={title} noFooter>
+      <main className="productDetail" data-shop="true" aria-label={title}>
+        {galleryItems.map(([number, cn, en]) => {
+          const folder = number === '05' ? '' : t('zh/', 'en/');
+          const src = base + '/assets/images/main/' + product.id + '/' + folder + number + '.jpg';
+          const alt = product.title + ' ' + t(cn, en);
+          return (
+            <a
+              key={number}
+              href={src}
+              download={product.id + '-' + number + '.jpg'}
+              title={t('下载', 'Download ') + alt}
+            >
+              <img src={src} alt={alt} width="1600" height="1600" style={{ display: 'block', width: '100%' }} />
+            </a>
+          );
+        })}
+      </main>
+    </Layout>
+  );
+}
+
 export default function ProductDetail({ id }) {
   const language = useSiteLanguage();
   const product = getProducts(language.zh).find((p) => p.id === id);
+  const { search } = useLocation();
+  const isBrowser = useIsBrowser();
+  if (isBrowser && new URLSearchParams(search).has('main')) {
+    return <MainImages product={product} language={language} />;
+  }
   if (product.group === 'blikvm') return <KvmDetail product={product} language={language} />;
   return product.group === 'capture' ? (
     <Capture product={product} />
