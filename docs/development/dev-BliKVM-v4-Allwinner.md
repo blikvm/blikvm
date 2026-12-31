@@ -1,5 +1,6 @@
 ---
 displayed_sidebar: blikvmSidebar
+image: /img/share/blikvm-v4.jpg
 ---
 
 # v4 board-level hardware reference

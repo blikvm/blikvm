@@ -179,7 +179,7 @@ export default function Capture({ product: p }) {
   const size = t('接口与尺寸', 'Connectors and dimensions');
   const photo = (src, alt, hero = false) => <Photo {...{ src, alt, hero, shop }} />;
   return (
-    <Layout title={p.title + ' · ' + m.subtitle} description={m.summary}>
+    <Layout title={p.title + ' · ' + m.subtitle} description={m.summary} image={`/img/share/${p.id}.jpg`}>
       <main
         data-shop={shop || undefined}
         className={['productDetail', s.page, shop && s.shop, !zh && s.english]

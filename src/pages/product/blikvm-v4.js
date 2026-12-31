@@ -602,6 +602,7 @@ export default function Page() {
           ? '浏览器管理 BIOS、虚拟光驱和 ATX 电源，支持 HDMI 环出、PoE 与 Wi-Fi。'
           : 'Access BIOS, virtual media and ATX power in your browser. HDMI loop-out, PoE and Wi-Fi.'
       }
+      image="/img/share/blikvm-v4.jpg"
     >
       <V4 zh={zh} buy={buy} shop={shop} noWifi={noWifi} />
     </Layout>

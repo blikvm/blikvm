@@ -94,7 +94,7 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Default link-preview image for pages without their own social card.
-      image: 'img/blikvm-family-social-card-v1.png',
+      image: 'img/blikvm-family-social-card-v1.jpg',
       algolia: {
         // Algolia DocSearch (recommended by Docusaurus)
         // Configure via environment variables to avoid committing secrets.

@@ -1,5 +1,6 @@
 ---
 title: C778 · 树莓派 5B 使用指南
+image: /img/share/c778.jpg
 ---
 
 # C778 接入 Raspberry Pi 5B

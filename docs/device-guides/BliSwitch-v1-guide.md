@@ -1,3 +1,7 @@
+---
+image: /img/share/bliswitch-v1.jpg
+---
+
 # Multiport BliSwitch v1 (4-port)
 
 ## BliSwitch v1 4-port KVM switch
