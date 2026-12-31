@@ -1,6 +1,6 @@
 ---
 slug: diy-blikvm-aura-c792
-title: "Build a BliKVM with a Luckfox Aura RV1126B and C792"
+title: "DIY BliKVM with the Luckfox Aura RV1126B and C792"
 description: "Wire HDMI loop-out, CSI-2 and I²S audio, then use a browser to enter the BIOS, mount an ISO and forward a webcam and microphone. Includes wiring diagrams and four demos."
 authors: [blikvm]
 tags: [blikvm, c792, hdmi-to-csi, video-capture]
@@ -11,11 +11,17 @@ Your PC is waiting at the boot menu. Its operating system hasn’t started, so t
 
 <!-- truncate -->
 
+## One HDMI port, two views
+
+<div className="auraDiyIntro">
+
 ![BliKVM in its metal enclosure](/assets/images/diy-blikvm-aura-c792/metal-case.webp)
 
-## GSV2001 HDMI splitter with one input and two outputs
+The [C792](/docs/device-guides/C792) uses a GSV2001 splitter to send the PC’s HDMI signal to both the desk monitor and the TC358743 capture chip. One HDMI cable from the PC serves both viewers.
 
-The GSV2001 on the [C792](/docs/device-guides/C792) splits one HDMI input into two paths. One drives the desk monitor. The other feeds the TC358743 on the board. You only need one HDMI port on the PC and no external splitter.
+**With a 4K 60 Hz input**, the monitor keeps its 4K picture while the Aura receives a 1080p60 feed. You can follow the same boot sequence from your browser.
+
+</div>
 
 | Signal path | What to expect |
 |---|---|
@@ -24,38 +30,22 @@ The GSV2001 on the [C792](/docs/device-guides/C792) splits one HDMI input into t
 | 2 · Remote capture | The TC358743 sends up to 1080p60 to the Aura over four CSI-2 lanes on the 22-pin port. |
 | Aura → browser | The RV1126B supports H.264 and H.265. Start with H.264. |
 
-> **Local 4K and remote 1080p at the same time.** With a 4K 60 Hz input, the C792 preserves 4K on the monitor and scales the capture feed to 1080p60. Both users can follow the same boot sequence.
-
 ## Identify the parts
 
-Start with the two boards. The black Aura board with Ethernet and four USB ports runs BliKVM. The green C792 board has two HDMI sockets and captures the picture. The white ribbon carries video between them.
+The black Luckfox Aura at the top left runs BliKVM. The green C792 at the top right captures HDMI video. Below them are the metal case, antennas, cables and mounting hardware.
 
-![Parts for the metal enclosure build](/assets/images/diy-blikvm-aura-c792/parts.webp)
+![Luckfox Aura, C792 and metal enclosure kit](/assets/images/diy-blikvm-aura-c792/parts.webp)
 
-| Position | Parts | What to check |
-|---|---|---|
-| Left | Metal lid and base | Align the openings and check that plugs can seat fully. |
-| Center | Aura above the C792 | Check port orientation and mounting holes. |
-| Right | Antennas, coax leads and power lead | Secure the mounts, check polarity and avoid pinching wires. |
-| Lower left | Brass standoffs and screws | Sort by mounting position and check lengths. |
-| Lower center | Ribbon and jumpers | With power off, check ribbon contacts and audio pins. |
-
-This build uses a metal enclosure. Check your kit list for the included parts.
-
-## What you’ll need
-
-![Luckfox Aura development board. Image from Luckfox.](/assets/images/diy-blikvm-aura-c792/aura.webp)
-
-![BliKVM C792, front and back. Find the 22-pin CSI-2 socket at the bottom right.](/assets/images/C792/image-20250520101420516.webp)
-
-| Part | What to look for |
+| Part | What to check |
 |---|---|
-| 1 × [Luckfox Aura](https://www.luckfox.cn/Luckfox-Aura) | RV1126B board, boot media, suitable power supply and heatsink |
-| 1 × [BliKVM C792](/docs/device-guides/C792) | GSV2001 provides 1×2 HDMI splitting and TC358743 converts it to CSI-2 |
-| 1 × four-lane ribbon or adapter | C792 22-pin to Aura CSI0. Check pinout, pitch, contact faces and I²C lines at both ends. |
-| HDMI, USB data and Ethernet cables | Add a second HDMI cable if you want a local monitor. |
-| Power and audio leads | Give the C792 a stable, separate 5 V supply. Add four jumper wires for HDMI audio. |
-| Enclosure | Metal enclosure with matching standoffs and screws. |
+| 1 × [Luckfox Aura RV1126B](https://www.luckfox.cn/Luckfox-Aura) | Prepare the boot card, power supply and heatsink. Align the Ethernet and USB ports with the case openings. |
+| 1 × [BliKVM C792](/docs/device-guides/C792) | Check the polarity of the red and black leads before connecting the capture board to a separate, stable 5 V supply. |
+| 1 × four-lane ribbon or adapter | Connect the 22-pin socket on the back of the C792 to CSI0 on the Aura. Verify the pinout, pitch, contact orientation and I²C connections. |
+| 4 × audio jumpers | Connect three I²S signals and a common ground using the pin table below. |
+| 2 × antennas with coax leads | Secure the antenna mounts and route the leads clear of standoffs and case edges. |
+| Metal lid, base, standoffs and screws | Sort the fasteners by position and check their lengths before assembly. |
+
+**External cables.** Have an HDMI cable, a USB data cable and an Ethernet cable ready. Add a second HDMI cable for the desk monitor. Check your kit list for included parts.
 
 ### Trace the signal paths
 
@@ -88,9 +78,13 @@ The TC358743 provides the clocks. Leave A_OSCK open. Select HDMI playback on the
 
 ## One cable, several USB devices
 
-Open **Keyboard & USB → Custom USB functions**. Start with the keyboard and one mouse mode. Enable the devices you need, apply the USB changes and let the PC finish detecting them before sending input.
+Open **Keyboard, Mouse & USB → Custom USB functions**. Start with the keyboard and one mouse mode. Enable the devices you need, select **Apply USB functions** and wait for the PC to detect them before sending input.
 
-![The USB panel in our Chinese build. The counters at the top show endpoint use.](/assets/images/diy-blikvm-aura-c792/usb.png)
+<div className="auraDiyDetail">
+
+![Custom USB functions and endpoint usage](/assets/images/diy-blikvm-aura-c792/usb-en.png)
+
+</div>
 
 ### Install an OS or move files
 
@@ -164,7 +158,11 @@ At **00:05**, follow both paths. HDMI brings the meeting back to your browser. A
 
 ## Fit the metal enclosure and test the build
 
+<div className="auraDiyDetail">
+
 ![BliKVM in the unbranded metal enclosure](/assets/images/diy-blikvm-aura-c792/case-no-logo.webp)
+
+</div>
 
 Disconnect power and align both boards with the mounting holes in the metal enclosure. Check that the HDMI, Ethernet and USB plugs seat fully. Connect the ribbon, audio and antenna leads. Make sure the lid clears the cables before tightening the screws.
 

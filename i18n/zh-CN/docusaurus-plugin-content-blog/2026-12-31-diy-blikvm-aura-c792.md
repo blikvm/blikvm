@@ -11,11 +11,17 @@ image: /assets/images/diy-blikvm-aura-c792/metal-case.webp
 
 <!-- truncate -->
 
+## 一路 HDMI，同时连接显示器和浏览器
+
+<div className="auraDiyIntro">
+
 ![BliKVM 金属外壳整机](/assets/images/diy-blikvm-aura-c792/metal-case.webp)
 
-## GSV2001 一分二，本地显示与远程采集同时进行
+[C792](/docs/device-guides/C792) 上的 GSV2001 将电脑的一路 HDMI 信号分成两路，一路送到桌上的显示器，另一路送到 TC358743 采集芯片。电脑只需一个 HDMI 输出口。
 
-[C792](/docs/device-guides/C792) 板载的 GSV2001 将被控电脑的一路 HDMI 输入分成两路。一路接桌上的显示器，另一路在板内送往 TC358743。电脑只需一个 HDMI 输出口，也不用另买分配器。
+**输入为 4K 60 Hz 时**，本地显示器保留 4K 画面，Aura 收到的是 1080p60 视频。你在浏览器里就能和现场同事一起看到电脑的启动过程。
+
+</div>
 
 | 信号路径 | 功能与规格 |
 |---|---|
@@ -24,44 +30,28 @@ image: /assets/images/diy-blikvm-aura-c792/metal-case.webp
 | 第二路 · 远程采集 | TC358743 通过 22 针四通道 CSI-2 将画面送到 Aura，最高 1080p60 |
 | Aura → 浏览器 | RV1126B 支持 H.264 和 H.265 编码，首次连接建议选 H.264 |
 
-> **本地看 4K，远程看 1080p。** 输入为 4K 60 Hz 时，C792 保留本地环出的 4K 画面，同时将采集画面缩至 1080p60。现场和远程用户能同时看到同一台电脑的开机过程。
+## 认清配件，准备接线
 
-## 先认清桌上的配件
+图中左上方是运行 BliKVM 的幸狐 Aura 主板，右上方是带两个 HDMI 接口的 C792 采集板。下方按组摆放了金属外壳、天线、线材和紧固件。
 
-先找到两块电路板。带网口和四个 USB 接口的黑色主板负责运行 BliKVM，带两个 HDMI 接口的绿色 C792 负责采集画面。两块板之间用白色排线传输视频。
+![幸狐 Aura、C792 与金属外壳版配件](/assets/images/diy-blikvm-aura-c792/parts.webp)
 
-![金属外壳版配件一览](/assets/images/diy-blikvm-aura-c792/parts.webp)
-
-| 图中位置 | 配件 | 装配时注意 |
-|---|---|---|
-| 左侧 | 金属上盖和底壳 | 将接口对准开孔，检查插头能否插到底。 |
-| 中间 | 上方 Aura 主板，下方 C792 采集板 | 固定前核对接口朝向和安装孔。 |
-| 右侧 | 两根天线及左边的转接线、红黑线 | 固定天线座，核对电源极性，合盖时避免压线。 |
-| 左下 | 铜柱和螺丝 | 按位置分组，确认铜柱高度和螺丝长度。 |
-| 下方中间 | 白色排线和彩色跳线 | 断电后核对排线触点方向及音频引脚。 |
-
-图中使用金属外壳。实际配件以所选套件清单为准。
-
-## 工作台上需要什么
-
-![幸狐 Luckfox Aura 开发板，图源为幸狐](/assets/images/diy-blikvm-aura-c792/aura.webp)
-
-![BliKVM C792 正反面，右图下方是 22 针 CSI-2 接口](/assets/images/C792/image-20250520101420516.webp)
-
-| 准备的物料 | 选购或接线时注意 |
+| 配件 | 用途与装配要点 |
 |---|---|
-| [幸狐 Aura](https://www.luckfox.cn/Luckfox-Aura) × 1 | RV1126B 主板，配对应启动介质、供电和散热器 |
-| [BliKVM C792](/docs/device-guides/C792) × 1 | GSV2001 实现 HDMI 一分二，TC358743 将画面转成 CSI-2 |
-| 四通道排线或转接板 × 1 | C792 的 22 针口接 Aura CSI0，核对两端针序、间距、触点面及 I²C 控制线 |
-| HDMI 线、USB 数据线、网线各 1 条 | 接本地屏再加一条 HDMI 线。USB 线需要支持数据传输 |
-| 电源和音频跳线 | 为 C792 准备稳定的独立 5 V 供电。采集 HDMI 声音另备 4 根 I²S 接线 |
-| 外壳 | 金属外壳及配套的铜柱、螺丝 |
+| [幸狐 Aura RV1126B](https://www.luckfox.cn/Luckfox-Aura) × 1 | 运行 BliKVM。准备启动卡、电源和散热器，确认网口和 USB 口对准外壳开孔。 |
+| [BliKVM C792](/docs/device-guides/C792) × 1 | 接收 HDMI 信号。将红黑电源线接到独立、稳定的 5 V 电源，接线前核对极性。 |
+| 四通道排线或转接板 × 1 | 连接 C792 背面的 22 针接口与 Aura CSI0。核对两端的针序、间距、触点方向和 I²C 连接。 |
+| 音频跳线 × 4 | 连接三路 I²S 信号和公共地，具体引脚见下文。 |
+| 天线和馈线各 2 根 | 先固定天线座，再接好馈线，避开螺柱和外壳边缘。 |
+| 金属上盖、底壳、铜柱和螺丝 | 按安装位置分组，检查铜柱高度和螺丝长度。 |
+
+**另备线材**　准备一根 HDMI 线、一根支持数据传输的 USB 线和一根网线。要接本地显示器，再准备一根 HDMI 线。实际配件以套件清单为准。
 
 ### 先把信号方向弄清楚
 
 ![GSV2001 一分二，一路环出到显示器，另一路送入板载 TC358743](/assets/images/diy-blikvm-aura-c792/wiring-zh.svg)
 
-**先断电再插排线。** 按接口标记找 Pin 1，确认转接关系后再扣锁。C792 另一面的 15 针口只有两条数据通道。要实现 1080p60，请使用图中的 22 针接口。不要只凭排线宽度判断能否直连。
+**先断电再插排线。** 按接口标记找 Pin 1，确认转接关系后再扣锁。C792 另一面的 15 针口只有两条数据通道。要实现 1080p60，请使用背面的 22 针接口。不要只凭排线宽度判断能否直连。
 
 ## 让浏览器看到第一帧
 
@@ -90,7 +80,11 @@ image: /assets/images/diy-blikvm-aura-c792/metal-case.webp
 
 打开 **键鼠与 USB → 自定义 USB 功能**。先保留键盘和一种鼠标模式，再按照任务增加外设。点击 **应用 USB 功能** 后，等被控机识别出新设备再操作。
 
+<div className="auraDiyDetail">
+
 ![BliKVM 的实际设置界面。顶部显示当前使用的 USB 端点数](/assets/images/diy-blikvm-aura-c792/usb.png)
+
+</div>
 
 ### 装系统或传文件
 
@@ -164,7 +158,11 @@ image: /assets/images/diy-blikvm-aura-c792/metal-case.webp
 
 ## 装好金属外壳并测试
 
+<div className="auraDiyDetail">
+
 ![金属外壳整机（无丝印版）](/assets/images/diy-blikvm-aura-c792/case-no-logo.webp)
+
+</div>
 
 断电后，先将两块板放入金属外壳，对齐安装孔，检查 HDMI、网口和 USB 插头能否插到底。接好排线、音频线和天线馈线，确认合盖时不会压线，再拧紧螺丝。
 
