@@ -4,10 +4,46 @@
         <title>BliKVM Blog</title>
         <link>https://www.blikvm.com/zh-CN/blog</link>
         <description>BliKVM Blog</description>
-        <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 30 Dec 2026 10:26:12 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>zh-CN</language>
+        <item>
+            <title><![CDATA[BliKVM 3.1.4 · U 盘透传、网络驱动器与通行密钥]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-1-4</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-1-4</guid>
+            <pubDate>Wed, 30 Dec 2026 10:26:12 GMT</pubDate>
+            <description><![CDATA[把插在 BliKVM 上的实体 U 盘交给远端电脑，或用 WebDAV 从自己的电脑整理虚拟 U 盘里的文件。登录时也可以使用通行密钥。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.1.4　/　App 3.1.4</p>
+<p>把插在 BliKVM 上的实体 U 盘交给远端电脑，或用 WebDAV 从自己的电脑整理虚拟 U 盘里的文件。登录时也可以使用通行密钥。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.4" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-4#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li><strong>U 盘透传</strong>　可将接在 KVM 上的实体 U 盘交给被控电脑使用，也可选择只读连接。透传期间会锁定虚拟媒体操作，避免同时占用。</li>
+<li><strong>网络驱动器</strong>　可在自己的电脑上将虚拟 U 盘作为网络文件夹（WebDAV）打开，通过网络复制或删除文件和文件夹。在“虚拟介质”→“虚拟 U 盘”中开启“网络访问”。该功能默认关闭，需要使用 HTTPS 并启用设备登录。连接时请使用网络驱动器专用密码。虚拟 U 盘连接到被控电脑期间，网络访问会暂停。<a href="https://github.com/blikvm/blikvm/issues/439" target="_blank" rel="noopener noreferrer">相关需求 #439</a></li>
+<li><strong>虚拟介质</strong>　支持在具备相应系统能力的设备上使用 SMB 网络共享。兼容镜像可尝试 USB 磁盘或 CD-ROM 模式。切换、挂载和弹出时会显示进度。</li>
+<li><strong>登录与设置</strong>　可在支持的设备和浏览器上添加通行密钥，设置向导也提供双因素认证选项。</li>
+<li><strong>Pi 画面恢复</strong>　Pi 4B 和 CM4 在等待重试期间会检查 HDMI 信号。检测到板载接收芯片丢失显示参数时，可重新初始化采集链路并恢复上次写入的 EDID。</li>
+<li><strong>V4 系统</strong>　H616 系统升级至 Linux 6.18.70，加入 CIFS 支持并调整 USB 存储传输。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-4#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<ul>
+<li>首次烧录或重装前请备份数据，选择与硬件对应的镜像。此处 RV1126B 镜像和升级包适用于 TC358743 采集芯片。</li>
+<li>如果兼容的 A/B 系统低于 3.1.4，请先安装系统包并重启。系统包已包含 App 3.1.4 和内核改动。</li>
+<li>独立 App 包要求 <strong>系统 3.1.4 或以上</strong>。更新前请断开 U 盘透传，并弹出虚拟媒体。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-4#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li><strong>网络驱动器性能</strong>　文件夹内的文件较多时，WebDAV 操作会变慢。在 V4 上，向已有约 1,500 个文件的文件夹复制一个小文件耗时约 2.4 秒。<a href="https://github.com/blikvm/web_server_go/pull/320" target="_blank" rel="noopener noreferrer">web_server_go#320</a> 提出了修复方案，3.1.4 尚未包含这项修复。</li>
+<li>Pi 4B、V4 和 RV1126B + TC358743 均通过从候选版到正式版的签名 A/B 升级、重启、网页登录、WebRTC 实时视频、键鼠指令与只读虚拟媒体检查。</li>
+<li>本轮使用已有系统，未覆盖全新烧录、强制回滚、其他采集芯片或观看时自然丢失 EDID 的场景。</li>
+<li>V4 在候选版测试中成功加载 CIFS 模块。由于测试 NAS 无法连接，本轮未验证实际共享目录访问。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-4#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.4" target="_blank" rel="noopener noreferrer">GitHub · v3.1.4</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.4/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.4/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://gitcode.com/weixin_43053387/blikvm-firmware-mirror/releases/v3.1.4" target="_blank" rel="noopener noreferrer">国内镜像</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
         <item>
             <title><![CDATA[从 2.x 到 3.x，BliKVM 软件的全面升级]]></title>
             <link>https://www.blikvm.com/zh-CN/blog/blikvm-software-2-to-3</link>
@@ -111,6 +147,385 @@
 <p>从 2.x 一路用到今天的朋友，谢谢你们把不同主板、显示器、操作系统和网络环境下的问题带给我们。一次抓图、一组按键、一张能在重启后重新挂载的光盘，都是远程操作中必须靠得住的小事。我们希望你手上那台已经运行了几年的 BliKVM，也能从这些改动中受益。</p>
 <p><a href="https://blikvm.com/demo/" target="_blank" rel="noopener noreferrer">体验在线控制台</a> · <a href="https://blikvm.com/zh-CN/features/" target="_blank" rel="noopener noreferrer">查看全部功能</a> · <a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.3" target="_blank" rel="noopener noreferrer">下载正式版</a> · <a href="https://github.com/blikvm/blikvm/issues" target="_blank" rel="noopener noreferrer">反馈使用问题</a></p>]]></content:encoded>
             <category>BliKVM</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.1.3 · 修复 USB 麦克风识别和镜像挂载问题]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-1-3</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-1-3</guid>
+            <pubDate>Sun, 13 Dec 2026 21:18:10 GMT</pubDate>
+            <description><![CDATA[树莓派 4B 开启摄像头后，Windows 10 也能识别 USB 麦克风。上次使用的镜像挂载失败时，键鼠仍能正常初始化。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.1.3　/　App 3.1.3</p>
+<p>树莓派 4B 开启摄像头后，Windows 10 也能识别 USB 麦克风。上次使用的镜像挂载失败时，键鼠仍能正常初始化。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.3" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-3#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li>修复 Pi 4B 启用 UVC 摄像头后，Windows 10 无法识别 USB 麦克风的问题。</li>
+<li>虚拟媒体下载和删除操作按镜像原名匹配，下载时拒绝目录和符号链接。</li>
+<li>启动时即使上次保存的镜像挂载失败，USB 键盘和鼠标仍可初始化。</li>
+<li>Web 控制台改进锁定键处理，并优化窄屏下虚拟媒体长文件名的显示。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-3#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<ul>
+<li>首次安装或重装请选择对应硬件的烧录镜像，烧录前请备份设备数据。</li>
+<li>已有兼容的 A/B 系统请选择系统升级包。系统低于 3.1.3 时请先更新系统。系统包内置 App 3.1.3，升级后需重启。</li>
+<li>独立 App 包要求 <strong>系统 3.1.3 或以上</strong>。本版 RV1126B 的系统包和烧录镜像适用于 TC358743 采集芯片。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-3#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li>Pi 4B、V4 和 RV1126B + TC358743 均通过签名 A/B 升级、重启、Web 登录、实际 WebRTC 视频和键鼠测试。</li>
+<li>Pi 4B 在测试网络大量丢包时出现 WebRTC 画面停滞。本次将视频设置调低至 15 fps、1 Mbps 后恢复播放。</li>
+<li>本轮实机使用已有的 A/B 系统。首次烧录与其他 RV1126B 采集芯片不在本轮测试范围。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-3#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.3" target="_blank" rel="noopener noreferrer">GitHub · v3.1.3</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.3/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.3/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.1.2 · V4 可切换采集分辨率，更新设置增加预发布选项]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-1-2</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-1-2</guid>
+            <pubDate>Sun, 13 Dec 2026 04:01:59 GMT</pubDate>
+            <description><![CDATA[V4 可选 11 档 MJPEG 或 10 档 H.264 WebRTC 采集分辨率。想提前试用新功能，可以在更新设置中选择预发布版本。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.1.2　/　App 3.1.2</p>
+<p>V4 可选 11 档 MJPEG 或 10 档 H.264 WebRTC 采集分辨率。想提前试用新功能，可以在更新设置中选择预发布版本。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.2" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-2#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li>V4 支持切换 11 档 MJPEG 或 10 档 H.264 WebRTC 采集分辨率，1600×1200 使用 MJPEG。</li>
+<li>更新设置增加预发布版本选项，手动上传入口默认折叠。</li>
+<li>三款 ARM64 平台通过 App Center 提供 DDNS-Go、NetBird、Tailscale 和 ZeroTier。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-2#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<ul>
+<li>首次安装或重装请选择对应硬件的烧录镜像，烧录前请备份设备数据。</li>
+<li>已有兼容的 A/B 系统请选择系统升级包。系统低于 3.1.2 时请先更新系统。系统包内置 App 3.1.2，升级后需重启。</li>
+<li>独立 App 包要求 <strong>系统 3.1.2 或以上</strong>。本版 RV1126B 的系统包和烧录镜像适用于 TC358743 采集芯片。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-2#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li>Pi 4B、V4 和 RV1126B + TC358743 均通过签名 A/B 升级、重启、Web 登录、实际 WebRTC 视频和键鼠测试。</li>
+<li>本轮实机使用已有的 A/B 系统。首次烧录与其他 RV1126B 采集芯片不在本轮测试范围。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-2#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.2" target="_blank" rel="noopener noreferrer">GitHub · v3.1.2</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.2/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.2/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.1.1 · 自定义串口切换器，查看应用下载来源]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-1-1</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-1-1</guid>
+            <pubDate>Mon, 07 Dec 2026 08:59:55 GMT</pubDate>
+            <description><![CDATA[可以从内置型号创建切换器配置，自定义波特率。应用中心会测试下载源，下载过程中也可以取消。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.1.1　/　App 3.1.1</p>
+<p>可以从内置型号创建切换器配置，自定义波特率。应用中心会测试下载源，下载过程中也可以取消。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.1" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-1#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li><strong>串口 KVM 切换器。</strong> 在设置中查看内置切换器型号，也可以用内置型号创建自定义型号并输入自定义波特率。切换器返回状态时，界面会显示已确认的通道。</li>
+<li><strong>应用中心。</strong> 签名目录依次从 GitHub、AtomGit 和 BliKVM 官网读取。应用中心会测试提供同一安装包的可用下载源，显示当前来源，并允许取消下载。取消后会删除未下完的文件。</li>
+<li><strong>剪贴板与视频。</strong> 使用 Ctrl+Shift+V 向远端发送本机剪贴板文字，并选择远端操作系统以适配多语言输入。WebRTC 键盘事件按序处理后回传确认，连接统计提供带指标说明的延迟图。</li>
+<li><strong>应用与升级。</strong> 应用中心支持目录签名包与本地签名应用包。NetBird 可在应用中心按需安装。升级面板保留当前任务和结果，虚拟媒体改进了文件和文件夹操作。</li>
+<li><strong>设备与设置修复。</strong> V4 使用原生视频采集。显示设置以分钟和秒显示开机后屏幕保持开启的时长（#448）。打开完整设置时，工具栏菜单会自动收起（#449）。本版也包含 RV1126B 的 HDMI 与手机 EDID 修复。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-1#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>烧录对应的 <code>.img.xz</code>。烧录会覆盖目标存储，请先备份。</td></tr><tr><td>已有兼容的 A/B 系统</td><td>在系统升级入口安装对应的 <code>.raucb</code> 后重启。包内包含 System 和 App 3.1.1。</td></tr><tr><td>仅更新 App</td><td>三个平台的签名 <code>.tar.gz</code> 均要求 <strong>System 3.1.1 或更新版本</strong>。通过 OTA 升级到 System 3.1.1 时会一并安装 App 3.1.1。</td></tr></tbody></table>
+<p>RV1126B 制品适用于 TC358743 采集版本。请用 <code>SHA256SUMS</code> 核对各下载文件。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-1#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li>Pi 4B、V4 H616 和 RV1126B TC358743 均通过正式签名的 3.1.1 A/B 升级，并保留了设备设置和应用中心已安装应用。升级后验证了网页登录、实时 WebRTC 视频、键盘输入和鼠标移动。</li>
+<li>完整烧录镜像已通过离线校验。本轮实机范围为上述三台设备的签名 A/B 升级，未覆盖全新烧录、独立 CM4 或其他 RV1126B 采集版本。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-1#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.1" target="_blank" rel="noopener noreferrer">GitHub · v3.1.1</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.1/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.1/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.1.0 · V4 前面板改版，窄屏操作更方便]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-1-0</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-1-0</guid>
+            <pubDate>Sun, 29 Nov 2026 05:26:39 GMT</pubDate>
+            <description><![CDATA[V4 状态栏和网络重试入口更清楚。浏览器控制台重新整理了设置、通知和屏幕键盘，方便在窄窗口里操作。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.1.0　/　App 3.1.0</p>
+<p>V4 状态栏和网络重试入口更清楚。浏览器控制台重新整理了设置、通知和屏幕键盘，方便在窄窗口里操作。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.0" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-0#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li>
+<p><strong>V4 前面板</strong>采用带顶部状态栏的新界面，Wi-Fi 配置更清楚。连接失败后会保留重试入口。</p>
+</li>
+<li>
+<p><strong>RV1126B Wi-Fi</strong> 改善了负载下接收缓冲区的清理。</p>
+</li>
+<li>
+<p><strong>USB 网络</strong>保持 NCM 复合接口顺序稳定，更准确地识别 DHCP 进程退出。应用 USB 设置时会保留未编辑的字段。</p>
+</li>
+<li>
+<p><strong>浏览器控制台</strong>重整了设置面板，统一控件样式和角落通知。横屏布局和屏幕键盘更适应窄窗口。</p>
+</li>
+<li>
+<p><strong>视频流</strong>在首次页面交互前保持静音，避免浏览器因开启声音而暂停初始播放。</p>
+</li>
+<li>
+<p><strong>Pi 4B JPEG 抓图</strong>在无人观看时复用已预热的 HDMI 采集，避免取到损坏的启动帧。</p>
+</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-0#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>解压对应的 .img.xz，按<a href="https://blikvm.com/zh-CN/docs/getting-started/flashing-os/" target="_blank" rel="noopener noreferrer">烧录教程</a>操作。烧录会覆盖目标存储，请先备份。</td></tr><tr><td>已有兼容 A/B 系统</td><td>在系统升级界面安装对应的 .raucb 并重启。包内包含 System 和 App 3.1.0。</td></tr><tr><td>仅更新 App</td><td>对应的 .tar.gz 要求 <strong>System 3.1.0 或更新版本</strong>。旧系统须先升级。</td></tr></tbody></table>
+<p>RV1126B 烧录镜像和系统升级包适用于 <strong>TC358743</strong>。Pi 4B 和 CM4 共用镜像，仍须满足现有 EEPROM 要求。未采用匹配 A/B 布局的系统须按文档迁移或重新烧录。下载后请用 SHA256SUMS 校验。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-0#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li>V4 的 UVC 采集不提供 EDID 读写接口。</li>
+<li>Pi 4B 和 RV1126B TC358743 均通过生产签名 A/B 升级、App 回退与签名包重新安装、设置保留、浏览器画面、实际键鼠和 HDMI 音频解码测试。Pi 4B 连续 12 张 1080p 空闲抓图通过。TC358743 通过了 1920×1080 30 Hz 检查，并恢复了原来的 60 Hz 输入。</li>
+<li>本轮实机通过签名 OTA 从 BUILD-INFO.json 所列开发版本升级。完整烧录镜像已离线校验。本轮范围未覆盖 CM4 实机启动、其他 RV1126B 采集芯片及覆盖存储的全新烧录。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-1-0#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.1.0" target="_blank" rel="noopener noreferrer">GitHub · v3.1.0</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.0/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.1.0/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.6 · 从网址挂载 ISO，接入 Redfish 和 IPMI]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-6</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-6</guid>
+            <pubDate>Wed, 25 Nov 2026 08:31:20 GMT</pubDate>
+            <description><![CDATA[可直接从远程地址挂载光盘镜像。需要统一管理服务器时，可以为单台主机开启 Redfish 或 IPMI 电源控制。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.0.6　/　App 3.0.6</p>
+<p>可直接从远程地址挂载光盘镜像。需要统一管理服务器时，可以为单台主机开启 Redfish 或 IPMI 电源控制。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.6" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-6#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li><strong>CD-ROM 和闪存上传</strong>会直接显示进度。取消上传会清理未传完的文件。CD-ROM 支持从远程 URL 直接挂载 ISO。</li>
+<li>设置中新增可选的<strong>单主机 Redfish 和 IPMI</strong>。Redfish 支持电源控制和本地虚拟介质。IPMI 支持电源控制，配置串口后可使用 Serial over LAN。</li>
+<li>适用的 Pi 和 RV1126B 型号新增<strong>手机竖屏 EDID 预设</strong>。修复 RV1126B 搭配 TC358743 时低像素时钟的 1080p CSI 采集问题。RV1126B 同时改善编码恢复并增加硬件看门狗。</li>
+<li><strong>网络详情</strong>新增兼容 USB 以太网和蜂窝网卡的状态。V4 和 RV1126B 增加 PL2303 支持，并改善配置固定 UDP 端口时的 WebRTC 路由。</li>
+<li>支持在浏览器中<strong>自定义 BIOS 按键</strong>，改善键盘及 AltGr 操作，简化 WireGuard 配置导入和下载，并扩充诊断信息、调整设置页布局。</li>
+<li>连接多块存储设备时，启动会从<strong>当前启动盘选择数据分区</strong>。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-6#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>解压对应的 .img.xz，按<a href="https://blikvm.com/zh-CN/docs/getting-started/flashing-os/" target="_blank" rel="noopener noreferrer">烧录教程</a>操作。烧录会覆盖目标存储，请先备份。</td></tr><tr><td>已有兼容 A/B 系统</td><td>在系统升级界面安装对应的 .raucb 并重启。包内包含 System 和 App 3.0.6。</td></tr><tr><td>仅更新 App</td><td>对应的 .tar.gz 要求 <strong>System 3.0.6 或更新版本</strong>。旧系统须先升级。</td></tr></tbody></table>
+<p>本版 RV1126B 烧录镜像和系统包适用于 <strong>TC358743</strong>。Pi 4B 和 CM4 使用同一 Pi 镜像，仍须满足原有 EEPROM 要求。请使用发布校验和核对下载。未采用匹配 A/B 布局的旧系统须按文档迁移或重新烧录。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-6#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li>V4 的 UVC 采集不提供 EDID 读写接口。</li>
+<li>iPhone 15 系列 EDID 预设仍属实验性功能。部分手机需要重新连接 HDMI 才能协商新信号。</li>
+<li>之前在 Pi 搭配 Windows 的复合 USB 恢复压力测试中，虚拟光驱出现过 Code 38，重启被控 Windows 后恢复。该压力测试问题仍待解决。</li>
+<li>Pi 4B、V4 和 RV1126B TC358743 均通过生产签名 A/B 升级、App 回退与签名包重新安装、设置保留、浏览器画面、实际键鼠和 HDMI 音频解码测试。TC358743 通过了 1920×1080 30 Hz 检查，并恢复了原来的 60 Hz 输入。</li>
+<li>本轮实机通过签名 OTA 从 BUILD-INFO.json 所列开发版本升级。完整烧录镜像已离线校验。本轮范围未覆盖 CM4 实机启动、其他 RV1126B 采集芯片及覆盖存储的全新烧录。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-6#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.6" target="_blank" rel="noopener noreferrer">GitHub · v3.0.6</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.6/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.6/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.5 · 手柄模拟、USB 恢复与 Home Assistant]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-5</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-5</guid>
+            <pubDate>Tue, 17 Nov 2026 09:05:39 GMT</pubDate>
+            <description><![CDATA[可选标准 HID 或 Nintendo Switch 手柄配置。设置支持中英文搜索，鼠标防休眠也可以按时段运行。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.0.5　/　App 3.0.5</p>
+<p>可选标准 HID 或 Nintendo Switch 手柄配置。设置支持中英文搜索，鼠标防休眠也可以按时段运行。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.5" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-5#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<p>相较于 3.0.4：</p>
+<ul>
+<li><strong>改进 — 界面与设备信息</strong>　重新整理设置，增加中英文选项搜索、桌面面包屑导航及自适应控件；完善硬件身份、实际存储容量、实时 CPU／内存显示，以及 BliSwitch 配置和通道切换反馈。</li>
+<li><strong>新增／修复 — 输入与 USB</strong>　增加标准 HID 和 Nintendo Switch 手柄配置；鼠标防休眠支持持久化、时间计划，并在手动操作时让行；增加分级 OTG 恢复，改善失焦、控制权切换时的输入释放。包含 Pi USB 网络组合的内核安全修复，并保留本地 USB 鼠标滚轮原始方向。</li>
+<li><strong>修复 — 网络及前面板状态</strong>　统一 Pi、V4、RV1126B 的完整 iproute2／策略路由能力，纠正静态和链路本地地址的状态显示。对明确手动配置的 169.254.x.x 地址及网关，修复跨网段流量的源地址选择，同时保留 Linux 的 link scope。</li>
+<li><strong>新增／改进 — SSH 与脚本</strong>　支持持久化 Linux 原生用户、家目录和 sudo；网页与 SSH 自启动脚本统一到 /data/init.d；统一 Bash 登录、提示符、私有历史及 pstree。受管理脚本按声明使用 Bash 或 POSIX shell；修复原子更新心跳文件时，脚本控制命令偶发误报守护进程停止的问题；启动或崩溃恢复过程中停止失败时，继续保留后台进程归属并拒绝重复启动。</li>
+<li><strong>改进 — 升级与登录保护</strong>　设备端校验下载、自动选择下载源、断点续传、更新提醒及明确的安装操作；修改登录要求时，验证管理员凭据及已配置的双重验证。</li>
+<li><strong>新增 — Home Assistant</strong>　通过 MQTT 自动发现并上报设备状态，支持在具备能力的硬件上选用 ATX 控制，并提供服务器验证及保留消息命令保护。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-5#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>解压对应型号的 .img.xz，按<a href="https://blikvm.com/zh-CN/docs/getting-started/flashing-os/" target="_blank" rel="noopener noreferrer">烧录教程</a>操作。烧录会覆盖目标存储和数据，请先备份。</td></tr><tr><td>已有兼容 A/B 系统</td><td>安装对应 .raucb，再按升级流程重启；内置 System 3.0.5 和 App 3.0.5。本轮实测起始版本为 System／App 3.0.5-dev.2026111605，未直接测试其他起始版本。</td></tr><tr><td>仅更新 App</td><td>三平台对应的 .tar.gz 均要求 <strong>System 3.0.5 或更新版本</strong>。旧系统须先升级，包括早于正式版的 3.0.5 开发系统。</td></tr></tbody></table>
+<p>请按硬件选择包并校验 SHA256SUMS。RV1126B 完整镜像及系统包仅适用于 <strong>TC358743</strong>。Pi 镜像由 Pi 4B 和 CM4 共用，本轮实际 Pi 硬件验收使用 Pi 4B。未采用匹配双槽 A/B 布局的旧系统，需要按文档迁移／重新烧录。Pi／CM4 的 EEPROM 要求仍然适用，烧录 SD／eMMC 镜像不会自动升级 EEPROM。</p>
+<p>Linux SSH 用户与网页用户独立。普通用户家目录持久化到 /data/home；root 保留 /root 及原有受管理的认证方式。已有用户脚本迁移到统一目录并保留原始备份。请备份自定义数据，修改账号或自启动服务前阅读 <a href="https://blikvm.com/zh-CN/docs/function/ssh" target="_blank" rel="noopener noreferrer">SSH 管理</a>及<a href="https://blikvm.com/zh-CN/docs/function/scripts" target="_blank" rel="noopener noreferrer">自定义脚本</a>说明。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-5#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li><strong>已知问题</strong>　此前 Pi／Windows 的重复 USB 组合恢复测试中，出现过虚拟光驱 Code 38，重启被控 Windows 后恢复；原始触发原因仍未定位，本版不宣称已经彻底消除复现可能。</li>
+<li><strong>硬件限制</strong>　H616 UVC 采集不提供 EDID 读写能力，与能力声明一致的“不支持”响应属于预期行为。USB 组合配置仍受各控制器的端点容量限制。</li>
+<li><strong>已经验证</strong>　正常生产签名，三平台签名 A/B 升级及健康确认，设置／TLS／SSH 身份保留，前一开发系统拒绝 App 3.0.5，受支持的 App 回退及独立签名包安装，用户／Bash／脚本跨重启持久化，原生网络源地址回归，认证后的界面、实际 1080p 浏览器视频及可观察的键鼠响应。逐平台结果、源码和制品身份见 BUILD-INFO.json。</li>
+<li><strong>本轮尚未验证</strong>　覆盖存储的全新烧录、CM4 新一轮启动、其他 RV 采集芯片、物理断电及内核早期卡死恢复、受控 USB 拔插压力测试、所有 USB／手柄／BIOS 组合、实际 ATX 电源动作、长期压力运行、实际 LCD／OLED 屏幕观察，以及新的非静音端到端音频。仅接收到音频包不能证明实际可听播放。蜂窝模块／VPN 应急访问仍属于后续独立任务。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-5#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.5" target="_blank" rel="noopener noreferrer">GitHub · v3.0.5</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.5/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.5/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.4 · 局域网发现、SSH 公钥与虚拟存储改进]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-4</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-4</guid>
+            <pubDate>Fri, 06 Nov 2026 18:50:22 GMT</pubDate>
+            <description><![CDATA[新安装的设备会生成与设备 ID 关联的主机名。你可以复制局域网地址，保留可信 SSH 公钥，也能更清楚地管理虚拟 U 盘容量。]]></description>
+            <content:encoded><![CDATA[<p><strong>正式版</strong>　·　System 3.0.4　/　App 3.0.4</p>
+<p>新安装的设备会生成与设备 ID 关联的主机名。你可以复制局域网地址，保留可信 SSH 公钥，也能更清楚地管理虚拟 U 盘容量。</p>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.4" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-4#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<p>相较于 3.0.3：</p>
+<ul>
+<li><strong>改进 — KVM 会话</strong>　会话状态和输入通过 WebRTC RPC 传输，移除旧会话 WebSocket；V4 和 Pi 可在启用后报告逐帧采集耗时。</li>
+<li><strong>改进 — 虚拟存储</strong>　Flash 使用共享的单镜像存储，实际预留容量并完善容量管理。</li>
+<li><strong>新增 — 设备管理</strong>　持久化可信 SSH 公钥，显示已安装的 VPN／ddns-go 版本。全新安装会生成与设备 ID 关联的主机名，保留已有自定义主机名。</li>
+<li><strong>局域网发现（mDNS）</strong>　默认关闭。在<strong>设置 → 网络 → 接口与地址</strong>打开「启用局域网发现（mDNS）」，即可从同一局域网通过 <code>&lt;hostname&gt;.local</code> 访问 BliKVM。点按<strong>复制局域网地址</strong>可复制该地址。若页面提示名称冲突，请更换主机名。</li>
+<li><strong>改进 — 操作界面</strong>　统一鼠标滚轮方向与灵敏度，明确 BIOS 按键名称，提示当前 Switch 通道与 USB 端点容量；移除未使用的 HDMI 环出控件。</li>
+<li><strong>修复 — RV1126B 恢复</strong>　用户空间健康检查失败的试运行槽可自动回退至已确认槽并重启；TC358743 使用绑定源码且通过实机验收的 BSP 依赖。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-4#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>解压对应型号的 <code>.img.xz</code>，按<a href="https://blikvm.com/zh-CN/docs/getting-started/flashing-os/" target="_blank" rel="noopener noreferrer">烧录教程</a>操作；烧录会覆盖目标存储及数据，请先备份。</td></tr><tr><td>已有兼容 A/B 系统</td><td>安装对应 <code>.raucb</code>，再按升级流程重启；系统包内置 App 3.0.4。</td></tr><tr><td>仅更新 App</td><td>对应 <code>.tar.gz</code> 要求 <strong>System 3.0.4 或更新版本</strong>，旧系统请先升级系统。</td></tr></tbody></table>
+<p>请按硬件选择包并校验 SHA256SUMS。RV1126B 完整镜像及系统包仅适用于 <strong>TC358743</strong>。本轮升级起始版本及配置／TLS 身份保留结果见 BUILD-INFO.json，未覆盖其他起始版本。自定义集成需要适配当前 WebRTC 会话协议。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-4#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li><strong>已经验证</strong>　H616 V4、Pi 4B、RV1126B + TC358743的签名 A/B 系统升级、重启及健康确认，系统／应用均为 3.0.4，最低系统版本拒绝检查，配置／TLS 身份保留，已安装 App 摘要一致，API、1080p 截图及浏览器 WebRTC H.264 视频及 Opus 音频包接收与解码。</li>
+<li><strong>硬件限制</strong>　H616 UVC 采集硬件不提供 EDID 读写能力，与能力声明一致的 501 返回属于预期行为；风扇控制也按设备声明的能力验收。</li>
+<li><strong>链路条件</strong>　早期浏览器记录（含并发观看）出现过累计 RTP 丢包，逐台复核通过；Pi 在固定 20 秒窗口内解码 600 帧，视频丢包计数未增加。这不能证明多设备同时观看时的网络容量。</li>
+<li><strong>音频范围</strong>　除非 BUILD-INFO 中的逐设备记录明确报告非静音音频，本轮采样为静音；包接收与解码不能证明本轮非静音 HDMI 音频及实际可听声音已验收。</li>
+<li><strong>尚未验证</strong>　物理断电、内核早期卡死恢复、本轮覆盖存储的全新烧录、CM4 新一轮启动、其他 RV 采集芯片、所有外部 USB／VNC 客户端、被控主机侧 USB 麦克风录音、长时间压力运行及所有信号源的 BIOS 操作。以上为覆盖范围限制。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-4#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.4" target="_blank" rel="noopener noreferrer">GitHub · v3.0.4</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.4/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.4/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.3 Beta · 新增 VNC 访问和设备证书管理]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-3</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-3</guid>
+            <pubDate>Tue, 03 Nov 2026 12:56:50 GMT</pubDate>
+            <description><![CDATA[可通过 VNC 查看画面，也可以在设备上管理主机名、时区、时间同步和 TLS 证书。]]></description>
+            <content:encoded><![CDATA[<p><strong>预发布</strong>　·　System 3.0.3　/　App 3.0.3</p>
+<p>可通过 VNC 查看画面，也可以在设备上管理主机名、时区、时间同步和 TLS 证书。</p>
+<blockquote>
+<p>此版本用于早期测试。如需日常使用，请先查看最新正式版。</p>
+</blockquote>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.3" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-3#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<p>相较于 3.0.2：</p>
+<ul>
+<li><strong>新增 — 设备管理</strong>　主机名编辑、持久化 NTP／时区设置、SSH root 密码管理及 TLS 证书管理。</li>
+<li><strong>新增 — VNC 与平台控制</strong>　基于共享原生视频后端的 VNC 访问，以及按平台提供的 ATX 控制。</li>
+<li><strong>改进 — RV1126B 采集</strong>　TC358743 的 BIOS 画面处理与经过审核的采集 BSP 选择。</li>
+<li><strong>改进 — 操作界面</strong>　网络／SSH 设置入口、切换器按钮交互及深色模式控件。</li>
+<li><strong>修复 — 稳定性与访问控制</strong>　USB 断开清理、虚拟介质卸载、HID 按键处理、看门狗完成状态与权限检查。</li>
+<li><strong>调整 — 推流 API</strong>　WebRTC 接收端统一使用 <code>/api/v1/stream/webrtc/signaling</code> WebSocket 信令；已移除旧 WHEP 端点。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-3#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>解压对应型号的 <code>.img.xz</code>，按<a href="https://blikvm.com/zh-CN/docs/getting-started/flashing-os/" target="_blank" rel="noopener noreferrer">烧录教程</a>操作。烧录会覆盖目标存储及其中数据，请先备份。</td></tr><tr><td>已有兼容 A/B 系统</td><td>安装对应 <code>.raucb</code>，再按升级流程重启；系统包内置 App 3.0.3。</td></tr><tr><td>仅更新 App</td><td>对应 <code>.tar.gz</code> 要求 <strong>System 3.0.3 或更新版本</strong>。旧系统请先升级系统；系统包已经包含本版 App。</td></tr></tbody></table>
+<p>请按硬件选择包。本版 RV1126B 镜像及系统包针对 <strong>TC358743</strong>，不能用于其他采集芯片。使用 SHA256SUMS 校验下载文件。实测签名 A/B 升级保留了原设置和 TLS 身份。本轮硬件升级起点为 BUILD-INFO 所列的 3.0.3 开发版本，未重新覆盖其他起始版本。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-3#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li><strong>已经验证</strong>　Pi 4B、RV1126B + TC358743、H616 V4 的签名 A/B 升级和健康提交，系统／应用均为 3.0.3，旧系统拒绝新版 App，配置／TLS 身份保留，API 检查，1080p 截图与浏览器视频解码，中性键鼠报告，以及 Opus 音频包接收和本轮静音样本解码。</li>
+<li><strong>硬件限制</strong>　H616 的 UVC 采集硬件不提供 EDID 读写，EDID 查询返回 501 与能力声明一致，属于预期行为。</li>
+<li><strong>音频尚未完成验证</strong>　本轮信号源样本均为静音。Opus 传输与解码通过，但不能据此确认非静音 HDMI 音频及实际可听声音。</li>
+<li><strong>尚未验证</strong>　覆盖存储的全新烧录、CM4 新一轮实机启动、其他 RV 采集芯片、所有外部 VNC／USB 客户端、被控主机侧 USB 麦克风录音、长时间压力运行，以及所有信号源的 BIOS 画面。以上属于覆盖范围限制，并非新确认的缺陷。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-3#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.3" target="_blank" rel="noopener noreferrer">GitHub · v3.0.3</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.3/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.3/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.2 Beta · 修复 V4 USB 麦克风，改善 HDMI 音频恢复]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-2</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-2</guid>
+            <pubDate>Fri, 30 Oct 2026 14:53:10 GMT</pubDate>
+            <description><![CDATA[V4 系统补齐 USB 麦克风驱动，HDMI 音频可恢复被静音的采集开关。树莓派默认 EDID 加入了音频信息。]]></description>
+            <content:encoded><![CDATA[<p><strong>预发布</strong>　·　System 3.0.2　/　App 3.0.2</p>
+<p>V4 系统补齐 USB 麦克风驱动，HDMI 音频可恢复被静音的采集开关。树莓派默认 EDID 加入了音频信息。</p>
+<blockquote>
+<p>此版本用于早期测试。如需日常使用，请先查看最新正式版。</p>
+</blockquote>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.2" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-2#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li><strong>修复——音频与 USB</strong>　V4 源码构建内核包含 USB 麦克风所需驱动，打包检查会拒绝驱动缺失或过期的输出。HDMI 音频可恢复被静音的采集开关，Pi 默认 EDID 包含 HDMI 音频信息。</li>
+<li><strong>改进——控制与视频</strong>　USB 功能变更统一由一个事务组件管理，键盘、鼠标保留独立就绪状态。视频适配器提供明确的硬件配置和原生实现，传输编码筛选与实际视频路径保持一致。</li>
+<li><strong>改进——服务生命周期</strong>　NTP、外接 USB 摄像头发现、串口／切换器、GPIO、网络信息、VPN 和 USB 网络共享建立明确的服务边界，补充失败恢复和资源清理。</li>
+<li><strong>改进——系统维护</strong>　Pi EEPROM 维护检查硬件与看门狗前置条件，使用经过校验的恢复资源。系统包含远程访问服务和 V4 DDNS 启动链路；脚本由 App 服务管理，并可在工具栏启用 KVM Switch 快捷入口。</li>
+<li><strong>修复——请求处理</strong>　携带正文的不支持 HTTP 方法返回正常的方法错误，修复此前偶发断连。构建机的架构、race、原生与打包检查覆盖三平台实际编译文件集。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-2#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>选择对应 <code>.img.xz</code>，解压后烧录；烧录会覆盖目标介质原有数据。</td></tr><tr><td>已有兼容 A/B 系统</td><td>在系统更新中安装对应 <code>-system-3.0.2.raucb</code>，按提示重启；新系统会同步启用内置签名 App 3.0.2。</td></tr><tr><td>仅更新 App</td><td><code>-app-3.0.2.tar.gz</code> 最低要求为 <strong>正式 System 3.0.2</strong>；旧系统须先升级系统。<code>3.0.2-dev.N</code> 不满足正式 <code>3.0.2</code> 的最低要求。</td></tr></tbody></table>
+<p>RV1126B 系统和镜像仅适用于 <strong>TC358743</strong>。Pi 使用 CM4／Pi4B 通用镜像（BliKVM v1/v2/v3），V4 对应 H616。这些产物适用于当前兼容的 A/B 软件代际，不适用于历史 <code>.deb</code> 更新机制。实测 A/B 路径已检查用户配置保留情况，部署前仍应独立备份配置。请使用 <code>SHA256SUMS</code> 核对下载文件。GitHub 的预发布标记不会改变包内版本和最低系统要求检查。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-2#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li><strong>已完成实机验证</strong>　H616 V4、RV1126B + TC358743 均通过签名 A/B 升级到 System／App 3.0.2、重启与健康提交、配置和账号保留、真实中性键鼠报告写入、1080p 截图、10 种有效 USB 功能组合，以及无效组合拒绝与配置恢复。旧系统能正确拒绝最低要求为正式 System 3.0.2 的 App 单独升级。</li>
+<li><strong>Pi 验证尚未完成</strong>　Pi 4B／CM4 的全部产物已通过构建、签名、内核／根文件系统和依赖检查；由于测试设备当前无法连接，最终 3.0.2 实机启动、A/B 升级与功能回归尚未完成，CM4 本轮正式产物的实机验收也未完成。这表示缺少验证，不代表已确认存在缺陷。</li>
+<li><strong>声音验收仍待确认</strong>　H616、RV 的 Opus 传输和解码检查通过，但本轮采样内容为静音，不能据此认定 HDMI 声音正常；仍需实际试听或非静音采样确认。未宣称 Pi 的最终音频验收通过。</li>
+<li><strong>其他未测范围</strong>　本轮没有验证覆盖式重新烧录、USB 麦克风在被控机上的实际录音、外接 USB 摄像头播放，以及公网端口转发。本版为用于测试的 <strong>预发布版本</strong>，尚未完成面向正式交付的最终验收。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-2#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.2" target="_blank" rel="noopener noreferrer">GitHub · v3.0.2</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.2/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.2/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.1 Beta · 分别查看键鼠状态，独立检查系统和应用更新]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-1</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-1</guid>
+            <pubDate>Tue, 27 Oct 2026 15:44:14 GMT</pubDate>
+            <description><![CDATA[键盘和鼠标分别显示就绪状态，双鼠标模式也能看出哪条路径可用。系统与应用可分别检查更新，检查时不会自动安装。]]></description>
+            <content:encoded><![CDATA[<p><strong>预发布</strong>　·　System 3.0.1　/　App 3.0.1</p>
+<p>键盘和鼠标分别显示就绪状态，双鼠标模式也能看出哪条路径可用。系统与应用可分别检查更新，检查时不会自动安装。</p>
+<blockquote>
+<p>此版本用于早期测试。如需日常使用，请先查看最新正式版。</p>
+</blockquote>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.1" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-1#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li><strong>键鼠状态</strong>　键盘与鼠标分别报告就绪状态；双鼠标模式分别显示绝对与相对路径，并提示部分就绪。已关闭的功能不降低总体连接状态；状态连接断开后会清除过期就绪状态。</li>
+<li><strong>更新检查</strong>　使用固定的硬件与采集型号标识查找匹配版本；App 与系统分别检查并提供下载链接，检查更新不会自动安装。</li>
+<li><strong>安装包一致性</strong>　三个平台均使用固定的前后端主线源码提交；完整镜像和系统包内置的签名 App 与对应的独立 App 包一致，并记录独立构建使用的源码与版本锁定信息。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-1#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装或重装</td><td>下载对应 <code>.img.xz</code>，解压为 <code>.img</code> 后烧录；烧录会覆盖目标介质数据。</td></tr><tr><td>已有兼容 A/B 系统</td><td>在“系统升级”中安装对应 <code>.raucb</code>；重启后会启用内置的 App 3.0.1。</td></tr><tr><td>仅更新 App</td><td>在“应用升级”中安装对应 <code>-app-3.0.1.tar.gz</code>，不替换操作系统。签名中的最低系统要求仍为 0.1.1，这是兼容下限，不是本次发布的系统版本。</td></tr></tbody></table>
+<p>这些安装包属于当前 A/B 软件体系，不使用旧版 <code>.deb</code> 更新机制。RV1126B 完整镜像和系统包<strong>仅适用于 TC358743</strong>，不能用于其他采集芯片版本；实际安装兼容性仍由 App 与系统包的检查决定。</p>
+<p>下载后使用 <code>SHA256SUMS</code> 校验，范围包括九个安装包及 <code>BUILD-INFO.json</code>。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-1#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<p>本版未提供单独的已确认已知问题清单，这不代表声明“没有问题”。</p>
+<ul>
+<li>CM4、H616、RV1126B + TC358743 均完成 A/B 系统升级，启用内置 App、确认新槽位并保留 USB 配置；运行服务与网页资源均匹配对应的独立签名 App 包。</li>
+<li>实机使用的是 <strong>A/B 升级</strong>，没有重新烧录完整镜像。Pi 系列实机覆盖 <strong>CM4</strong>，Pi 4B 本次为构建与代码覆盖。</li>
+<li>已检查 USB 配置／就绪状态及短时 H.264 接收解码；<strong>未宣称验证实体键鼠输入或音频播放</strong>。下表为样本实测结果，不作为性能保证。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-1#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.1" target="_blank" rel="noopener noreferrer">GitHub · v3.0.1</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.1/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.1/BUILD-INFO.json" target="_blank" rel="noopener noreferrer">BUILD-INFO.json</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
+        </item>
+        <item>
+            <title><![CDATA[BliKVM 3.0.0 Beta · 按树莓派板型设置帧率，恢复网络扫描]]></title>
+            <link>https://www.blikvm.com/zh-CN/blog/release-3-0-0</link>
+            <guid>https://www.blikvm.com/zh-CN/blog/release-3-0-0</guid>
+            <pubDate>Fri, 23 Oct 2026 09:27:48 GMT</pubDate>
+            <description><![CDATA[CM4 默认跟随输入帧率，最高 60 fps。树莓派 4B 保留 30 fps 默认编码上限。Pi 和 V4 也修复了 Wi-Fi 扫描问题。]]></description>
+            <content:encoded><![CDATA[<p><strong>预发布</strong>　·　System 3.0.0　/　App 3.0.0</p>
+<p>CM4 默认跟随输入帧率，最高 60 fps。树莓派 4B 保留 30 fps 默认编码上限。Pi 和 V4 也修复了 Wi-Fi 扫描问题。</p>
+<blockquote>
+<p>此版本用于早期测试。如需日常使用，请先查看最新正式版。</p>
+</blockquote>
+<p><a href="https://www.blikvm.com/zh-CN/blog/?type=releases">← 全部版本</a>　 · 　<a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.0-beta" target="_blank" rel="noopener noreferrer">GitHub 发布页与下载</a></p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="主要变化">主要变化<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-0#%E4%B8%BB%E8%A6%81%E5%8F%98%E5%8C%96" class="hash-link" aria-label="主要变化的直接链接" title="主要变化的直接链接">​</a></h2>
+<ul>
+<li>CM4（BliKVM v1/v2）采集跟随 HDMI 时序，编码跟随输入帧率，最高 60 fps，低帧率输入不补帧。Pi 4B（BliKVM v3）保留 30 fps 的默认编码上限。明确设置和已保存的偏好优先。</li>
+<li>Pi 和 V4 加入 NetworkManager 所需的 Wi-Fi 后端及 D-Bus 启动条目。Pi 4B 与 H616 的临时实机测试中，命令行和应用 API 均恢复了 Wi-Fi 扫描。</li>
+<li>新增视频包重传和发送队列拥塞后的 H.264 参考帧恢复，并限制关键帧恢复请求频率。包含 Pi OLED 状态显示及此前的升级与 EEPROM 修复。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="升级说明">升级说明<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-0#%E5%8D%87%E7%BA%A7%E8%AF%B4%E6%98%8E" class="hash-link" aria-label="升级说明的直接链接" title="升级说明的直接链接">​</a></h2>
+<table><thead><tr><th>当前情况</th><th>选择与操作</th></tr></thead><tbody><tr><td>首次安装、重装或从旧分区布局迁移</td><td>烧录对应板型的 <code>.img.xz</code>。烧录会覆盖现有系统及数据，镜像内置 App 3.0.0。</td></tr><tr><td>已有兼容的 A/B 系统</td><td>在“系统升级”上传对应的 <code>.raucb</code>。系统包内置 App 3.0.0。</td></tr><tr><td>仅更新 App</td><td>在“应用升级”上传对应的 <code>.tar.gz</code>。最低兼容系统版本为 0.1.1，禁止同版本重装及降级。</td></tr></tbody></table>
+<p>RV1126B 的镜像与系统包要求使用 TC358743 采集芯片。App 包的平台目标为 <code>rv1126b</code>。请使用 GitHub 发布页当前附件并核对 <code>SHA256SUMS</code>，此前下载过同名文件时尤其需要复核。</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="已知问题与验证范围">已知问题与验证范围<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-0#%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%8C%83%E5%9B%B4" class="hash-link" aria-label="已知问题与验证范围的直接链接" title="已知问题与验证范围的直接链接">​</a></h2>
+<ul>
+<li>CM4 和 Pi 4B 已核对板型默认帧率。Pi 4B 和 H616 已通过临时 Wi-Fi 扫描测试。</li>
+<li>发布时仍待完成新镜像重新烧录验收和冷启动 Wi-Fi 服务激活验证，以及 CM4、H616、RV1126B 的视频链路实机回归、Pi 4B 更高帧率及端到端延迟测试。</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="下载与校验">下载与校验<a href="https://www.blikvm.com/zh-CN/blog/release-3-0-0#%E4%B8%8B%E8%BD%BD%E4%B8%8E%E6%A0%A1%E9%AA%8C" class="hash-link" aria-label="下载与校验的直接链接" title="下载与校验的直接链接">​</a></h2>
+<p>按设备型号选择文件。首次烧录或重装前请先备份数据。旧版本仅供查阅，日常升级请先查看<a href="https://www.blikvm.com/zh-CN/download/">官网下载页</a>。</p>
+<p><a href="https://github.com/blikvm/blikvm/releases/tag/v3.0.0-beta" target="_blank" rel="noopener noreferrer">GitHub · v3.0.0-beta</a> · <a href="https://github.com/blikvm/blikvm/releases/download/v3.0.0-beta/SHA256SUMS" target="_blank" rel="noopener noreferrer">SHA256SUMS</a></p>]]></content:encoded>
+            <category>BliKVM 3.x</category>
         </item>
         <item>
             <title><![CDATA[C792 HDMI-to-CSI Converter: Bridging 4K Input to 1080p@60Hz Output]]></title>

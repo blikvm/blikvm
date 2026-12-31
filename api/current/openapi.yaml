@@ -147,7 +147,7 @@ paths:
     get:
       x-permission: audit.read
       tags: [account]
-      summary: Read the most recent 500 security audit events
+      summary: Read the security audit events (the last 500, plus the last 500 failed sign-ins and the last 500 virtual media file changes, each kept apart), oldest first
       operationId: getSecurityAudit
       security: [{ bearerAuth: [] }]
       responses:
@@ -171,6 +171,7 @@ paths:
                             user: { type: string }
                             action: { type: string }
                             target: { type: string }
+                            address: { type: string, description: Address the request came from, when known }
         '403': { description: audit.read required }
   /healthz:
     get:
@@ -229,6 +230,13 @@ paths:
       tags: [auth]
       summary: Get global auth state (whether login is required)
       operationId: getAuthState
+      parameters:
+        - name: X-KVM-Page-Origin
+          in: header
+          required: false
+          description: The page's own origin (scheme, host and port), as `window.location.origin` gives it. Without exactly one such header, `passkeys` is false, even on an origin the device takes passkeys on.
+          schema: { type: string }
+          example: https://kvm.example.org
       responses:
         '200':
           description: Auth state
@@ -284,7 +292,7 @@ paths:
       x-permission: self
       tags: [auth]
       summary: Create an API token
-      description: Browser sessions create personal tokens. Token delegation and anonymous creation are forbidden.
+      description: Browser sessions create personal tokens. Token delegation and anonymous creation are forbidden. A token or network drive password made from a session that signed in with a passkey ends when that passkey is removed.
       operationId: postAuthApiToken
       security:
         - bearerAuth: []
@@ -567,7 +575,7 @@ paths:
       x-permission: self
       tags: [auth]
       summary: Remove one of the signed-in account's passkeys
-      description: Browser session required. Confirm it is you, as for the other lasting-access changes - no password in the five minutes after a sign-in (a passkey sign-in too) or a confirmed change; after them the password, and the code when two-factor sign-in is on. A confirmed removal starts the five minutes again. Ends the sessions that signed in with this passkey, and only those.
+      description: Browser session required. Confirm it is you, as for the other lasting-access changes - no password in the five minutes after a sign-in (a passkey sign-in too) or a confirmed change; after them the password, and the code when two-factor sign-in is on. A confirmed removal starts the five minutes again. Ends sessions signed in with this passkey and revokes API tokens and network drive passwords linked to it. Older releases stored no link. After an upgrade, the account owner can revoke individual older credentials or use POST /api/v1/auth/logout-all to invalidate all sessions, API tokens and network drive passwords for that account.
       operationId: deletePasskey
       security: [{ bearerAuth: [] }]
       parameters:
@@ -625,7 +633,7 @@ paths:
       x-permission: accounts.manage
       tags: [account]
       summary: Remove a passkey of another account
-      description: From a browser session the administrator confirms it is them, as for the other lasting-access changes - no password in the five minutes after a sign-in or a confirmed change; after them the administrator's own password, and the code when two-factor sign-in is on. An API token with accounts.manage removes without them. Ends the sessions that signed in with this passkey, and only those.
+      description: From a browser session the administrator confirms it is them, as for the other lasting-access changes - no password in the five minutes after a sign-in or a confirmed change; after them the administrator's own password, and the code when two-factor sign-in is on. An API token with accounts.manage removes without them. Ends sessions signed in with this passkey and revokes API tokens and network drive passwords linked to it. Older releases stored no link. After an upgrade, the account owner can revoke individual older credentials or use POST /api/v1/auth/logout-all to invalidate all sessions, API tokens and network drive passwords for that account.
       operationId: deleteUserPasskey
       security: [{ bearerAuth: [] }]
       requestBody:
@@ -10162,6 +10170,25 @@ components:
           type: object
           description: Board, OS, memory/storage totals, timezone and interface address summary. Detailed DHCP profiles use the Network API.
           additionalProperties: true
+          properties:
+            board:
+              type: object
+              additionalProperties: true
+              properties:
+                models:
+                  type: array
+                  items: { type: string, enum: [v1, v2, v3, v4, rv1126b] }
+                  description: Codes of the BliKVM models that this device can be. More than one when the hardware cannot tell them apart, and empty when unknown.
+            storage:
+              type: object
+              additionalProperties: true
+              properties:
+                deviceTotal: { type: integer, format: int64, description: Bytes of the whole device that holds the data of the KVM. 0 when unknown. }
+                deviceKind: { type: string, enum: [microsd, emmc, usb, ''], description: What that device is. Empty when unknown. }
+            connections:
+              type: array
+              items: { type: string, enum: [ethernet, wifi, usb-4g, usb-cellular] }
+              description: How the device is connected now. Only network hardware with a link, so no VPN and no USB network to the target computer. Wi-Fi also needs a gateway, so the setup hotspot of the KVM does not count.
         systemInfo:
           type: object
           properties:
