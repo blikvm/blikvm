@@ -26,3 +26,8 @@ video-capture:
   label: Video Capture
   description: Video capture and processing technology
   permalink: /video-capture
+
+releases:
+  label: BliKVM 3.x
+  description: BliKVM 3.x release notes
+  permalink: /releases

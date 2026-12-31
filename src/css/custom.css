@@ -116,3 +116,13 @@
     padding-inline: 8px;
   }
 }
+
+.blog-post-page article header h1 {
+  font-size:clamp(1.7rem,2.65vw,2.15rem);
+  text-wrap:balance;
+  line-height:1.3;
+}
+.blog-post-page article .markdown {line-height:1.84; overflow-wrap:anywhere}
+.blog-post-page article .markdown li+li {margin-top:.65em}
+.blog-post-page article .markdown h2 {font-size:1.55rem; margin-top:1.8em}
+.blog-post-page article .markdown a {text-underline-offset:.2em}

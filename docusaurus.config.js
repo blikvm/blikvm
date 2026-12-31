@@ -66,6 +66,9 @@ const config = {
           ],
         },
         blog: {
+          postsPerPage: 'ALL',
+          blogSidebarCount: 0,
+          blogListComponent: '@site/src/components/BlogIndex/index.js',
           showReadingTime: true,
           feedOptions: {
             type: ['rss', 'atom'],
