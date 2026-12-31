@@ -1,5 +1,6 @@
 import ProductMedia, { useShopMode } from '@site/src/components/ProductMedia';
 import React from 'react';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import { useLocation } from '@docusaurus/router';
 import KvmSoftware, { SoftwareJump } from '../../components/ProductDetail/KvmSoftware';
 import Layout from '@theme/Layout';
@@ -552,12 +553,44 @@ function V4({ zh, buy, shop, noWifi }) {
     </article>
   );
 }
+
+const mainImages = [
+  ['01-cover', 'BliKVM v4 远程 KVM 控制器', 'BliKVM v4 KVM over IP'],
+  ['02-console', '远程进入 BIOS', 'Remote BIOS access'],
+  ['03-hdmi', 'HDMI 输入与环出', 'HDMI input and loop-out'],
+  ['04-media', '虚拟介质与远程装机', 'Virtual media and remote OS installation'],
+  ['05-white', 'BliKVM v4 白底图', 'BliKVM v4 on white'],
+];
+
+function MainImages() {
+  const { base, t } = useSiteLanguage();
+  const title = t('BliKVM v4 淘宝主图', 'BliKVM v4 AliExpress images');
+  return (
+    <Layout title={title} noFooter>
+      <main className="productDetail" data-shop="true" aria-label={title}>
+        {mainImages.map(([name, zhAlt, enAlt]) => {
+          const alt = t(zhAlt, enAlt);
+          const folder = name === '05-white' ? '' : t('zh/', 'en/');
+          const src = base + '/assets/images/v4/main/' + folder + name + '.jpg';
+          return (
+            <a key={name} href={src} download={'BliKVM-v4-' + name + '.jpg'} title={t('下载', 'Download ') + alt}>
+              <img src={src} alt={alt} width="1600" height="1600" style={{ display: 'block', width: '100%' }} />
+            </a>
+          );
+        })}
+      </main>
+    </Layout>
+  );
+}
+
 export default function Page() {
   const { zh } = useSiteLanguage();
   const shop = useShopMode();
   const { search } = useLocation();
+  const params = new URLSearchParams(search);
+  if (useIsBrowser() && params.has('main')) return <MainImages />;
   // Only apply the flag to v4 shop exports requested with ?shop&nowifi.
-  const noWifi = shop && new URLSearchParams(search).has('nowifi');
+  const noWifi = shop && params.has('nowifi');
   const buy = getProducts(zh).find((p) => p.id === 'blikvm-v4').buy;
   return (
     <Layout
