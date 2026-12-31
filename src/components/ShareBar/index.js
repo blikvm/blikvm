@@ -206,6 +206,7 @@ export default function ShareBar() {
   };
 
   return (
+    <>
     <section className={styles.shareBar} aria-label={t('分享本页', 'Share this page')}>
       <div className={styles.inner}>
         <span className={styles.label}>{t('分享本页', 'Share')}</span>
@@ -323,5 +324,16 @@ export default function ShareBar() {
         document.body,
       ) : null}
     </section>
+    <button
+      type="button"
+      className={styles.floatingBtn}
+      onClick={openPreview}
+      aria-label={t('分享本页', 'Share this page')}
+      title={t('分享本页', 'Share this page')}
+    >
+      <Icon name="share" />
+      <span>{t('分享', 'Share')}</span>
+    </button>
+    </>
   );
 }

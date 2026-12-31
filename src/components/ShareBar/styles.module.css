@@ -238,6 +238,33 @@
   color: var(--ifm-color-danger);
 }
 
+.floatingBtn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5rem;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-background-surface-color, #fff);
+  color: var(--ifm-font-color-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.floatingBtn:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+}
+
 @media (max-width: 600px) {
   .qrArea {
     flex-direction: column;
@@ -253,10 +280,21 @@
   .modalActions {
     justify-content: center;
   }
+
+  .floatingBtn {
+    right: 1rem;
+    bottom: 4.5rem;
+    padding: 0.6rem;
+  }
+
+  .floatingBtn span {
+    display: none;
+  }
 }
 
 @media print {
-  .shareBar {
+  .shareBar,
+  .floatingBtn {
     display: none;
   }
 }
