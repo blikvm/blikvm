@@ -1,3 +1,7 @@
+---
+image: /img/share/bliswitch-v1.jpg
+---
+
 # BliSwitch v1
 
 ## 4端口KVM切换器

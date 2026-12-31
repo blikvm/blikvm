@@ -1,3 +1,7 @@
+---
+image: /img/share/bliswitch-v2.jpg
+---
+
 # BliSwitch v2
 
 ## 8口KVM+ATX切换器

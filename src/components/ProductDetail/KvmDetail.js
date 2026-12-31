@@ -438,7 +438,7 @@ export default function KvmDetail({ product: p, language: { zh, t, base } }) {
     },
   ].filter(Boolean);
   return (
-    <Layout title={p.title + ' · ' + p.description} description={info.intro}>
+    <Layout title={p.title + ' · ' + p.description} description={info.intro} image={`/img/share/${p.id}.jpg`}>
       <main className={'bliv4 productDetail ' + s.page} data-shop={shop || undefined}>
         <section className="intro">
           <div>

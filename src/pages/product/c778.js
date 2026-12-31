@@ -202,6 +202,7 @@ export default function C778() {
         'C778 HDMI 转双路 MIPI CSI-2 模块，含 I²S 音频接口、Pi 5 与 RV1126B 接入指南。',
         'C778 HDMI-to-MIPI CSI-2 module with I²S audio and platform integration guides.',
       )}
+      image="/img/share/c778.jpg"
     >
       <main
         data-shop={shop || undefined}

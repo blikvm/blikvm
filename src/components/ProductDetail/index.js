@@ -23,7 +23,7 @@ function AccessoryDetail({ product, language }) {
     </nav>
   );
   return (
-    <Layout title={product.title + ' · ' + product.description} description={info.intro}>
+    <Layout title={product.title + ' · ' + product.description} description={info.intro} image={`/img/share/${product.id}.jpg`}>
       <main className="bliv4 productDetail" data-shop={shop || undefined}>
         <section className="intro">
           <div>

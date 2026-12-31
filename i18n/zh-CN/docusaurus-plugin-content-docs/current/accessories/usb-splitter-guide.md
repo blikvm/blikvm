@@ -1,3 +1,7 @@
+---
+image: /img/share/splitter.jpg
+---
+
 # USB/PWR 分离器
 
 ## **1. 简介**

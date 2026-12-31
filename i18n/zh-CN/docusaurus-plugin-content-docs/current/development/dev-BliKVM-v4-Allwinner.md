@@ -1,5 +1,6 @@
 ---
 displayed_sidebar: blikvmSidebar
+image: /img/share/blikvm-v4.jpg
 ---
 
 # v4 板级硬件参考

@@ -1,5 +1,6 @@
 ---
 title: C778 · Raspberry Pi 5B guide
+image: /img/share/c778.jpg
 ---
 
 # C778 on Raspberry Pi 5B

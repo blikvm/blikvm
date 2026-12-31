@@ -1,3 +1,7 @@
+---
+image: /img/share/splitter.jpg
+---
+
 # USB/PWR Splitter
 
 ## **1. Introduction**

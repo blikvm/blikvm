@@ -1,3 +1,7 @@
+---
+image: /img/share/bliswitch-v2.jpg
+---
+
 # Multiport BliSwitch v2 (8-port)
 
 ## BliSwitch v2 8-port KVM+ATX switch
