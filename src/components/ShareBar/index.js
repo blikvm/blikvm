@@ -205,7 +205,7 @@ export default function ShareBar() {
     setOpen(true);
   }, []);
 
-  const shareNative = useCallback(async () => {
+  const shareNative = useCallback(async ({fallbackToPreview = true} = {}) => {
     const current = readShareInfo();
     if (!current) return;
     try {
@@ -234,7 +234,7 @@ export default function ShareBar() {
       }
       await navigator.share({title: current.title, text: current.description || current.title, url: current.url});
     } catch (err) {
-      if (!err || err.name !== 'AbortError') {
+      if (fallbackToPreview && (!err || err.name !== 'AbortError')) {
         setInfo(current);
         setOpen(true);
       }
@@ -312,7 +312,7 @@ export default function ShareBar() {
             {copied === 'copied' ? t('已复制', 'Copied') : t('复制链接', 'Copy link')}
           </button>
           {canNativeShare ? (
-            <button type="button" className={styles.btn} onClick={shareNative}>
+            <button type="button" className={styles.btn} onClick={() => shareNative()}>
               <Icon name="share" />
               {t('系统分享', 'Share')}
             </button>
@@ -473,16 +473,18 @@ export default function ShareBar() {
         document.body,
       ) : null}
     </section>
-    <button
-      type="button"
-      className={styles.floatingBtn}
-      onClick={openPreview}
-      aria-label={t('分享本页', 'Share this page')}
-      title={t('分享本页', 'Share this page')}
-    >
-      <Icon name="share" />
-      <span>{t('分享', 'Share')}</span>
-    </button>
+    {canNativeShare ? (
+      <button
+        type="button"
+        className={styles.floatingBtn}
+        onClick={() => shareNative({fallbackToPreview: false})}
+        aria-label={t('系统分享', 'Share via system')}
+        title={t('系统分享', 'Share via system')}
+      >
+        <Icon name="share" />
+        <span>{t('分享', 'Share')}</span>
+      </button>
+    ) : null}
     </>
   );
 }
