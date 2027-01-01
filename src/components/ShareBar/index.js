@@ -46,9 +46,11 @@ function previewImage(image) {
   if (!image) return '';
   try {
     const parsed = new URL(image, window.location.href);
-    const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+    const pageHost = window.location.hostname;
+    const sameSitePage = ['localhost', '127.0.0.1', '[::1]'].includes(pageHost)
+      || /(^|\.)blikvm\.com$/.test(pageHost);
     const sameSiteHost = ['blikvm.com', 'www.blikvm.com'].includes(parsed.hostname);
-    return localHost && sameSiteHost ? parsed.pathname + parsed.search : image;
+    return sameSitePage && sameSiteHost ? parsed.pathname + parsed.search : image;
   } catch (err) {
     return image;
   }
