@@ -207,7 +207,30 @@ export default function ShareBar() {
     const current = readShareInfo();
     if (!current) return;
     try {
-      await navigator.share({title: current.title, text: current.description, url: current.url});
+      if (current.image) {
+        try {
+          const response = await fetch(previewImage(current.image), {mode: 'cors', credentials: 'omit'});
+          if (response.ok) {
+            const blob = await response.blob();
+            const type = blob.type || 'image/jpeg';
+            const ext = type === 'image/png' ? 'png' : type === 'image/webp' ? 'webp' : 'jpg';
+            const file = new File([blob], `blikvm-share.${ext}`, {type});
+            if (navigator.canShare && navigator.canShare({files: [file]})) {
+              await navigator.share({
+                title: current.title,
+                text: current.description || current.title,
+                url: current.url,
+                files: [file],
+              });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          /* image fetch or file share is unsupported; fall back to sharing the link */
+        }
+      }
+      await navigator.share({title: current.title, text: current.description || current.title, url: current.url});
     } catch (err) {
       if (!err || err.name !== 'AbortError') {
         setInfo(current);
