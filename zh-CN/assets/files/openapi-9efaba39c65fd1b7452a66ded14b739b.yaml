@@ -255,6 +255,9 @@ paths:
                     properties:
                       enabled:
                         type: boolean
+                      trustedNetwork:
+                        type: boolean
+                        description: Shared device settings explicitly enabled when turning off sign-in. Account changes and direct shell access stay protected.
                       passkeys:
                         type: boolean
                         description: True when device sign-in is on and the page's address (the one X-KVM-Page-Origin header) is an origin the device takes passkeys on. The list of origins is not public.
@@ -1287,7 +1290,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/OkResponse'
         '400':
-          description: Invalid request
+          description: Invalid request, or a WireGuard start whose saved configuration holds PreUp, PostUp, PreDown or PostDown (wireguard_command_key), a DNS value that is not an address or domain name (wireguard_dns_value), a Table value that is not a table name or number (wireguard_table_value) or a control byte (wireguard_control_byte)
           content:
             application/json:
               schema:
@@ -1368,7 +1371,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/WireGuardConfigResponse'
         '400':
-          description: Invalid request
+          description: Invalid request, or a configuration that holds PreUp, PostUp, PreDown or PostDown (wireguard_command_key), a DNS value that is not an address or domain name (wireguard_dns_value), a Table value that is not a table name or number (wireguard_table_value) or a control byte (wireguard_control_byte); nothing is saved
           content:
             application/json:
               schema:
@@ -4839,6 +4842,10 @@ paths:
               properties:
                 auth:
                   type: boolean
+                trustedNetwork:
+                  type: boolean
+                  default: false
+                  description: Opt in to shared device settings only during an authenticated administrator transition to auth=false.
                 enabled:
                   type: boolean
                   description: Legacy alias for auth
@@ -7126,6 +7133,7 @@ paths:
     get:
       x-admin-account-required: true
       x-permission: device.shell
+      x-approved-script-only: true
       operationId: getApiV1Scripts
       summary: GET /api/v1/scripts
       description: Native backend endpoint. Requires the permission declared by x-permission when authentication is enabled.
@@ -7210,6 +7218,53 @@ paths:
           description: Authentication required
         '403':
           description: Required permission missing
+  /api/v1/scripts/shared:
+    post:
+      x-approved-script-only: true
+      operationId: runApprovedManualScript
+      summary: Trigger one approved manual script in shared mode
+      x-permission: device.shell
+      security: [{}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              additionalProperties: false
+              properties:
+                name: { type: string }
+      responses:
+        '200': { description: Exit code only }
+        '403': { description: Shared execution unavailable or script not approved }
+        '409': { description: Busy or supervisor unavailable }
+  /api/v1/scripts/{name}/sharing:
+    put:
+      operationId: setManualScriptSharing
+      summary: Approve a reviewed manual script revision or revoke approval
+      x-admin-account-required: true
+      x-permission: device.shell
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [enabled]
+              properties:
+                enabled: { type: boolean }
+                revision: { type: string, description: Required for approval }
+      responses:
+        '200': { description: Sharing updated }
+        '403': { description: Signed-in administrator required }
+        '409': { description: Script changed or not manual }
   /api/v1/scripts/{name}/run:
     post:
       x-admin-account-required: true
