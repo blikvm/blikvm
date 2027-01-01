@@ -33,15 +33,25 @@ function readShareInfo() {
   let image = metaContent('og:image');
   if (image) {
     try {
-      const parsed = new URL(image, window.location.href);
-      const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-      const sameSiteHost = ['blikvm.com', 'www.blikvm.com'].includes(parsed.hostname);
-      image = localHost && sameSiteHost ? parsed.pathname + parsed.search : parsed.href;
+      image = new URL(image, window.location.href).href;
     } catch (err) {
       image = '';
     }
   }
   return {url, title, description, image};
+}
+
+/** The dialog can preview the site's own image from the local dev server instead of production. */
+function previewImage(image) {
+  if (!image) return '';
+  try {
+    const parsed = new URL(image, window.location.href);
+    const localHost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+    const sameSiteHost = ['blikvm.com', 'www.blikvm.com'].includes(parsed.hostname);
+    return localHost && sameSiteHost ? parsed.pathname + parsed.search : image;
+  } catch (err) {
+    return image;
+  }
 }
 
 function shareTargets(info) {
@@ -118,6 +128,12 @@ function Icon({name}) {
   }
   if (name === 'email') {
     return <svg {...common}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>;
+  }
+  if (name === 'xiaohongshu') {
+    return <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#ff2442"/><text x="12" y="16.5" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily="Arial, sans-serif">红</text></svg>;
+  }
+  if (name === 'qq') {
+    return <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-3 0-5 2.3-5 5.5v.8C5.8 9.6 5 11.4 5 13.2c0 .8.3 1.4.7 1.8-.4.9-.7 1.9-.7 2.7 0 1.4.8 2.3 2 2.3.7 0 1.4-.3 2-.8.6.2 1.3.3 2 .3h2c.7 0 1.4-.1 2-.3.6.5 1.3.8 2 .8 1.2 0 2-.9 2-2.3 0-.8-.3-1.8-.7-2.7.4-.4.7-1 .7-1.8 0-1.8-.8-3.6-2-4.9v-.8C17 4.3 15 2 12 2Zm-2.2 8.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm4.4 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>;
   }
   if (name === 'discord') {
     return <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5.07.07 0 0 0-.1 0c-.2.4-.4.9-.6 1.3-1.8-.3-3.7-.3-5.5 0-.2-.4-.4-.9-.6-1.3a.08.08 0 0 0-.1 0 19.7 19.7 0 0 0-4.9 1.5.07.07 0 0 0 0 0C.5 9-.3 13.6.1 18.1a.08.08 0 0 0 0 0 19.9 19.9 0 0 0 6 3 .08.08 0 0 0 .1 0c.4-.5.7-1.1 1-1.7a.08.08 0 0 0 0-.1c-.6-.2-1.1-.5-1.6-.8a.08.08 0 0 1 0-.1c.1-.1.2-.2.3-.2a.07.07 0 0 1 .1 0c3.3 1.5 7 1.5 10.3 0a.07.07 0 0 1 .1 0l.3.2a.08.08 0 0 1 0 .1c-.5.3-1 .6-1.6.8a.08.08 0 0 0 0 .1c.3.6.6 1.2 1 1.7a.08.08 0 0 0 .1 0 19.9 19.9 0 0 0 6-3 .08.08 0 0 0 0 0c.5-5.2-.8-9.7-3.2-13.7a.06.06 0 0 0 0 0ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-.9 2.4-2.2 2.4Z"/></svg>;
@@ -211,6 +227,33 @@ export default function ShareBar() {
     });
   }, []);
 
+  const copyWithFeedback = useCallback((text) => {
+    copyText(text).then((ok) => {
+      setCopied(ok ? 'copied' : 'failed');
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied('idle'), 2500);
+    });
+  }, []);
+
+  const shareXiaohongshu = useCallback(() => {
+    const current = readShareInfo();
+    if (!current) return;
+    window.open('https://www.xiaohongshu.com/explore', '_blank', 'noopener,noreferrer');
+    copyWithFeedback(`${current.title}\n${current.url}`);
+  }, [copyWithFeedback]);
+
+  const shareQQ = useCallback(() => {
+    const current = readShareInfo();
+    if (!current) return;
+    const params = new URLSearchParams({
+      url: current.url,
+      title: current.title,
+      summary: current.description || '',
+      pics: current.image || '',
+    });
+    window.open(`https://connect.qq.com/widget/shareqq/index.html?${params.toString()}`, '_blank', 'noopener,noreferrer');
+  }, []);
+
   const links = info ? shareTargets(info) : null;
   const networks = zh
     ? ['x', 'facebook', 'linkedin', 'telegram', 'email']
@@ -248,6 +291,18 @@ export default function ShareBar() {
               <Icon name="share" />
               {t('系统分享', 'Share')}
             </button>
+          ) : null}
+          {zh && links ? (
+            <>
+              <button type="button" className={styles.btn} onClick={shareXiaohongshu}>
+                <Icon name="xiaohongshu" />
+                {t('小红书', 'Xiaohongshu')}
+              </button>
+              <button type="button" className={styles.btn} onClick={shareQQ}>
+                <Icon name="qq" />
+                QQ
+              </button>
+            </>
           ) : null}
           {links ? <span className={styles.divider} aria-hidden="true" /> : null}
           {links ? networks.map((name) => (name === 'discord' ? (
@@ -299,7 +354,7 @@ export default function ShareBar() {
             <div className={styles.card}>
               {info.image ? (
                 <div className={styles.cardMedia}>
-                  <img src={info.image} alt="" loading="lazy" />
+                  <img src={previewImage(info.image)} alt="" loading="lazy" />
                 </div>
               ) : null}
               <div className={styles.cardBody}>
@@ -315,6 +370,7 @@ export default function ShareBar() {
               )}
             </p>
             {zh ? (
+              <>
               <div className={styles.qrArea}>
                 <div
                   className={styles.qrBox}
@@ -348,6 +404,17 @@ export default function ShareBar() {
                   ) : null}
                 </div>
               </div>
+              <div className={styles.enActions}>
+                <button type="button" className={styles.btn} onClick={shareXiaohongshu}>
+                  <Icon name="xiaohongshu" />
+                  {t('分享到小红书', 'Share to Xiaohongshu')}
+                </button>
+                <button type="button" className={styles.btn} onClick={shareQQ}>
+                  <Icon name="qq" />
+                  {t('分享到 QQ', 'Share to QQ')}
+                </button>
+              </div>
+              </>
             ) : (
               <div className={styles.enActions}>
                 <button type="button" className={styles.primaryBtn} onClick={() => copyLink(info.url)}>
